@@ -1,6 +1,6 @@
 name: Render and publish
 on:
-  schedule: [{cron: "17 4 * * *"}]
+  schedule: [{cron: "17 14 * * *"}]
   workflow_dispatch: {inputs: {publish: {description: "Publish for real", type: boolean, default: false}, episode: {description: "Only render this episode, for example ep01", default: ""}}}
 permissions: {contents: write}
 concurrency: {group: publish, cancel-in-progress: false}
@@ -38,4 +38,4 @@ jobs:
         env: {EP: "${{ steps.pick.outputs.ep }}", BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
         run: |
           python3 automation/publish.py send "$EP"
-          git add automation/published.json && git commit -m "Scheduled $EP" && git push
+          git add automation/published.json && git commit -m "Scheduled $EP" && git pull --rebase && git push

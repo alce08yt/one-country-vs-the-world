@@ -17,6 +17,16 @@
   "id": "venezuelan-plains"
  },
  "outcome": "win",
+ "stamps": [
+  [
+   "Family spawn",
+   "The Christmas family is here"
+  ]
+ ],
+ "arenaStamp": [
+  "Home turf",
+  "Venezuelan plains"
+ ],
  "points": {
   "VE": 3
  },

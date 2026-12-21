@@ -63,6 +63,6 @@ x('whip',56-.14,.7);x('chime',56.4,.6);x('chime',56.95,.5);x('stamp',58.5,.5);x(
 for t in(58,58.9,60.6): x('tok',t,.25)
 x('swoosh',DUR-.6,.7)
 hits=[[S['saviorLock'],.6]]+[[l,.6] for l in S['locks']]+[[S['stamp']+.13,.7],[S['arena']+.13,.7],[11.4,.9],[F['snip']+SH,1.3],[19.9,.4],[20.2,.4],[26.05,.8],[35.25,.6],[35.67,.6],[36.1,.6],[36.5,.6],[37.2,1.4],[48.12,1.6]]+[[49.13+i*.2,.5] for i in range(6)]+[[w,1.6] for w in W]+[[w+.66,.5] for w in W]
-json.dump(dict(episode=1,scripted=True,seed=None,savior="el-silbon",nightmares=["kuchisake-onna","la-llorona","krampus","befana"],events=["FAMILY_SPAWN"],arena=dict(type="home",id="venezuelan-plains"),outcome="win",points={"VE":3},
+json.dump(dict(episode=1,scripted=True,seed=None,savior="el-silbon",nightmares=["kuchisake-onna","la-llorona","krampus","befana"],events=["FAMILY_SPAWN"],arena=dict(type="home",id="venezuelan-plains"),outcome="win",stamps=[["Family spawn","The Christmas family is here"]],arenaStamp=["Home turf","Venezuelan plains"],points={"VE":3},
  approved=APPROVED,duration=DUR,shift1=SH,fights=A,end=END,wins=W,slot=S,fight=F,hits=sorted(hits),quiet=[[w-.52,w-.02] for w in W],
  survival=[[6.9,60],[8.8,52],[9.9,44],[F['snip']+SH,35],[W[0]+.15,50],[26.05,38],[W[1]+.15,55],[37.2,15],[W[2]+.15,32],[48.12,20],[49.6,4],[W[3]+.15,24]],script=script,sfx=X),open('episodes/ep01/episode.json','w'),ensure_ascii=False,indent=1)
