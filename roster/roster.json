@@ -1,0 +1,451 @@
+[
+ {
+  "id": "el-silbon",
+  "name": "El Silbón",
+  "country": "Venezuela",
+  "flags": [
+   "VE"
+  ],
+  "spawn": 25,
+  "tier": "S",
+  "epithet": "The Whistler",
+  "power": "Whistle sounds far when he is close; grows taller; carries a sack of bones; counts bones",
+  "weakness": "Dogs, chili peppers, a whip; being made to count forever",
+  "arena": "Venezuelan plains, night road, graveyard",
+  "finisher": "Into the bone sack"
+ },
+ {
+  "id": "krampus",
+  "name": "Krampus",
+  "country": "Austria/Italy (Alps)",
+  "flags": [
+   "AT",
+   "IT"
+  ],
+  "spawn": 8,
+  "tier": "A",
+  "epithet": "The Christmas Devil",
+  "power": "Chains, birch rods, basket on his back, punishes the naughty",
+  "weakness": "Good children, bright light, being given a gift instead of fear",
+  "arena": "Snowy Alpine village, Christmas market",
+  "finisher": "Into the basket, chained"
+ },
+ {
+  "id": "la-llorona",
+  "name": "La Llorona",
+  "country": "Mexico",
+  "flags": [
+   "MX"
+  ],
+  "spawn": 7,
+  "tier": "A",
+  "epithet": "The Weeping Woman",
+  "power": "Crying lures victims to water; drowns those who follow her voice",
+  "weakness": "Being given her children back / a mother's comfort; dry land, salt",
+  "arena": "Riverbank, flooded street, well",
+  "finisher": "Sealed in the river / comforted into mist"
+ },
+ {
+  "id": "kuchisake-onna",
+  "name": "Kuchisake-Onna",
+  "country": "Japan",
+  "flags": [
+   "JP"
+  ],
+  "spawn": 6,
+  "tier": "A",
+  "epithet": "The Slit-Mouthed Woman",
+  "power": "Asks \"Am I pretty?\"; scissors; any direct answer is wrong",
+  "weakness": "Ambiguous answers (\"so-so\"), hard candy, running into a crowd",
+  "arena": "Empty school street, underpass",
+  "finisher": "Mouth sewn shut with red thread"
+ },
+ {
+  "id": "skinwalker",
+  "name": "Skinwalker",
+  "country": "USA",
+  "flags": [
+   "US"
+  ],
+  "spawn": 5,
+  "tier": "B",
+  "epithet": "The Face Stealer",
+  "power": "Mimics voices of loved ones; wears stolen shapes; never say its name",
+  "weakness": "Its true name spoken, ash, being recognized as \"not family\"",
+  "arena": "Desert road, trailer, canyon",
+  "finisher": "Named and burned to ash"
+ },
+ {
+  "id": "banshee",
+  "name": "Banshee",
+  "country": "Ireland",
+  "flags": [
+   "IE"
+  ],
+  "spawn": 4,
+  "tier": "B",
+  "epithet": "The Scream of Death",
+  "power": "Scream announces a death; points at who dies next",
+  "weakness": "She cannot scream for herself; iron, being pointed back at",
+  "arena": "Misty Irish hills, old manor",
+  "finisher": "Screamed back into the mist"
+ },
+ {
+  "id": "chupacabra",
+  "name": "Chupacabra",
+  "country": "Puerto Rico",
+  "flags": [
+   "PR"
+  ],
+  "spawn": 4,
+  "tier": "B",
+  "epithet": "The Goat Sucker",
+  "power": "Drains livestock, leaps huge distances, glowing red eyes",
+  "weakness": "Being fed / offered a bigger meal; daylight",
+  "arena": "Farm, goat pen, jungle edge",
+  "finisher": "Trapped in the pen, fed to sleep"
+ },
+ {
+  "id": "befana",
+  "name": "Befana",
+  "country": "Italy",
+  "flags": [
+   "IT"
+  ],
+  "spawn": 3,
+  "tier": "B",
+  "epithet": "The Christmas Witch",
+  "power": "Flies on a broom, sack of candy and coal, knows who was naughty",
+  "weakness": "A clean house / a kind gift left for her; she must sweep every house",
+  "arena": "Snowy rooftops, chimneys, Jan 5th night",
+  "finisher": "Into the candy sack / coal in the mouth"
+ },
+ {
+  "id": "teke-teke",
+  "name": "Teke Teke",
+  "country": "Japan",
+  "flags": [
+   "JP"
+  ],
+  "spawn": 3,
+  "tier": "B",
+  "epithet": "The Half Girl",
+  "power": "Crawls at impossible speed, cuts victims in half",
+  "weakness": "Being told her story / pity; high places she cannot climb",
+  "arena": "Train station, railway crossing",
+  "finisher": "Given legs (doll) and laid to rest"
+ },
+ {
+  "id": "baba-yaga",
+  "name": "Baba Yaga",
+  "country": "Russia/Slavic",
+  "flags": [
+   "RU"
+  ],
+  "spawn": 3,
+  "tier": "B",
+  "epithet": "The Forest Witch",
+  "power": "House on chicken legs, mortar flight, tests visitors with impossible tasks",
+  "weakness": "Politeness, completing her tasks, her own rules used against her",
+  "arena": "Deep forest, hut clearing",
+  "finisher": "Locked in her own oven (cartoon, non-graphic)"
+ },
+ {
+  "id": "aswang",
+  "name": "Aswang",
+  "country": "Philippines",
+  "flags": [
+   "PH"
+  ],
+  "spawn": 3,
+  "tier": "B",
+  "epithet": "The Night Hunter",
+  "power": "Shape-shifts (dog, bat, pig), long tongue through roofs",
+  "weakness": "Salt, garlic, stingray tail whip, daylight",
+  "arena": "Village rooftops, nipa huts",
+  "finisher": "Salted and driven into dawn"
+ },
+ {
+  "id": "wendigo",
+  "name": "Wendigo",
+  "country": "Canada",
+  "flags": [
+   "CA"
+  ],
+  "spawn": 2,
+  "tier": "C",
+  "epithet": "The Hunger",
+  "power": "Endless hunger, grows as it eats, mimics cries for help",
+  "weakness": "Fire, being fed until it sleeps, winter's end",
+  "arena": "Snowy forest, frozen lake",
+  "finisher": "Melted by fire / fed into hibernation"
+ },
+ {
+  "id": "curupira",
+  "name": "Curupira",
+  "country": "Brazil",
+  "flags": [
+   "BR"
+  ],
+  "spawn": 2,
+  "tier": "C",
+  "epithet": "The Forest Guardian",
+  "power": "Backwards feet confuse trackers, protects animals, illusions",
+  "weakness": "Alcohol/tobacco offerings, following tracks backwards",
+  "arena": "Amazon rainforest",
+  "finisher": "Lost in his own illusion"
+ },
+ {
+  "id": "kitsune",
+  "name": "Kitsune",
+  "country": "Japan",
+  "flags": [
+   "JP"
+  ],
+  "spawn": 2,
+  "tier": "C",
+  "epithet": "The Nine-Tailed Fox",
+  "power": "Illusions, fox-fire, centuries of tricks",
+  "weakness": "Its true form reflected in water/mirror; a promise kept",
+  "arena": "Shrine, bamboo forest, festival",
+  "finisher": "Trapped in its own illusion"
+ },
+ {
+  "id": "mothman",
+  "name": "Mothman",
+  "country": "USA",
+  "flags": [
+   "US"
+  ],
+  "spawn": 2,
+  "tier": "C",
+  "epithet": "The Red-Eyed Omen",
+  "power": "Appears before disasters, hypnotic red eyes, silent flight",
+  "weakness": "Bright floodlights; the disaster passing without him",
+  "arena": "Bridge at night, small town",
+  "finisher": "Blinded and flown into the dark"
+ },
+ {
+  "id": "bigfoot",
+  "name": "Bigfoot",
+  "country": "USA",
+  "flags": [
+   "US"
+  ],
+  "spawn": 2,
+  "tier": "C",
+  "epithet": "The Giant of the Woods",
+  "power": "Immense strength, roar, disappears into forest",
+  "weakness": "Being photographed clearly; offered food, shyness",
+  "arena": "Pine forest, campsite",
+  "finisher": "Photographed and fleeing in embarrassment"
+ },
+ {
+  "id": "headless-horseman",
+  "name": "Headless Horseman",
+  "country": "USA",
+  "flags": [
+   "US"
+  ],
+  "spawn": 2,
+  "tier": "C",
+  "epithet": "The Rider Without a Head",
+  "power": "Rides at night holding a flaming pumpkin head; cannot cross running water",
+  "weakness": "Bridges/running water; his horse can hear what he cannot",
+  "arena": "Covered bridge, pumpkin field",
+  "finisher": "Pumpkin smashed, rider unhorsed"
+ },
+ {
+  "id": "strigoi",
+  "name": "Strigoi",
+  "country": "Romania",
+  "flags": [
+   "RO"
+  ],
+  "spawn": 2,
+  "tier": "C",
+  "epithet": "The Restless Dead",
+  "power": "Vampire-like, drains life, returns to its grave at dawn",
+  "weakness": "Garlic, stakes (cartoon), being kept talking until dawn",
+  "arena": "Castle village, cemetery",
+  "finisher": "Kept busy until sunrise"
+ },
+ {
+  "id": "la-lechuza",
+  "name": "La Lechuza",
+  "country": "Mexico",
+  "flags": [
+   "MX"
+  ],
+  "spawn": 2,
+  "tier": "C",
+  "epithet": "The Owl Witch",
+  "power": "Giant owl with a woman's face, whistles outside windows, snatches the drunk",
+  "weakness": "Prayer, salt, staying indoors, answering nothing",
+  "arena": "Rooftops, desert town",
+  "finisher": "Driven off by church bells"
+ },
+ {
+  "id": "el-cuco",
+  "name": "El Cuco",
+  "country": "Spain",
+  "flags": [
+   "ES"
+  ],
+  "spawn": 2,
+  "tier": "C",
+  "epithet": "The Child Taker",
+  "power": "Takes children who don't sleep; pure shadow",
+  "weakness": "A child who is already asleep / a lullaby; daylight",
+  "arena": "Bedroom hallway, dark house",
+  "finisher": "Sung to sleep himself"
+ },
+ {
+  "id": "yeti",
+  "name": "Yeti",
+  "country": "Nepal",
+  "flags": [
+   "NP"
+  ],
+  "spawn": 2,
+  "tier": "C",
+  "epithet": "The Mountain Giant",
+  "power": "Himalayan strength, snowstorms follow him",
+  "weakness": "Warmth, kindness, being given a scarf/tea",
+  "arena": "Himalayan pass, monastery",
+  "finisher": "Warmed and sent home up the mountain"
+ },
+ {
+  "id": "anansi",
+  "name": "Anansi",
+  "country": "Ghana",
+  "flags": [
+   "GH"
+  ],
+  "spawn": 1,
+  "tier": "D",
+  "epithet": "The Trickster Spider",
+  "power": "Outsmarts everyone, owns all stories, webs of words",
+  "weakness": "A story he hasn't heard; his own tricks quoted back",
+  "arena": "Village under a great tree, storytelling fire",
+  "finisher": "Tangled in his own web of stories"
+ },
+ {
+  "id": "tokoloshe",
+  "name": "Tokoloshe",
+  "country": "South Africa",
+  "flags": [
+   "ZA"
+  ],
+  "spawn": 1,
+  "tier": "D",
+  "epithet": "The Night Gremlin",
+  "power": "Small, invisible to adults, causes mischief and fear at night",
+  "weakness": "Bricks under the bed (raising it), salt, being seen by a child",
+  "arena": "Township bedroom, raised bed",
+  "finisher": "Seen, named, and banished"
+ },
+ {
+  "id": "pontianak",
+  "name": "Pontianak",
+  "country": "Malaysia",
+  "flags": [
+   "MY"
+  ],
+  "spawn": 1,
+  "tier": "D",
+  "epithet": "The Fragrant Ghost",
+  "power": "Beautiful woman, frangipani scent, long nails, laughter",
+  "weakness": "A nail in the back of her neck turns her gentle; frangipani flowers",
+  "arena": "Banana grove, village road",
+  "finisher": "Nailed and turned kind"
+ },
+ {
+  "id": "jiangshi",
+  "name": "Jiangshi",
+  "country": "China",
+  "flags": [
+   "CN"
+  ],
+  "spawn": 1,
+  "tier": "D",
+  "epithet": "The Hopping Vampire",
+  "power": "Hops with stiff arms, drains life-force, talisman on forehead",
+  "weakness": "Holding your breath (it senses breath), sticky rice, mirrors",
+  "arena": "Old temple, bamboo grove",
+  "finisher": "Talisman stuck, frozen mid-hop"
+ },
+ {
+  "id": "gumiho",
+  "name": "Gumiho",
+  "country": "Korea",
+  "flags": [
+   "KR"
+  ],
+  "spawn": 1,
+  "tier": "D",
+  "epithet": "The Nine-Tailed Fox Spirit",
+  "power": "Seductive shapeshifter, fox bead, wants to become human",
+  "weakness": "A kept promise, true love, 100 days without harming",
+  "arena": "Mountain temple, moonlit lake",
+  "finisher": "Given the chance to become human"
+ },
+ {
+  "id": "bunyip",
+  "name": "Bunyip",
+  "country": "Australia",
+  "flags": [
+   "AU"
+  ],
+  "spawn": 1,
+  "tier": "D",
+  "epithet": "The Billabong Beast",
+  "power": "Lurks in swamps/waterholes, terrifying roar, drags victims in",
+  "weakness": "Staying away from water at night; drought",
+  "arena": "Billabong, eucalyptus swamp",
+  "finisher": "Drained pond, stranded and grumpy"
+ },
+ {
+  "id": "kraken",
+  "name": "Kraken",
+  "country": "Norway",
+  "flags": [
+   "NO"
+  ],
+  "spawn": 1,
+  "tier": "D",
+  "epithet": "The Sea Terror",
+  "power": "Giant tentacles drag ships down, whirlpools",
+  "weakness": "Shallow water, being fed a whole catch of fish",
+  "arena": "Fjord, fishing boat",
+  "finisher": "Fed and sinking back to sleep"
+ },
+ {
+  "id": "chudail",
+  "name": "Chudail",
+  "country": "India",
+  "flags": [
+   "IN"
+  ],
+  "spawn": 1,
+  "tier": "D",
+  "epithet": "The Backward-Feet Witch",
+  "power": "Backwards feet, white sari, lures travelers off the road",
+  "weakness": "Iron, turmeric, not following her voice, dawn",
+  "arena": "Village road, banyan tree",
+  "finisher": "Iron circle, dissolved at dawn"
+ },
+ {
+  "id": "jinn",
+  "name": "Jinn",
+  "country": "Middle East",
+  "flags": [],
+  "spawn": 1,
+  "tier": "D",
+  "epithet": "The Smokeless Fire",
+  "power": "Shapeshifting, wishes with a price, ancient pride",
+  "weakness": "Iron, salt, exact wording of wishes, humility",
+  "arena": "Desert ruins, old lamp, oasis",
+  "finisher": "Bound by his own wish's wording"
+ }
+]

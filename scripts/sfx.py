@@ -1,0 +1,41 @@
+"""Builds the sound bed for an episode: python3 scripts/sfx.py ep01  (all sounds are synthesised here, no samples)"""
+import numpy as np,json,sys,wave
+sr=48000;ep=json.load(open(f'episodes/{sys.argv[1]}/episode.json'));N=int(sr*ep['duration']);m=np.zeros(N);bed=np.zeros(N);g=np.random.default_rng(7)
+T=lambda d:np.arange(int(sr*d))/sr
+def put(x,t,v=1,to=None):
+    to=m if to is None else to;i=int(t*sr);n=min(len(x),N-i)
+    if n>0: to[i:i+n]+=x[:n]*v
+def lp(x,f):
+    X=np.fft.rfft(x);q=np.fft.rfftfreq(len(x),1/sr);return np.fft.irfft(X/(1+(q/f)**4),len(x))
+def hp(x,f): return x-lp(x,f)
+noise=lambda d:g.standard_normal(int(sr*d))
+click=lambda:hp(noise(.03),1500)*np.exp(-T(.03)*180)
+def ding(f=1320): t=T(.9);return sum(a*np.sin(2*np.pi*f*k*t)*np.exp(-t*d) for k,a,d in[(1,.5,5),(2.01,.3,7),(3.9,.15,12)])
+def thud(f=70,d=.5): t=T(d);return np.sin(2*np.pi*(f*t+28*(1-np.exp(-t*22))/22*2))*np.exp(-t*8)+lp(noise(d),500)*np.exp(-t*24)*.8
+def whistle(far=False):
+    a=[]
+    for f0,f1,d in[(1175,1245,.42),(880,850,.55)]:
+        t=T(d);f=np.linspace(f0,f1,len(t))*(1+.008*np.sin(2*np.pi*6*t));e=np.minimum(1,np.minimum(t/.05,(d-t)/.09));a.append((np.sin(2*np.pi*np.cumsum(f)/sr)+.06*lp(noise(d),4000))*e)
+    x=np.concatenate(a);out=np.zeros(len(x)+sr)
+    for k in range(1,7): i=int(k*.13*sr);out[i:i+len(x)]+=x*.42**k*(1.8 if far else 1)
+    out[:len(x)]+=x*(.35 if far else 1);return lp(out,1800) if far else out
+snip=lambda:np.concatenate([hp(noise(.07),3500)*np.linspace(.2,1,int(.07*sr)),hp(noise(.12),2500)*np.exp(-T(.12)*40)+np.sin(2*np.pi*3100*T(.12))*np.exp(-T(.12)*35)*.5])
+def swoosh(d=.45): t=T(d);return lp(hp(noise(d),300),2500)*np.sin(np.pi*t/d)**2
+S,F=ep['slot'],ep['fight']
+for a,b in[(0,S['saviorLock']),(S['worldStart']-.3,S['locks'][-1])]:
+    for t in np.arange(a,b,.1333): put(click(),t,.35)
+put(ding(),S['saviorLock'],.5);put(whistle(),S['saviorLock']+.1,.16)
+for i,t in enumerate(S['locks']): put(ding(660*2**(-i/12)),t,.42);put(thud(90,.25),t,.35)
+for t in(S['stamp'],S['arena'],F['left']): put(thud(60,.6),t+.14,.85)
+put(swoosh(),S['end']-.25,.8);put(whistle(True),F['enter']+.2,.12)
+for k in range(4): put(thud(110,.12),F['enter']+.15+k*.24,.22)
+put(snip(),F['snip'],.6);put(snip(),F['snip']+.24,.5)
+put(whistle(),F['whistle'],.4);put(swoosh(.6),F['open'],.45)
+put(swoosh(.4),F['gulp']-.02,1.1);put(thud(48,.9),F['gulp']+.32,1.15)
+t=np.arange(N)/sr
+bed+=.10*np.sin(2*np.pi*55*t)*(1+.4*np.sin(2*np.pi*.5*t))+.05*np.sin(2*np.pi*82.4*t)+.035*np.sin(2*np.pi*58.3*t)
+for k in np.arange(0,ep['duration'],.5): put(thud(52,.3),k,.2 if k%1 else .32,bed)
+for k in np.arange(S['end'],ep['duration'],2): put(lp(np.sin(2*np.pi*(311 if int(k)%4<2 else 293.7)*T(1.8)),900)*np.sin(np.pi*T(1.8)/1.8)**2,k,.05,bed)
+q=np.ones(N);a,b=int((F['gulp']-.5)*sr),int(F['gulp']*sr);f=int(.05*sr);q[a:b]=0;q[a-f:a]=np.linspace(1,0,f);q[b:b+f]=np.linspace(0,1,f)
+x=(m+bed)*q;x=np.tanh(x*.95);x/=max(1,abs(x).max()/.9)
+with wave.open(f'episodes/{sys.argv[1]}/sfx.wav','wb') as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((x*32767).astype('<i2').tobytes())
