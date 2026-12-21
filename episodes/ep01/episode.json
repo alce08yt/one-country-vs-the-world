@@ -263,29 +263,35 @@
    "text": "Who's hunting you tonight?",
    "tag": "ominous",
    "hidden": false,
+   "voice": {
+    "a": 0.03,
+    "b": 1.9000000000000001,
+    "at": 0.12,
+    "speed": 1.0552
+   },
    "words": [
     {
      "w": "Who's",
      "s": 0.12,
-     "e": 0.457,
+     "e": 0.423,
      "key": false
     },
     {
      "w": "hunting",
-     "s": 0.488,
-     "e": 0.93,
+     "s": 0.499,
+     "e": 0.878,
      "key": true
     },
     {
      "w": "you",
-     "s": 0.961,
-     "e": 1.193,
+     "s": 0.954,
+     "e": 1.106,
      "key": false
     },
     {
      "w": "tonight?",
-     "s": 1.224,
-     "e": 1.718,
+     "s": 1.181,
+     "e": 1.75,
      "key": false
     }
    ]
@@ -294,29 +300,35 @@
    "text": "El Silbón, for Venezuela!",
    "tag": "dramatic",
    "hidden": false,
+   "voice": {
+    "a": 2.31,
+    "b": 4.42,
+    "at": 1.95,
+    "speed": 1
+   },
    "words": [
     {
      "w": "El",
      "s": 1.95,
-     "e": 2.161,
+     "e": 2.07,
      "key": false
     },
     {
      "w": "Silbón,",
-     "s": 2.198,
-     "e": 2.719,
+     "s": 2.23,
+     "e": 2.87,
      "key": true
     },
     {
      "w": "for",
-     "s": 2.756,
-     "e": 3.029,
+     "s": 2.95,
+     "e": 3.03,
      "key": false
     },
     {
      "w": "Venezuela!",
-     "s": 3.066,
-     "e": 3.773,
+     "s": 3.11,
+     "e": 3.91,
      "key": true
     }
    ]
@@ -325,23 +337,29 @@
    "text": "Against four nightmares.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 4.51,
+    "b": 6.54,
+    "at": 4.4,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Against",
      "s": 4.4,
-     "e": 4.921,
+     "e": 4.8,
      "key": false
     },
     {
      "w": "four",
-     "s": 4.958,
-     "e": 5.293,
+     "s": 4.96,
+     "e": 5.2,
      "key": false
     },
     {
      "w": "nightmares.",
-     "s": 5.33,
-     "e": 6.099,
+     "s": 5.36,
+     "e": 6.28,
      "key": true
     }
    ]
@@ -350,29 +368,35 @@
    "text": "Christmas monsters came early.",
    "tag": "mischievous",
    "hidden": false,
+   "voice": {
+    "a": 7.001,
+    "b": 8.9,
+    "at": 7.7,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Christmas",
      "s": 7.7,
-     "e": 8.345,
+     "e": 7.769,
      "key": true
     },
     {
      "w": "monsters",
-     "s": 8.382,
-     "e": 8.965,
+     "s": 7.849,
+     "e": 8.329,
      "key": false
     },
     {
      "w": "came",
-     "s": 9.002,
-     "e": 9.337,
+     "s": 8.409,
+     "e": 8.569,
      "key": false
     },
     {
      "w": "early.",
-     "s": 9.374,
-     "e": 9.833,
+     "s": 8.649,
+     "e": 9.449,
      "key": false
     }
    ]
@@ -381,35 +405,41 @@
    "text": "They picked the wrong road.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 8.87,
+    "b": 10.54,
+    "at": 10.7,
+    "speed": 1
+   },
    "words": [
     {
      "w": "They",
      "s": 10.7,
-     "e": 11.035,
+     "e": 10.82,
      "key": false
     },
     {
      "w": "picked",
-     "s": 11.072,
-     "e": 11.531,
+     "s": 10.94,
+     "e": 11.06,
      "key": false
     },
     {
      "w": "the",
-     "s": 11.568,
-     "e": 11.841,
+     "s": 11.1,
+     "e": 11.14,
      "key": false
     },
     {
      "w": "wrong",
-     "s": 11.878,
-     "e": 12.275,
+     "s": 11.22,
+     "e": 11.54,
      "key": true
     },
     {
      "w": "road.",
-     "s": 12.312,
-     "e": 12.709,
+     "s": 11.62,
+     "e": 12.22,
      "key": false
     }
    ]
@@ -418,29 +448,35 @@
    "text": "Kuchisake-Onna raises her scissors.",
    "tag": "ominous",
    "hidden": false,
+   "voice": {
+    "a": 10.657,
+    "b": 13.58,
+    "at": 13.45,
+    "speed": 1.25
+   },
    "words": [
     {
      "w": "Kuchisake-Onna",
      "s": 13.45,
-     "e": 14.201,
+     "e": 14.356,
      "key": false
     },
     {
      "w": "raises",
-     "s": 14.23,
-     "e": 14.591,
+     "s": 14.484,
+     "e": 14.804,
      "key": false
     },
     {
      "w": "her",
-     "s": 14.62,
-     "e": 14.835,
+     "s": 14.9,
+     "e": 14.996,
      "key": false
     },
     {
      "w": "scissors.",
-     "s": 14.864,
-     "e": 15.371,
+     "s": 15.028,
+     "e": 15.668,
      "key": true
     }
    ]
@@ -449,23 +485,29 @@
    "text": "Am I pretty?",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 13.709999999999999,
+    "b": 14.78,
+    "at": 15.65,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Am",
      "s": 15.65,
-     "e": 15.861,
+     "e": 15.81,
      "key": false
     },
     {
      "w": "I",
-     "s": 15.898,
-     "e": 16.047,
+     "s": 15.85,
+     "e": 15.89,
      "key": false
     },
     {
      "w": "pretty?",
-     "s": 16.084,
-     "e": 16.605,
+     "s": 16.05,
+     "e": 16.57,
      "key": true
     }
    ]
@@ -474,29 +516,35 @@
    "text": "Never answer her directly.",
    "tag": "whispering",
    "hidden": false,
+   "voice": {
+    "a": 14.91,
+    "b": 16.82,
+    "at": 17.1,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Never",
      "s": 17.1,
-     "e": 17.492,
+     "e": 17.34,
      "key": true
     },
     {
      "w": "answer",
-     "s": 17.529,
-     "e": 17.983,
+     "s": 17.5,
+     "e": 17.74,
      "key": false
     },
     {
      "w": "her",
-     "s": 18.019,
-     "e": 18.289,
+     "s": 17.82,
+     "e": 17.98,
      "key": false
     },
     {
      "w": "directly.",
-     "s": 18.326,
-     "e": 18.963,
+     "s": 18.06,
+     "e": 18.86,
      "key": false
     }
    ]
@@ -505,17 +553,23 @@
    "text": "He whistled.",
    "tag": "mischievous",
    "hidden": false,
+   "voice": {
+    "a": 16.99,
+    "b": 17.94,
+    "at": 19.85,
+    "speed": 1
+   },
    "words": [
     {
      "w": "He",
      "s": 19.85,
-     "e": 20.061,
+     "e": 19.93,
      "key": false
     },
     {
      "w": "whistled.",
-     "s": 20.098,
-     "e": 20.743,
+     "s": 20.01,
+     "e": 20.65,
      "key": true
     }
    ]
@@ -524,23 +578,29 @@
    "text": "The sack answered.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 17.95,
+    "b": 19.34,
+    "at": 22.0,
+    "speed": 1
+   },
    "words": [
     {
      "w": "The",
      "s": 22.0,
-     "e": 22.273,
+     "e": 22.16,
      "key": false
     },
     {
      "w": "sack",
-     "s": 22.31,
-     "e": 22.645,
+     "s": 22.2,
+     "e": 22.48,
      "key": true
     },
     {
      "w": "answered.",
-     "s": 22.682,
-     "e": 23.327,
+     "s": 22.56,
+     "e": 23.24,
      "key": false
     }
    ]
@@ -549,59 +609,65 @@
    "text": "La Llorona cries by the river to drown him.",
    "tag": "ominous",
    "hidden": false,
+   "voice": {
+    "a": 19.47,
+    "b": 22.700000000000003,
+    "at": 24.15,
+    "speed": 1
+   },
    "words": [
     {
      "w": "La",
      "s": 24.15,
-     "e": 24.352,
+     "e": 24.23,
      "key": false
     },
     {
      "w": "Llorona",
-     "s": 24.388,
-     "e": 24.887,
+     "s": 24.31,
+     "e": 24.87,
      "key": true
     },
     {
      "w": "cries",
-     "s": 24.923,
-     "e": 25.303,
+     "s": 24.95,
+     "e": 25.43,
      "key": false
     },
     {
      "w": "by",
-     "s": 25.339,
-     "e": 25.541,
+     "s": 25.51,
+     "e": 25.59,
      "key": false
     },
     {
      "w": "the",
-     "s": 25.576,
-     "e": 25.838,
+     "s": 25.67,
+     "e": 25.75,
      "key": false
     },
     {
      "w": "river",
-     "s": 25.874,
-     "e": 26.254,
+     "s": 25.83,
+     "e": 26.07,
      "key": false
     },
     {
      "w": "to",
-     "s": 26.29,
-     "e": 26.492,
+     "s": 26.15,
+     "e": 26.31,
      "key": false
     },
     {
      "w": "drown",
-     "s": 26.527,
-     "e": 26.908,
+     "s": 26.35,
+     "e": 26.71,
      "key": true
     },
     {
      "w": "him.",
-     "s": 26.943,
-     "e": 27.264,
+     "s": 26.79,
+     "e": 27.23,
      "key": false
     }
    ]
@@ -610,53 +676,59 @@
    "text": "She follows any voice that sounds like family.",
    "tag": "whispering",
    "hidden": false,
+   "voice": {
+    "a": 22.83,
+    "b": 25.82,
+    "at": 27.6,
+    "speed": 1
+   },
    "words": [
     {
      "w": "She",
      "s": 27.6,
-     "e": 27.84,
+     "e": 27.76,
      "key": false
     },
     {
      "w": "follows",
-     "s": 27.873,
-     "e": 28.331,
+     "s": 27.96,
+     "e": 28.24,
      "key": false
     },
     {
      "w": "any",
-     "s": 28.364,
-     "e": 28.604,
+     "s": 28.32,
+     "e": 28.48,
      "key": false
     },
     {
      "w": "voice",
-     "s": 28.636,
-     "e": 28.985,
+     "s": 28.56,
+     "e": 28.88,
      "key": true
     },
     {
      "w": "that",
-     "s": 29.018,
-     "e": 29.313,
+     "s": 28.96,
+     "e": 29.12,
      "key": false
     },
     {
      "w": "sounds",
-     "s": 29.345,
-     "e": 29.749,
+     "s": 29.2,
+     "e": 29.44,
      "key": false
     },
     {
      "w": "like",
-     "s": 29.782,
-     "e": 30.076,
+     "s": 29.52,
+     "e": 29.68,
      "key": false
     },
     {
      "w": "family.",
-     "s": 30.109,
-     "e": 30.567,
+     "s": 29.76,
+     "e": 30.44,
      "key": true
     }
    ]
@@ -665,29 +737,35 @@
    "text": "He counted his bones.",
    "tag": "mischievous",
    "hidden": false,
+   "voice": {
+    "a": 25.95,
+    "b": 27.700000000000003,
+    "at": 30.8,
+    "speed": 1.0667
+   },
    "words": [
     {
      "w": "He",
      "s": 30.8,
-     "e": 30.996,
+     "e": 30.95,
      "key": false
     },
     {
      "w": "counted",
-     "s": 31.031,
-     "e": 31.515,
+     "s": 31.062,
+     "e": 31.25,
      "key": false
     },
     {
      "w": "his",
-     "s": 31.55,
-     "e": 31.804,
+     "s": 31.325,
+     "e": 31.475,
      "key": false
     },
     {
      "w": "bones.",
-     "s": 31.838,
-     "e": 32.265,
+     "s": 31.55,
+     "e": 32.3,
      "key": true
     }
    ]
@@ -696,29 +774,35 @@
    "text": "She came running home.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 27.63,
+    "b": 29.18,
+    "at": 33.1,
+    "speed": 1
+   },
    "words": [
     {
      "w": "She",
      "s": 33.1,
-     "e": 33.373,
+     "e": 33.26,
      "key": false
     },
     {
      "w": "came",
-     "s": 33.41,
-     "e": 33.745,
+     "s": 33.34,
+     "e": 33.58,
      "key": false
     },
     {
      "w": "running",
-     "s": 33.782,
-     "e": 34.303,
+     "s": 33.74,
+     "e": 33.9,
      "key": false
     },
     {
      "w": "home.",
-     "s": 34.34,
-     "e": 34.737,
+     "s": 34.1,
+     "e": 34.5,
      "key": true
     }
    ]
@@ -727,29 +811,35 @@
    "text": "Krampus rattles his chains.",
    "tag": "dramatic",
    "hidden": false,
+   "voice": {
+    "a": 29.31,
+    "b": 31.46,
+    "at": 35.15,
+    "speed": 1.0811
+   },
    "words": [
     {
      "w": "Krampus",
      "s": 35.15,
-     "e": 35.636,
+     "e": 35.594,
      "key": true
     },
     {
      "w": "rattles",
-     "s": 35.67,
-     "e": 36.156,
+     "s": 35.742,
+     "e": 36.038,
      "key": false
     },
     {
      "w": "his",
-     "s": 36.191,
-     "e": 36.445,
+     "s": 36.149,
+     "e": 36.26,
      "key": false
     },
     {
      "w": "chains.",
-     "s": 36.48,
-     "e": 36.965,
+     "s": 36.482,
+     "e": 37.0,
      "key": false
     }
    ]
@@ -758,35 +848,41 @@
    "text": "This time, he might lose.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 31.39,
+    "b": 33.54,
+    "at": 37.3,
+    "speed": 1.1765
+   },
    "words": [
     {
      "w": "This",
      "s": 37.3,
-     "e": 37.596,
+     "e": 37.436,
      "key": false
     },
     {
      "w": "time,",
-     "s": 37.629,
-     "e": 37.98,
+     "s": 37.504,
+     "e": 37.878,
      "key": false
     },
     {
      "w": "he",
-     "s": 38.013,
-     "e": 38.199,
+     "s": 37.912,
+     "e": 38.048,
      "key": false
     },
     {
      "w": "might",
-     "s": 38.232,
-     "e": 38.583,
+     "s": 38.15,
+     "e": 38.252,
      "key": false
     },
     {
      "w": "lose.",
-     "s": 38.616,
-     "e": 38.967,
+     "s": 38.32,
+     "e": 39.0,
      "key": true
     }
    ]
@@ -795,71 +891,77 @@
    "text": "If the whistle sounds far away, he is already behind you.",
    "tag": "whispering",
    "hidden": false,
+   "voice": {
+    "a": 33.470000000000006,
+    "b": 37.46,
+    "at": 39.2,
+    "speed": 1.0378
+   },
    "words": [
     {
      "w": "If",
      "s": 39.2,
-     "e": 39.382,
+     "e": 39.277,
      "key": false
     },
     {
      "w": "the",
-     "s": 39.414,
-     "e": 39.65,
+     "s": 39.354,
+     "e": 39.431,
      "key": false
     },
     {
      "w": "whistle",
-     "s": 39.683,
-     "e": 40.133,
+     "s": 39.47,
+     "e": 39.74,
      "key": false
     },
     {
      "w": "sounds",
-     "s": 40.165,
-     "e": 40.562,
+     "s": 39.817,
+     "e": 40.125,
      "key": false
     },
     {
      "w": "far",
-     "s": 40.594,
-     "e": 40.83,
+     "s": 40.202,
+     "e": 40.356,
      "key": true
     },
     {
      "w": "away,",
-     "s": 40.862,
-     "e": 41.206,
+     "s": 40.51,
+     "e": 41.127,
      "key": false
     },
     {
      "w": "he",
-     "s": 41.238,
-     "e": 41.42,
+     "s": 41.204,
+     "e": 41.281,
      "key": false
     },
     {
      "w": "is",
-     "s": 41.452,
-     "e": 41.634,
+     "s": 41.358,
+     "e": 41.435,
      "key": false
     },
     {
      "w": "already",
-     "s": 41.667,
-     "e": 42.117,
+     "s": 41.513,
+     "e": 41.898,
      "key": false
     },
     {
      "w": "behind",
-     "s": 42.149,
-     "e": 42.546,
+     "s": 42.014,
+     "e": 42.36,
      "key": true
     },
     {
      "w": "you.",
-     "s": 42.578,
-     "e": 42.868,
+     "s": 42.438,
+     "e": 42.9,
      "key": false
     }
    ]
@@ -868,29 +970,35 @@
    "text": "Krampus never learned that.",
    "tag": "mischievous",
    "hidden": false,
+   "voice": {
+    "a": 37.39,
+    "b": 39.38,
+    "at": 43.8,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Krampus",
      "s": 43.8,
-     "e": 44.321,
+     "e": 44.28,
      "key": false
     },
     {
      "w": "never",
-     "s": 44.358,
-     "e": 44.755,
+     "s": 44.36,
+     "e": 44.6,
      "key": true
     },
     {
      "w": "learned",
-     "s": 44.792,
-     "e": 45.313,
+     "s": 44.68,
+     "e": 44.92,
      "key": false
     },
     {
      "w": "that.",
-     "s": 45.35,
-     "e": 45.747,
+     "s": 45.0,
+     "e": 45.64,
      "key": false
     }
    ]
@@ -899,17 +1007,23 @@
    "text": "La Befana.",
    "tag": "dramatic",
    "hidden": false,
+   "voice": {
+    "a": 39.31,
+    "b": 40.58,
+    "at": 46.1,
+    "speed": 1.2444
+   },
    "words": [
     {
      "w": "La",
      "s": 46.1,
-     "e": 46.311,
+     "e": 46.164,
      "key": false
     },
     {
      "w": "Befana.",
-     "s": 46.348,
-     "e": 46.869,
+     "s": 46.229,
+     "e": 47.0,
      "key": true
     }
    ]
@@ -918,23 +1032,29 @@
    "text": "Sack against sack.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 40.510000000000005,
+    "b": 42.26,
+    "at": 47.1,
+    "speed": 1.2308
+   },
    "words": [
     {
      "w": "Sack",
      "s": 47.1,
-     "e": 47.419,
+     "e": 47.295,
      "key": false
     },
     {
      "w": "against",
-     "s": 47.455,
-     "e": 47.951,
+     "s": 47.425,
+     "e": 47.75,
      "key": true
     },
     {
      "w": "sack.",
-     "s": 47.986,
-     "e": 48.365,
+     "s": 47.88,
+     "e": 48.4,
      "key": false
     }
    ]
@@ -943,35 +1063,41 @@
    "text": "She knows he's been naughty.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 42.230000000000004,
+    "b": 44.1,
+    "at": 48.6,
+    "speed": 1.075
+   },
    "words": [
     {
      "w": "She",
      "s": 48.6,
-     "e": 48.807,
+     "e": 48.712,
      "key": false
     },
     {
      "w": "knows",
-     "s": 48.835,
-     "e": 49.136,
+     "s": 48.786,
+     "e": 49.084,
      "key": false
     },
     {
      "w": "he's",
-     "s": 49.165,
-     "e": 49.419,
+     "s": 49.121,
+     "e": 49.233,
      "key": false
     },
     {
      "w": "been",
-     "s": 49.447,
-     "e": 49.701,
+     "s": 49.307,
+     "e": 49.456,
      "key": false
     },
     {
      "w": "naughty.",
-     "s": 49.729,
-     "e": 50.172,
+     "s": 49.53,
+     "e": 50.2,
      "key": true
     }
    ]
@@ -980,17 +1106,23 @@
    "text": "Two sacks.",
    "tag": "ominous",
    "hidden": false,
+   "voice": {
+    "a": 44.03,
+    "b": 45.300000000000004,
+    "at": 50.35,
+    "speed": 1.25
+   },
    "words": [
     {
      "w": "Two",
      "s": 50.35,
-     "e": 50.604,
+     "e": 50.478,
      "key": true
     },
     {
      "w": "sacks.",
-     "s": 50.638,
-     "e": 51.065,
+     "s": 50.606,
+     "e": 51.246,
      "key": false
     }
    ]
@@ -999,23 +1131,29 @@
    "text": "One brings gifts.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 45.230000000000004,
+    "b": 46.9,
+    "at": 51.15,
+    "speed": 1.25
+   },
    "words": [
     {
      "w": "One",
      "s": 51.15,
-     "e": 51.349,
+     "e": 51.278,
      "key": false
     },
     {
      "w": "brings",
-     "s": 51.376,
-     "e": 51.711,
+     "s": 51.342,
+     "e": 51.598,
      "key": false
     },
     {
      "w": "gifts.",
-     "s": 51.738,
-     "e": 52.073,
+     "s": 51.662,
+     "e": 52.366,
      "key": true
     }
    ]
@@ -1024,23 +1162,29 @@
    "text": "One brings bones.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 46.910000000000004,
+    "b": 48.660000000000004,
+    "at": 52.15,
+    "speed": 1.25
+   },
    "words": [
     {
      "w": "One",
      "s": 52.15,
-     "e": 52.349,
+     "e": 52.278,
      "key": false
     },
     {
      "w": "brings",
-     "s": 52.376,
-     "e": 52.711,
+     "s": 52.342,
+     "e": 52.598,
      "key": false
     },
     {
      "w": "bones.",
-     "s": 52.738,
-     "e": 53.073,
+     "s": 52.662,
+     "e": 53.43,
      "key": true
     }
    ]
@@ -1049,35 +1193,41 @@
    "text": "She must sweep every house.",
    "tag": "mischievous",
    "hidden": false,
+   "voice": {
+    "a": 48.59,
+    "b": 50.660000000000004,
+    "at": 53.15,
+    "speed": 1.25
+   },
    "words": [
     {
      "w": "She",
      "s": 53.15,
-     "e": 53.343,
+     "e": 53.278,
      "key": false
     },
     {
      "w": "must",
-     "s": 53.37,
-     "e": 53.607,
+     "s": 53.342,
+     "e": 53.47,
      "key": false
     },
     {
      "w": "sweep",
-     "s": 53.633,
-     "e": 53.915,
+     "s": 53.502,
+     "e": 53.726,
      "key": true
     },
     {
      "w": "every",
-     "s": 53.941,
-     "e": 54.222,
+     "s": 53.854,
+     "e": 54.046,
      "key": false
     },
     {
      "w": "house.",
-     "s": 54.248,
-     "e": 54.574,
+     "s": 54.11,
+     "e": 54.686,
      "key": false
     }
    ]
@@ -1086,29 +1236,35 @@
    "text": "She swept herself in.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 50.59,
+    "b": 52.18,
+    "at": 54.65,
+    "speed": 1.1077
+   },
    "words": [
     {
      "w": "She",
      "s": 54.65,
-     "e": 54.87,
+     "e": 54.722,
      "key": false
     },
     {
      "w": "swept",
-     "s": 54.9,
-     "e": 55.22,
+     "s": 54.794,
+     "e": 55.011,
      "key": false
     },
     {
      "w": "herself",
-     "s": 55.25,
-     "e": 55.67,
+     "s": 55.083,
+     "e": 55.372,
      "key": true
     },
     {
      "w": "in.",
-     "s": 55.7,
-     "e": 55.92,
+     "s": 55.444,
+     "e": 55.95,
      "key": false
     }
    ]
@@ -1117,23 +1273,29 @@
    "text": "Venezuela, three points!",
    "tag": "excited",
    "hidden": false,
+   "voice": {
+    "a": 52.11,
+    "b": 54.18,
+    "at": 56.3,
+    "speed": 1.0667
+   },
    "words": [
     {
      "w": "Venezuela,",
      "s": 56.3,
-     "e": 57.007,
+     "e": 57.05,
      "key": true
     },
     {
      "w": "three",
-     "s": 57.044,
-     "e": 57.441,
+     "s": 57.163,
+     "e": 57.275,
      "key": false
     },
     {
      "w": "points!",
-     "s": 57.478,
-     "e": 57.999,
+     "s": 57.425,
+     "e": 58.1,
      "key": false
     }
    ]
@@ -1142,47 +1304,53 @@
    "text": "Comment your country to boost its spawn.",
    "tag": "",
    "hidden": true,
+   "voice": {
+    "a": 54.11,
+    "b": 56.74,
+    "at": 58.6,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Comment",
      "s": 58.6,
-     "e": 59.121,
+     "e": 58.92,
      "key": false
     },
     {
      "w": "your",
-     "s": 59.158,
-     "e": 59.493,
+     "s": 59.0,
+     "e": 59.16,
      "key": false
     },
     {
      "w": "country",
-     "s": 59.53,
-     "e": 60.051,
+     "s": 59.24,
+     "e": 59.56,
      "key": true
     },
     {
      "w": "to",
-     "s": 60.088,
-     "e": 60.299,
+     "s": 59.64,
+     "e": 59.72,
      "key": false
     },
     {
      "w": "boost",
-     "s": 60.336,
-     "e": 60.733,
+     "s": 59.88,
+     "e": 60.12,
      "key": false
     },
     {
      "w": "its",
-     "s": 60.77,
-     "e": 61.043,
+     "s": 60.24,
+     "e": 60.36,
      "key": false
     },
     {
      "w": "spawn.",
-     "s": 61.08,
-     "e": 61.539,
+     "s": 60.6,
+     "e": 61.08,
      "key": false
     }
    ]
