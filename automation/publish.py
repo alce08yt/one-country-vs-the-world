@@ -48,4 +48,5 @@ def check():
     org=gql('query{account{organizations{id}}}')['account']['organizations'][0]['id']
     c=gql('query($i:ChannelsInput!){channels(input:$i){id name service isDisconnected}}',{'i':{'organizationId':org}})['channels']
     print('channels:',[(x['service'],x['name'],'disconnected' if x['isDisconnected'] else 'ok') for x in c]);print('next slot:',slot(dt.datetime.now(dt.timezone.utc)))
+    for e,v in json.load(open(P)).items(): print('post:',e,gql('query($i:PostInput!){post(input:$i){status dueAt sentAt externalLink}}',{'i':{'id':v['post']}})['post'])
 if __name__=='__main__': {'next':lambda:print(nxt()),'check':check,'send':lambda:send(sys.argv[2])}[sys.argv[1]]()
