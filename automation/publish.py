@@ -15,7 +15,7 @@ def nxt():
     for d in sorted(Path('episodes').glob('ep*')):
         e=json.load(open(d/'episode.json'))
         if d.name in done: continue
-        return d.name if e.get('approved') is True and (d/'voice.mp3').exists() and (d/'caption.txt').exists() else ''
+        return d.name if e.get('approved') is True and (d/'caption.txt').exists() else ''
     return ''
 def req(url,data,h):
     r=urllib.request.Request(url,data,{'Authorization':'Bearer '+os.environ['BUFFER_API_KEY'],'User-Agent':'one-country',**h})
@@ -25,6 +25,7 @@ def gql(q,v={}):
     if j.get('errors'): sys.exit('Buffer: '+json.dumps(j['errors']))
     return j['data']
 def send(ep):
+    if not Path(f'episodes/{ep}/voice.mp3').exists(): sys.exit('no narration, not publishing')
     done=json.load(open(P))
     if ep in done: sys.exit(ep+' already sent')
     f=Path(f'renders/{ep}.mp4').read_bytes();assert len(f)<100e6,'over 100 MB'

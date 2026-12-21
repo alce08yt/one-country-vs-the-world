@@ -20,6 +20,12 @@ jobs:
       - if: steps.pick.outputs.ep == ''
         run: echo "::notice::No approved episode is waiting."
       - if: steps.pick.outputs.ep != ''
+        env: {EP: "${{ steps.pick.outputs.ep }}", ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}"}
+        run: |
+          git config user.name episode-bot && git config user.email bot@users.noreply.github.com
+          python3 automation/voice.py "$EP" && python3 "episodes/$EP/build.py"
+          git add episodes && (git diff --cached --quiet || (git commit -m "Narration for $EP" && git pull --rebase && git push))
+      - if: steps.pick.outputs.ep != ''
         env: {EP: "${{ steps.pick.outputs.ep }}"}
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg python3-numpy
@@ -32,5 +38,4 @@ jobs:
         env: {EP: "${{ steps.pick.outputs.ep }}", BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
         run: |
           python3 automation/publish.py send "$EP"
-          git config user.name episode-bot && git config user.email bot@users.noreply.github.com
           git add automation/published.json && git commit -m "Scheduled $EP" && git push

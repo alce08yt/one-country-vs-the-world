@@ -261,6 +261,7 @@
  "script": [
   {
    "text": "Who's hunting you tonight?",
+   "tag": "ominous",
    "hidden": false,
    "words": [
     {
@@ -291,6 +292,7 @@
   },
   {
    "text": "El Silbón, for Venezuela!",
+   "tag": "dramatic",
    "hidden": false,
    "words": [
     {
@@ -321,6 +323,7 @@
   },
   {
    "text": "Against four nightmares.",
+   "tag": "",
    "hidden": false,
    "words": [
     {
@@ -345,6 +348,7 @@
   },
   {
    "text": "Christmas monsters came early.",
+   "tag": "mischievous",
    "hidden": false,
    "words": [
     {
@@ -375,6 +379,7 @@
   },
   {
    "text": "They picked the wrong road.",
+   "tag": "",
    "hidden": false,
    "words": [
     {
@@ -411,6 +416,7 @@
   },
   {
    "text": "Kuchisake-Onna raises her scissors.",
+   "tag": "ominous",
    "hidden": false,
    "words": [
     {
@@ -441,6 +447,7 @@
   },
   {
    "text": "Am I pretty?",
+   "tag": "",
    "hidden": false,
    "words": [
     {
@@ -465,6 +472,7 @@
   },
   {
    "text": "Never answer her directly.",
+   "tag": "whispering",
    "hidden": false,
    "words": [
     {
@@ -495,6 +503,7 @@
   },
   {
    "text": "He whistled.",
+   "tag": "mischievous",
    "hidden": false,
    "words": [
     {
@@ -513,6 +522,7 @@
   },
   {
    "text": "The sack answered.",
+   "tag": "",
    "hidden": false,
    "words": [
     {
@@ -537,6 +547,7 @@
   },
   {
    "text": "La Llorona cries by the river to drown him.",
+   "tag": "ominous",
    "hidden": false,
    "words": [
     {
@@ -597,6 +608,7 @@
   },
   {
    "text": "She follows any voice that sounds like family.",
+   "tag": "whispering",
    "hidden": false,
    "words": [
     {
@@ -651,6 +663,7 @@
   },
   {
    "text": "He counted his bones.",
+   "tag": "mischievous",
    "hidden": false,
    "words": [
     {
@@ -681,6 +694,7 @@
   },
   {
    "text": "She came running home.",
+   "tag": "",
    "hidden": false,
    "words": [
     {
@@ -711,6 +725,7 @@
   },
   {
    "text": "Krampus rattles his chains.",
+   "tag": "dramatic",
    "hidden": false,
    "words": [
     {
@@ -741,6 +756,7 @@
   },
   {
    "text": "This time, he might lose.",
+   "tag": "",
    "hidden": false,
    "words": [
     {
@@ -777,6 +793,7 @@
   },
   {
    "text": "If the whistle sounds far away, he is already behind you.",
+   "tag": "whispering",
    "hidden": false,
    "words": [
     {
@@ -849,6 +866,7 @@
   },
   {
    "text": "Krampus never learned that.",
+   "tag": "mischievous",
    "hidden": false,
    "words": [
     {
@@ -879,6 +897,7 @@
   },
   {
    "text": "La Befana.",
+   "tag": "dramatic",
    "hidden": false,
    "words": [
     {
@@ -897,6 +916,7 @@
   },
   {
    "text": "Sack against sack.",
+   "tag": "",
    "hidden": false,
    "words": [
     {
@@ -921,6 +941,7 @@
   },
   {
    "text": "She knows he's been naughty.",
+   "tag": "",
    "hidden": false,
    "words": [
     {
@@ -957,6 +978,7 @@
   },
   {
    "text": "Two sacks.",
+   "tag": "ominous",
    "hidden": false,
    "words": [
     {
@@ -975,6 +997,7 @@
   },
   {
    "text": "One brings gifts.",
+   "tag": "",
    "hidden": false,
    "words": [
     {
@@ -999,6 +1022,7 @@
   },
   {
    "text": "One brings bones.",
+   "tag": "",
    "hidden": false,
    "words": [
     {
@@ -1023,6 +1047,7 @@
   },
   {
    "text": "She must sweep every house.",
+   "tag": "mischievous",
    "hidden": false,
    "words": [
     {
@@ -1059,6 +1084,7 @@
   },
   {
    "text": "She swept herself in.",
+   "tag": "",
    "hidden": false,
    "words": [
     {
@@ -1089,6 +1115,7 @@
   },
   {
    "text": "Venezuela, three points!",
+   "tag": "excited",
    "hidden": false,
    "words": [
     {
@@ -1113,6 +1140,7 @@
   },
   {
    "text": "Comment your country to boost its spawn.",
+   "tag": "",
    "hidden": true,
    "words": [
     {

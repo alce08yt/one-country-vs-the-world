@@ -1,5 +1,6 @@
 """Writes episodes/ep01/episode.json. Line slots are fixed; voice timings, once measured, live in episodes/ep01/voice.json."""
 import json,os
+APPROVED=False
 A=[13.4,24,35,46];END=56;DUR=63;SH=6.6;W=[15.42+SH,33.0,43.75,54.3]
 # text, start, latest end, orange words
 L=[("Who's hunting you tonight?",.12,1.75,['hunting']),("El Silbón, for Venezuela!",1.95,4.2,['Silbón,','Venezuela!']),("Against four nightmares.",4.4,6.7,['nightmares.']),
@@ -10,9 +11,10 @@ L=[("Who's hunting you tonight?",.12,1.75,['hunting']),("El Silbón, for Venezue
 ("La Befana.",46.1,47.0,['Befana.']),("Sack against sack.",47.1,48.4,['against']),("She knows he's been naughty.",48.6,50.2,['naughty.']),("Two sacks.",50.35,51.1,['Two']),("One brings gifts.",51.15,52.1,['gifts.']),("One brings bones.",52.15,53.1,['bones.']),("She must sweep every house.",53.15,54.6,['sweep']),("She swept herself in.",54.65,55.95,['herself']),
 ("Venezuela, three points!",56.3,58.1,['Venezuela,']),("Comment your country to boost its spawn.",58.6,61.8,['country'])]
 vp='episodes/ep01/voice.json';V=json.load(open(vp)) if os.path.exists(vp) else None
+TAG={0:'ominous',1:'dramatic',3:'mischievous',5:'ominous',7:'whispering',8:'mischievous',10:'ominous',11:'whispering',12:'mischievous',14:'dramatic',16:'whispering',17:'mischievous',18:'dramatic',21:'ominous',24:'mischievous',26:'excited'}
 script=[]
 for i,(t,a,b,k) in enumerate(L):
-    ws=t.split();o=dict(text=t,hidden=i==len(L)-1)
+    ws=t.split();o=dict(text=t,tag=TAG.get(i,''),hidden=i==len(L)-1)
     if V:
         src=V[i];d=src[-1][1]-src[0][0];sp=min(1.25,max(1,d/(b-a)));o['voice']=dict(a=max(0,src[0][0]-.05),b=src[-1][1]+.10,at=a,speed=round(sp,4));tm=[((s-src[0][0])/sp+a,(e-src[0][0])/sp+a) for s,e in src]
     else:
@@ -62,5 +64,5 @@ for t in(58,58.9,60.6): x('tok',t,.25)
 x('swoosh',DUR-.6,.7)
 hits=[[S['saviorLock'],.6]]+[[l,.6] for l in S['locks']]+[[S['stamp']+.13,.7],[S['arena']+.13,.7],[11.4,.9],[F['snip']+SH,1.3],[19.9,.4],[20.2,.4],[26.05,.8],[35.25,.6],[35.67,.6],[36.1,.6],[36.5,.6],[37.2,1.4],[48.12,1.6]]+[[49.13+i*.2,.5] for i in range(6)]+[[w,1.6] for w in W]+[[w+.66,.5] for w in W]
 json.dump(dict(episode=1,scripted=True,seed=None,savior="el-silbon",nightmares=["kuchisake-onna","la-llorona","krampus","befana"],events=["FAMILY_SPAWN"],arena=dict(type="home",id="venezuelan-plains"),outcome="win",points={"VE":3},
- approved=False,duration=DUR,shift1=SH,fights=A,end=END,wins=W,slot=S,fight=F,hits=sorted(hits),quiet=[[w-.52,w-.02] for w in W],
+ approved=APPROVED,duration=DUR,shift1=SH,fights=A,end=END,wins=W,slot=S,fight=F,hits=sorted(hits),quiet=[[w-.52,w-.02] for w in W],
  survival=[[6.9,60],[8.8,52],[9.9,44],[F['snip']+SH,35],[W[0]+.15,50],[26.05,38],[W[1]+.15,55],[37.2,15],[W[2]+.15,32],[48.12,20],[49.6,4],[W[3]+.15,24]],script=script,sfx=X),open('episodes/ep01/episode.json','w'),ensure_ascii=False,indent=1)
