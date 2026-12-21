@@ -74,7 +74,7 @@ const Fight:React.FC<{t:number;f:any}>=({t,f})=>{
  const loc=(w:P):P=>[(w[0]-sx0)/grow*dir,(w[1]-G)/grow];const shx=T(-58,-268);
  const sil:SP={lean,hip,fN:sf(sp,-52-rec*40-cr*50),fF:sf(sp+Math.PI,58+cr*60+rec*10),sack:sackOn?1:0,full:hoist?1:0,kick:hoist?Math.exp(-(t-15.42)*.9)*Math.sin((t-15.42)*15):0,swing:Math.sin(t*2.1)*3+(stride?Math.sin(sp*2)*9:0)-rec*12-lean*35+(hoist?Math.exp(-(t-15.42)*2)*Math.sin(t*9)*12:0),
   hN:sackOn?[shx[0]+62,shx[1]+6]:loc([sack[0]+8,sack[1]-152*so]),
-  hF:!sackOn?loc([sack[0]-26,sack[1]+60]):hoist?[T(150,-440)[0]*vic+120*(1-vic),T(150,-470)[1]*vic-420*(1-vic)]:[150+rec*60-whA*20+(stride?Math.sin(sp)*90:0),-430-rec*330-whA*330+(stride?0:Math.sin(t*2.3)*10)],
+  hF:!sackOn?loc([sack[0]-26,sack[1]+60]):hoist?[T(150,-440)[0]*vic+120*(1-vic),T(150,-470)[1]*vic-420*(1-vic)]:[150+rec*60+whA*95+(stride?Math.sin(sp)*90:0),-430-rec*330-whA*330+(stride?0:Math.sin(t*2.3)*10)],
   gripF:!sackOn||vic>.5?.1:.75,aF:rec>.4?-78:whA>.5?-50:undefined,gripN:.1,head:kf(t,[[8.5,6],[8.62,-16],[9.5,-12],[10.7,16],[12.05,4],[13.2,2],[14.2,-8],[15.4,-4],[16.1,-10],[16.6,2]])+Math.sin(t*1.9)*1.8,
   face:{sway:Math.sin(t*2.4)*8+(stride?-24:0)-rec*14,blink:rec>.3?0:blinkAt(t,1.1),wide:Math.max(0,rec),whistle:wh,cut:t>8.6?1:0,look:0},breath};
  const Sil=<><ellipse cx={sx0} cy={G+6} rx={150-Math.abs(dir)*10} ry={24} fill="#04050a" opacity={.55}/><ellipse cx={sx0+130*1} cy={G+22} rx={210} ry={17} fill="#04050a" opacity={.25}/><g transform={`translate(${sx0},${G}) scale(${grow*(Math.abs(dir)<.12?.12:dir)},${grow})`}><Silbon {...sil}/></g></>;
