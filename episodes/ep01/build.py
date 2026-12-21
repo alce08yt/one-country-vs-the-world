@@ -5,10 +5,10 @@ A=[13.4,24,35,46];END=56;DUR=63;SH=6.6;W=[15.42+SH,33.0,43.75,54.3]
 # text, start, latest end, orange words
 L=[("Who's hunting you tonight?",.12,1.75,['hunting']),("El Silbón, for Venezuela!",1.95,4.2,['Silbón,','Venezuela!']),("Against four nightmares.",4.4,6.7,['nightmares.']),
 ("Christmas monsters came early.",7.7,9.9,['Christmas']),("They picked the wrong road.",10.7,12.9,['wrong']),
-("Kuchisake-Onna raises her scissors.",13.45,15.4,['scissors.']),("Am I pretty?",15.65,17.0,['pretty?']),("Never answer her directly.",17.1,19.0,['Never']),("He whistled.",19.85,21.1,['whistled.']),("The sack answered.",22.0,23.7,['sack']),
+("Kuchisake-Onna raises her scissors.",13.45,15.4,['scissors.']),("Am I pretty?",15.72,17.0,['pretty?']),("Never answer her directly.",17.1,19.0,['Never']),("He whistled.",19.85,21.1,['whistled.']),("The sack answered.",22.0,23.7,['sack']),
 ("La Llorona cries by the river to drown him.",24.15,27.3,['Llorona','drown']),("She follows any voice that sounds like family.",27.6,30.6,['voice','family.']),("He counted his bones.",30.8,32.3,['bones.']),("She came running home.",33.1,34.8,['home.']),
 ("Krampus rattles his chains.",35.15,37.0,['Krampus']),("This time, he might lose.",37.3,39.0,['lose.']),("If the whistle sounds far away, he is already behind you.",39.2,42.9,['far','behind']),("Krampus never learned that.",43.8,45.8,['never']),
-("La Befana.",46.1,47.0,['Befana.']),("Sack against sack.",47.1,48.4,['against']),("She knows he's been naughty.",48.6,50.2,['naughty.']),("Two sacks.",50.35,51.1,['Two']),("One brings gifts.",51.15,52.1,['gifts.']),("One brings bones.",52.15,53.1,['bones.']),("She must sweep every house.",53.15,54.6,['sweep']),("She swept herself in.",54.65,55.95,['herself']),
+("La Befana.",46.1,47.0,['Befana.']),("Sack against sack.",47.1,48.4,['against']),("She knows he's been naughty.",48.5,50.08,['naughty.']),("Two sacks.",50.15,50.9,['Two']),("One brings gifts.",51.05,52.1,['gifts.']),("One brings bones.",52.27,53.3,['bones.']),("She must sweep every house.",53.53,54.9,['sweep']),("She swept herself in.",55.03,56.1,['herself']),
 ("Venezuela, three points!",56.3,58.1,['Venezuela,']),("Comment your country to boost its spawn.",58.6,61.8,['country'])]
 vp='episodes/ep01/voice.json';V=json.load(open(vp)) if os.path.exists(vp) else None
 TAG={0:'ominous',1:'dramatic',3:'mischievous',5:'ominous',7:'whispering',8:'mischievous',10:'ominous',11:'whispering',12:'mischievous',14:'dramatic',16:'whispering',17:'mischievous',18:'dramatic',21:'ominous',24:'mischievous',26:'excited'}
@@ -16,7 +16,7 @@ script=[]
 for i,(t,a,b,k) in enumerate(L):
     ws=t.split();o=dict(text=t,tag=TAG.get(i,''),hidden=i==len(L)-1)
     if V:
-        src=V[i];d=src[-1][1]-src[0][0];sp=min(1.25,max(1,d/(b-a)));o['voice']=dict(a=max(0,src[0][0]-.05),b=src[-1][1]+.10,at=a,speed=round(sp,4));tm=[((s-src[0][0])/sp+a,(e-src[0][0])/sp+a) for s,e in src]
+        src=V[i];d=src[-1][1]-src[0][0];sp=min(1.3,max(1,d/(b-a)));o['voice']=dict(a=max(0,src[0][0]-.05),b=src[-1][1]+.10,at=a,speed=round(sp,4));tm=[((s-src[0][0])/sp+a,(e-src[0][0])/sp+a) for s,e in src]
     else:
         n=[len(w)+2 for w in ws];d=min(b-a,sum(n)*.062);c=0;tm=[]
         for x in n: tm.append((a+d*c/sum(n),a+d*(c+x-.6)/sum(n)));c+=x
