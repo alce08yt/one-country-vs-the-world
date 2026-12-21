@@ -21,29 +21,28 @@ def whistle(far=False):
     out[:len(x)]+=x*(.35 if far else 1);return lp(out,1800) if far else out
 snip=lambda:np.concatenate([hp(noise(.07),3500)*np.linspace(.2,1,int(.07*sr)),hp(noise(.12),2500)*np.exp(-T(.12)*40)+np.sin(2*np.pi*3100*T(.12))*np.exp(-T(.12)*35)*.5])
 def swoosh(d=.45): t=T(d);return lp(hp(noise(d),300),2500)*np.sin(np.pi*t/d)**2
-S,F=ep['slot'],ep['fight']
-for stop in(S['saviorLock'],S['worldStop']):
-    t=0
-    while t<stop: put(click(),t,.3);t+=.075+.16*max(0,1-(stop-t)/.55)
-put(swoosh(.5),0,.6);put(thud(60,.5),.02,.6)
-put(ding(),S['saviorLock'],.5);put(thud(80,.3),S['saviorLock'],.6);put(whistle(),S['saviorLock']+.12,.15);put(thud(70,.3),S['worldStop'],.5)
-for i,t in enumerate(S['locks']): put(ding(660*2**(-i/12)),t,.42);put(thud(90,.25),t,.4)
-for t in(S['stamp'],S['arena'],F['left']): put(thud(60,.6),t+.13,.85)
-put(lp(hp(noise(.4),900),6000)*np.sign(np.sin(2*np.pi*38*T(.4)))*np.sin(np.pi*T(.4)/.4),S['end']-.2,.35)
-put(whistle(True),F['enter']+.25,.1)
-for k in np.arange(F['enter']+.2,7.7,.3): put(thud(115,.12),k,.24)
-put(swoosh(.3),F['raise_'],.6);put(snip(),8.12,.3);put(swoosh(.22),F['snip']-.16,1.1)
-put(snip(),F['snip'],.75);put(thud(75,.35),F['snip'],.7);put(snip(),F['snip']+.2,.5);put(snip(),F['snip']+.42,.35)
-put(whistle(),F['whistle'],.42)
-for k in(.08,.39,.7): put(thud(58,.3),F['step']+k,.55)
-put(swoosh(.5),F['open']-.05,.7);put(thud(95,.2),F['open']+.42,.35)
-put(swoosh(.45),F['gulp']-.02,1.2);put(np.sin(2*np.pi*np.cumsum(np.linspace(520,90,int(.4*sr)))/sr)*np.sin(np.pi*T(.4)/.4),F['gulp'],.22)
-put(thud(46,.9),F['done'],1.2);put(thud(85,.2),F['done']+.45,.4);put(thud(95,.15),F['done']+.95,.25)
-t=np.arange(N)/sr
-wind=lp(noise(ep['duration']),420);wind/=abs(wind).max();bed+=wind*.10*(1+.5*np.sin(2*np.pi*.17*t))*(t>S['end'])
-bed+=.10*np.sin(2*np.pi*55*t)*(1+.4*np.sin(2*np.pi*.5*t))+.05*np.sin(2*np.pi*82.4*t)+.035*np.sin(2*np.pi*58.3*t)
-for k in np.arange(0,ep['duration'],.5): put(thud(52,.3),k,.2 if k%1 else .32,bed)
-for k in np.arange(S['end'],ep['duration'],2): put(lp(np.sin(2*np.pi*(311 if int(k)%4<2 else 293.7)*T(1.8)),900)*np.sin(np.pi*T(1.8)/1.8)**2,k,.05,bed)
-q=np.ones(N);a,b=int((F['gulp']-.5)*sr),int(F['gulp']*sr);f=int(.05*sr);q[a:b]=0;q[a-f:a]=np.linspace(1,0,f);q[b:b+f]=np.linspace(0,1,f)
+def sweepdown(): return np.concatenate([swoosh(.45)*1.2+0*T(.45)])+np.pad(np.sin(2*np.pi*np.cumsum(np.linspace(520,90,int(.4*sr)))/sr)*np.sin(np.pi*T(.4)/.4)*.22,(0,int(.45*sr)-int(.4*sr)))
+def chain():
+    o=np.zeros(int(.4*sr))
+    for k in range(7):
+        i=int(g.uniform(0,.22)*sr);d=T(.12);q=np.sin(2*np.pi*g.uniform(1900,4200)*d)*np.exp(-d*45)+hp(noise(.12),3000)*np.exp(-d*90)*.6;o[i:i+len(q)]+=q*g.uniform(.4,1)
+    return o
+def sob(): t=T(.9);f=np.linspace(620,430,len(t))*(1+.03*np.sin(2*np.pi*7*t));return np.sin(2*np.pi*np.cumsum(f)/sr)*np.sin(np.pi*t/.9)**1.5*(.7+.3*np.sin(2*np.pi*7*t))
+def bone(i): t=T(.16);return np.sin(2*np.pi*620*2**(i*2/12)*t)*np.exp(-t*38)+hp(noise(.16),1200)*np.exp(-t*90)*.5
+def chime(): return sum(np.pad(ding(f)*.5,(int(k*.09*sr),int((3-k)*.09*sr))) for k,f in enumerate((784,988,1175,1568)))
+def sting(): t=T(1.1);return sum(np.sign(np.sin(2*np.pi*f*t)) for f in(98,103.8,146.8))*np.exp(-t*3.2)*.22+thud(44,1.1)
+lib={'swoosh':swoosh,'thud':lambda:thud(75,.35),'click':click,'ding':ding,'whistle':whistle,'far':lambda:whistle(True),'muffled':lambda:lp(whistle(),700)*2,'tok':lambda:thud(90,.25),'stamp':lambda:thud(60,.6),'step':lambda:thud(115,.12),'big':lambda:thud(54,.4),
+ 'glitch':lambda:lp(hp(noise(.4),900),6000)*np.sign(np.sin(2*np.pi*38*T(.4)))*np.sin(np.pi*T(.4)/.4),'sting':sting,'snip':snip,'pull':sweepdown,'gulp':lambda:thud(46,.9),'whip':lambda:swoosh(.3),'sob':sob,'chain':chain,'chime':chime,
+ 'water':lambda:lp(noise(2.4),900)*np.sin(np.pi*T(2.4)/2.4)**2*2.2,'splash':lambda:lp(hp(noise(.8),500),5000)*np.exp(-T(.8)*6)*1.6,'sweep':lambda:lp(hp(noise(.2),1500),7000)*np.sin(np.pi*T(.2)/.2)}
+for i in range(6): lib['bone%d'%i]=lambda i=i:bone(i);lib['ding%d'%i]=lambda i=i:ding(660*2**(-i/12))
+for n,t,v in ep['sfx']: put(lib[n](),t,v)
+t=np.arange(N)/sr;D=ep['duration'];st=ep['slot']['end']
+wind=lp(noise(D),420);wind=np.resize(wind/abs(wind).max(),N);bed+=wind*.10*(1+.5*np.sin(2*np.pi*.17*t))*(t>st)
+heat=np.interp(t,[0,st,13,24,35,46,54,57,D],[.8,.5,.7,.8,1,1.25,1.3,.6,.8])
+bed+=heat*(.10*np.sin(2*np.pi*55*t)*(1+.4*np.sin(2*np.pi*.5*t))+.05*np.sin(2*np.pi*82.4*t)+.035*np.sin(2*np.pi*58.3*t))
+for k in np.arange(0,D,.5): put(thud(52,.3),k,(.2 if k%1 else .32)*np.interp(k,t,heat),bed)
+for k in np.arange(st,D-1,2): put(lp(np.sin(2*np.pi*(311 if int(k)%4<2 else 293.7)*T(1.8)),900)*np.sin(np.pi*T(1.8)/1.8)**2,k,.05,bed)
+q=np.ones(N);f=int(.05*sr)
+for a,b in ep['quiet']: a,b=int(a*sr),int(b*sr);q[a:b]=.12;q[a-f:a]=np.linspace(1,.12,f);q[b:b+f]=np.linspace(.12,1,f)
 x=(m+bed)*q;x=np.tanh(x*.95);x/=max(1,abs(x).max()/.9)
 with wave.open(f'episodes/{sys.argv[1]}/sfx.wav','wb') as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((x*32767).astype('<i2').tobytes())

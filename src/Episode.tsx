@@ -1,19 +1,11 @@
 import React from 'react';
-import {AbsoluteFill,useCurrentFrame,useVideoConfig,staticFile,Img,Easing,delayRender,continueRender} from 'remotion';
-import roster from '../roster/roster.json';
+import {AbsoluteFill,useCurrentFrame,useVideoConfig,staticFile,Img,Easing} from 'remotion';
 import {K,kf,lerp,back,rnd,P} from './util';
+import {CX,R,RAR,txt,At,blinkAt,Stamp} from './ui';
 import {BUSTS,TINT} from './busts';
 import {Silbon,Kuchi,Kid,OpenSackBack,OpenSackRim,SP,KP} from './rigs';
+import {Setup,Fight2,Fight3,Fight4,End} from './scenes';
 import {Backdrop,Front,Shrine,Defs,Layer,Cam} from './arena';
-const CX=500;
-const R:Record<string,any>=Object.fromEntries((roster as any[]).map(r=>[r.id,r]));
-const RAR:Record<string,string>={S:'#ffc53d',A:'#a457ff',B:'#3d8bff',C:'#3fcf6a',D:'#9aa3b5'};
-const fontWait=delayRender('font');
-if(typeof document!=='undefined'){const f=new FontFace('Anton',`url(${staticFile('fonts/Anton-Regular.ttf')})`);f.load().then(()=>{(document as any).fonts.add(f);continueRender(fontWait)});}
-const txt=(size:number,color='#fff',stroke=size*.16):React.CSSProperties=>({fontFamily:'Anton',fontSize:size,color,lineHeight:1.08,textTransform:'uppercase',WebkitTextStroke:`${stroke}px ${K}`,paintOrder:'stroke fill',letterSpacing:.5});
-const At:React.FC<any>=({x=CX,y,s=1,r=0,o=1,children,z})=><div style={{position:'absolute',left:x,top:y,transform:`translate(-50%,-50%) scale(${s}) rotate(${r}deg)`,opacity:o,zIndex:z,whiteSpace:'nowrap',textAlign:'center'}}>{children}</div>;
-const blinkAt=(t:number,ph:number)=>{const p=(t+ph)%2.3;return p<.14?Math.sin(p/.14*Math.PI):0};
-
 /* ------------------------------------------------ cards and slot machine */
 const Card=React.memo<{id:string;w:number;frame:string;glow:number;dim:number;t:number}>(({id,w,frame,glow,dim,t})=>{const l=R[id],H=BUSTS[id],k=w/220,h=w*1.42,T=TINT[id];
  return <div style={{width:w,height:h,boxSizing:'border-box',borderRadius:16*k,background:RAR[l.tier],padding:5*k,border:`${4*k}px solid ${K}`,boxShadow:`0 0 0 ${5*k}px ${frame},0 0 ${46*k*glow}px ${12*k*glow}px ${frame}`,filter:dim?`brightness(${1-dim*.72}) saturate(${1-dim*.7})`:undefined}}>
@@ -32,7 +24,6 @@ const Curtain:React.FC<{t:number}>=({t})=><svg viewBox="0 0 1080 1920" style={{p
  <ellipse cx={500+Math.sin(t*1.7)*150} cy={300} rx={620} ry={420} fill="url(#spot)"/><rect width={1080} height={1920} fill="url(#v2)"/>
  {[0,1876].map(y=><g key={y}><rect y={y} width={1080} height={44} fill="#e8b13a"/>{Array.from({length:20},(_,i)=><path key={i} d={`M${((i*66+t*70)%1320)-120},${y} h33 l-32,44 h-33Z`} fill={K}/>)}</g>)}
  {Array.from({length:22},(_,i)=>[24,1056].map(x=>{const on=(i+Math.floor(t*9))%3===0;return <g key={i+'-'+x}>{on&&<circle cx={x} cy={92+i*82} r={26} fill="#ffcf6a" opacity={.3}/>}<circle cx={x} cy={92+i*82} r={11} fill={on?'#fff6cf':'#8f561a'} stroke={K} strokeWidth={4}/></g>}))}</svg>;
-const Stamp:React.FC<{t:number;at:number;out:number;y:number;size:number;c:string;a:string;b?:string;r?:number;x?:number}>=({t,at,out,y,size,c,a,b,r=-3,x=CX})=>t<at||t>=out?null:<At x={x} y={y} s={lerp(t,at,at+.15,2.2,1,Easing.in(Easing.quad))*(1+.015*Math.sin(t*16))} r={r} o={lerp(t,at,at+.06)} z={50}><div style={{background:c,border:`7px solid ${K}`,boxShadow:'0 0 0 5px #fff',padding:'6px 24px',display:'flex',gap:20,alignItems:'center'}}><span style={txt(size,'#fff',0)}>{a}</span>{b&&<span style={txt(size*.52,'#ffe3a0',0)}>{b}</span>}</div></At>;
 const Slot:React.FC<{t:number;ep:any}>=({t,ep})=>{const S=ep.slot;const pool=['krampus','la-llorona','befana','kuchisake-onna','el-silbon'];const push=1+.035*lerp(t,0,S.end,0,1,x=>x),n=S.locks.filter((l:number)=>t>=l).length;
  const pop=(at:number)=>1+.34*Math.sin(Math.PI*Math.min(1,Math.max(0,(t-at)/.5)));
  return <><Curtain t={t}/><AbsoluteFill style={{transform:`scale(${push})`,transformOrigin:'500px 800px'}}>
@@ -44,7 +35,7 @@ const Slot:React.FC<{t:number;ep:any}>=({t,ep})=>{const S=ep.slot;const pool=['k
  </AbsoluteFill></>};
 
 /* ------------------------------------------------ fight 1 */
-const Fight:React.FC<{t:number;f:any}>=({t,f})=>{
+export const Fight:React.FC<{t:number;f:any}>=({t,f})=>{
  const cam:Cam={x:kf(t,[[6.1,815],[6.9,800],[7.6,480],[8.05,370],[8.42,470],[8.7,560],[10.3,585],[11.8,525],[12.2,560],[12.95,545],[13.85,455],[14.9,420],[15.4,385],[15.95,430],[17.5,410]]),
   y:kf(t,[[6.1,1190],[6.9,1175],[7.6,950],[8.05,850],[8.42,800],[8.7,650],[10.3,640],[11.8,760],[12.2,560],[12.95,600],[13.85,900],[14.9,930],[15.4,950],[15.95,900],[17.5,880]]),
   z:kf(t,[[6.1,1.85],[6.9,1.7],[7.6,1.03],[8.05,1.42],[8.42,1.2],[8.7,1.5],[10.3,1.62],[11.8,1.18],[12.2,1.5],[12.95,1.34],[13.85,1.06],[14.9,1.16],[15.4,1.26],[15.95,1.0],[17.5,1.09]])};
@@ -108,21 +99,26 @@ const Fight:React.FC<{t:number;f:any}>=({t,f})=>{
   </Layer><Front t={t} cam={cam}/><rect width={1080} height={1920} fill="#1d2b52" opacity={.14}/><rect width={1080} height={1920} fill="url(#vig)"/></svg>};
 
 /* ------------------------------------------------ interface */
-const Hud:React.FC<{t:number;ep:any}>=({t,ep})=>{const pts=ep.survival,on=ep.slot.end+.3;if(t<on)return null;let i=pts.findIndex((p:number[])=>p[0]>t);i=(i<0?pts.length:i)-1;const p=pts[i],q=pts[i-1]??p,v=Math.round(lerp(t,p[0],p[0]+.35,q[1],p[1])),up=p[1]>q[1],hot=t-p[0]<.6&&i>0,col=v>=50?'#3fcf6a':v>=25?'#ffb52e':'#ff4038',won=t>=ep.fight.done+.15;
+const Hud:React.FC<{t:number;ep:any}>=({t,ep})=>{const pts=ep.survival,on=ep.slot.end+.3;if(t<on||t>=ep.end)return null;let i=pts.findIndex((p:number[])=>p[0]>t);i=(i<0?pts.length:i)-1;const p=pts[i],q=pts[i-1]??p,v=Math.round(lerp(t,p[0],p[0]+.35,q[1],p[1])),up=p[1]>q[1],hot=t-p[0]<.6&&i>0,col=v>=50?'#3fcf6a':v>=25?'#ffb52e':'#ff4038',won=(k:number)=>t>=ep.wins[k]+.15,cur=ep.wins.findIndex((w:number)=>t<w+.15);
  return <div style={{position:'absolute',left:92,top:96-lerp(t,on,on+.25,1,0,back)*300,width:760}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',height:66}}><span style={txt(38)}>Survival chance</span><span style={{...txt(66,hot?(up?'#7dff9d':'#ff6b62'):'#fff'),transform:`scale(${hot?1.15:1})`,transformOrigin:'right bottom'}}>{v}%</span></div>
   <div style={{height:30,marginTop:8,background:K,borderRadius:16,border:`6px solid ${K}`,overflow:'hidden'}}><div style={{width:`${v}%`,height:'100%',borderRadius:10,background:`linear-gradient(#fff6,transparent),${col}`}}/></div>
-  <div style={{display:'flex',alignItems:'center',gap:12,marginTop:12}}>{ep.nightmares.map((n:string,k:number)=>{const B=BUSTS[n],x=k===0&&won;return <div key={k} style={{width:70,height:70,borderRadius:35,overflow:'hidden',border:`5px solid ${x?'#59607a':'#ff2b3d'}`,background:TINT[n][0],position:'relative',transform:`scale(${k===0&&!won?1.08+.04*Math.sin(t*6):1})`}}><svg viewBox="-125 -150 250 250" style={{width:'100%',height:'100%',filter:x?'grayscale(1) brightness(.45)':undefined}}><B/></svg>{x&&<svg viewBox="0 0 70 70" style={{position:'absolute',left:-5,top:-5,width:70,height:70}}><path d="M16,16 L54,54 M54,16 L16,54" stroke="#ff2b3d" strokeWidth={11} strokeLinecap="round"/></svg>}</div>})}<span style={{...txt(26,'#cdd3e2',5),marginLeft:'auto'}}>EP. {String(ep.episode).padStart(2,'0')}</span></div></div>};
+  <div style={{display:'flex',alignItems:'center',gap:12,marginTop:12}}>{ep.nightmares.map((n:string,k:number)=>{const B=BUSTS[n],x=won(k);return <div key={k} style={{width:70,height:70,borderRadius:35,overflow:'hidden',border:`5px solid ${x?'#59607a':'#ff2b3d'}`,background:TINT[n][0],position:'relative',transform:`scale(${k===cur?1.08+.04*Math.sin(t*6):1})`}}><svg viewBox="-125 -150 250 250" style={{width:'100%',height:'100%',filter:x?'grayscale(1) brightness(.45)':undefined}}><B/></svg>{x&&<svg viewBox="0 0 70 70" style={{position:'absolute',left:-5,top:-5,width:70,height:70}}><path d="M16,16 L54,54 M54,16 L16,54" stroke="#ff2b3d" strokeWidth={11} strokeLinecap="round"/></svg>}</div>})}<span style={{...txt(26,'#cdd3e2',5),marginLeft:'auto'}}>EP. {String(ep.episode).padStart(2,'0')}</span></div></div>};
 const Captions:React.FC<{t:number;script:any[]}>=({t,script})=>{const ch:any[][]=[];script.forEach(l=>{let c:any[]=[];l.words.forEach((w:any)=>{c.push(w);const n=c.map(x=>x.w).join(' ').length;if(c.length>=3||n>10||/[,!.?]$/.test(w.w)){ch.push(c);c=[]}});if(c.length)ch.push(c)});
  const i=ch.findIndex((c,k)=>t>=c[0].s-.03&&t<Math.min(ch[k+1]?.[0].s-.03||1e9,c[c.length-1].e+.3));if(i<0)return null;const c=ch[i];
  return <At y={1444} s={lerp(t,c[0].s-.03,c[0].s+.1,.8,1,back)}><div style={{display:'flex',gap:22}}>{c.map((w,k)=><span key={k} style={{...txt(Math.min(98,1560/Math.max(1,c.map(x=>x.w).join(' ').length)),w.key?'#ff9326':'#fff',18),visibility:t>=w.s-.03?'visible':'hidden'}}>{w.w}</span>)}</div></At>};
 
-export const Episode:React.FC<{ep:any}>=({ep})=>{const fr=useCurrentFrame(),{fps}=useVideoConfig(),t=fr/fps,S=ep.slot,F=ep.fight;
- const hits=[[S.saviorLock,.6],...S.locks.map((l:number)=>[l,.6]),[S.stamp+.13,.7],[S.arena+.13,.7],[F.snip,1.3],[13.3,.4],[13.6,.4],[F.done,1.6],[F.left+.13,.5]];const sh=hits.reduce((a:number,[h,k]:any)=>t>=h&&t<h+.28?Math.max(a,k*(1-(t-h)/.28)):a,0);
- const shake=`translate(${Math.sin(fr*2.7)*17*sh}px,${Math.cos(fr*3.3)*17*sh}px) scale(${1+.045*sh})`;const slot=t<S.end,g=Math.max(0,1-Math.abs(t-S.end)/.2);
- const scene=slot?<Slot t={t} ep={ep}/>:<Fight t={t} f={F}/>;const ch=(id:string,dx:number)=><AbsoluteFill style={{filter:`url(#${id})`,mixBlendMode:'screen',transform:`translateX(${dx}px) skewX(${Math.sin(fr*5)*2*g}deg)`}}>{scene}</AbsoluteFill>;
- return <AbsoluteFill style={{background:'#000',overflow:'hidden'}}><svg width={0} height={0} style={{position:'absolute'}}>{[['cr','1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'],['cg','0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0'],['cb','0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0']].map(([id,v])=><filter key={id} id={id} colorInterpolationFilters="sRGB"><feColorMatrix values={v}/></filter>)}</svg>
-  <AbsoluteFill style={{transform:shake}}>{g>0?<>{ch('cr',-70*g*Math.cos(fr))}{ch('cg',0)}{ch('cb',70*g*Math.cos(fr))}{[0,1,2,3,4].map(i=><div key={i} style={{position:'absolute',left:0,right:0,top:`${rnd(fr+i*9)*95}%`,height:14+rnd(fr+i)*80,background:['#ff2b3d','#19e6ff','#fff'][i%3],opacity:.35*g,mixBlendMode:'screen'}}/>)}</>:scene}</AbsoluteFill>
-  <Hud t={t} ep={ep}/><Stamp t={t} at={F.left} out={99} x={660} y={322} size={50} c="#b3122b" a="Nightmares left: 3"/>
-  {g===0&&<Captions t={t} script={ep.script}/>}
-  {t>=F.done-.02&&t<F.done+.2&&<AbsoluteFill style={{background:'#fff',opacity:Math.max(0,1-(t-F.done)/.2)}}/>}
+export const Episode:React.FC<{ep:any}>=({ep})=>{const fr=useCurrentFrame(),{fps}=useVideoConfig(),t=fr/fps,S=ep.slot;
+ const sh=ep.hits.reduce((a:number,[h,k]:any)=>t>=h&&t<h+.28?Math.max(a,k*(1-(t-h)/.28)):a,0);const shake=`translate(${Math.sin(fr*2.7)*17*sh}px,${Math.cos(fr*3.3)*17*sh}px) scale(${1+.045*sh})`;
+ const g=Math.max(0,1-Math.abs(t-S.end)/.2),[a1,a2,a3,a4]=ep.fights;
+ const loop=lerp(t,ep.duration-.62,ep.duration-.1);
+ const scene=t<S.end?<Slot t={t} ep={ep}/>:t<a1?<Setup u={t-S.end}/>:t<a2?<Fight t={t-ep.shift1} f={ep.fight}/>:t<a3?<Fight2 u={t-a2}/>:t<a4?<Fight3 u={t-a3}/>:t<ep.end?<Fight4 u={t-a4}/>:<End u={t-ep.end}/>;
+ const cut=[a1,a2,a3,a4,ep.end].reduce((v:number,c:number)=>Math.abs(t-c)<.14?(t<c?-1:1)*(1-Math.abs(t-c)/.14):v,0);
+ const ch=(id:string,dx:number)=><AbsoluteFill style={{filter:`url(#${id})`,mixBlendMode:'screen',transform:`translateX(${dx}px) skewX(${Math.sin(fr*5)*2*g}deg)`}}>{scene}</AbsoluteFill>;
+ return <AbsoluteFill style={{background:'#05070f',overflow:'hidden'}}><svg width={0} height={0} style={{position:'absolute'}}><filter id="whip" x="-10%" width="120%"><feGaussianBlur stdDeviation="46 0"/></filter>{[['cr','1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'],['cg','0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0'],['cb','0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0']].map(([id,v])=><filter key={id} id={id} colorInterpolationFilters="sRGB"><feColorMatrix values={v}/></filter>)}</svg>
+  <AbsoluteFill style={{transform:cut?`translateX(${cut*420}px) scale(1.5)`:shake,filter:cut?'url(#whip)':undefined}}>{g>0?<>{ch('cr',-70*g*Math.cos(fr))}{ch('cg',0)}{ch('cb',70*g*Math.cos(fr))}{[0,1,2,3,4].map(i=><div key={i} style={{position:'absolute',left:0,right:0,top:`${rnd(fr+i*9)*95}%`,height:14+rnd(fr+i)*80,background:['#ff2b3d','#19e6ff','#fff'][i%3],opacity:.35*g,mixBlendMode:'screen'}}/>)}</>:scene}</AbsoluteFill>
+  <Hud t={t} ep={ep}/>{ep.wins.map((w:number,i:number)=><Stamp key={i} t={t} at={w+.53} out={i<3?ep.fights[i+1]-.14:ep.end-.14} x={i%2?300:660} y={i===3?352:336} size={i===3?74:50} c={i===3?'#1f7a48':'#b3122b'} a={i===3?'Survived':`Nightmares left: ${3-i}`}/>)}
+  {g===0&&<Captions t={t} script={ep.script.filter((l:any)=>!l.hidden)}/>}
+  {ep.wins.map((w:number)=>t>=w-.02&&t<w+.2?<AbsoluteFill key={w} style={{background:'#fff',opacity:Math.max(0,1-(t-w)/.2)}}/>:null)}
+  {loop>0&&<AbsoluteFill style={{clipPath:`inset(0 ${50-50*loop}% 0 ${50-50*loop}%)`}}><Slot t={t-ep.duration} ep={ep}/></AbsoluteFill>}
  </AbsoluteFill>};
+export const Cover:React.FC<{ep:any}>=({ep})=><AbsoluteFill><Curtain t={.4}/><At y={250} r={-2}><div style={txt(200,'#ff9326',28)}>1 vs 4</div></At><At y={760}><Card id={ep.savior} w={470} frame="#ffc53d" glow={1} dim={0} t={.6}/></At>{ep.nightmares.map((n:string,i:number)=><At key={i} x={150+i*233} y={1330}><Card id={n} w={214} frame="#ff2b3d" glow={.8} dim={0} t={.6+i}/></At>)}<At y={1560}><span style={txt(74)}>One country vs the world</span></At></AbsoluteFill>;

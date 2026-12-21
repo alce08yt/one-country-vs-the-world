@@ -1,7 +1,7 @@
 name: Render and publish
 on:
   schedule: [{cron: "17 4 * * *"}]
-  workflow_dispatch: {inputs: {publish: {description: "Publish for real", type: boolean, default: false}}}
+  workflow_dispatch: {inputs: {publish: {description: "Publish for real", type: boolean, default: false}, episode: {description: "Only render this episode, for example ep01", default: ""}}}
 permissions: {contents: write}
 concurrency: {group: publish, cancel-in-progress: false}
 jobs:
@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm}
       - id: pick
-        run: echo "ep=$(python3 automation/publish.py next)" >> "$GITHUB_OUTPUT"
+        env: {ONLY: "${{ inputs.episode }}"}
+        run: echo "ep=${ONLY:-$(python3 automation/publish.py next)}" >> "$GITHUB_OUTPUT"
       - if: steps.pick.outputs.ep == ''
         run: echo "::notice::No approved episode is waiting."
       - if: steps.pick.outputs.ep != ''
@@ -27,7 +28,7 @@ jobs:
       - if: steps.pick.outputs.ep != ''
         uses: actions/upload-artifact@v4
         with: {name: "${{ steps.pick.outputs.ep }}", path: "renders/${{ steps.pick.outputs.ep }}.mp4"}
-      - if: steps.pick.outputs.ep != '' && (github.event_name == 'schedule' || inputs.publish)
+      - if: steps.pick.outputs.ep != '' && (github.event_name == 'schedule' || (inputs.publish && inputs.episode == ''))
         env: {EP: "${{ steps.pick.outputs.ep }}", BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
         run: |
           python3 automation/publish.py send "$EP"

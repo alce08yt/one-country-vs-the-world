@@ -3,7 +3,7 @@ import {K} from './util';
 const O={stroke:K,strokeWidth:7,strokeLinejoin:'round' as const,strokeLinecap:'round' as const};
 const D={fill:K,opacity:.3};
 /* every head is drawn 3/4, looking RIGHT, centred on the face */
-export type Face={sway?:number;blink?:number;wide?:number;whistle?:number;look?:number;cut?:number;mood?:'mad'|'confused'|'scared'};
+export type Face={sway?:number;blink?:number;wide?:number;whistle?:number;look?:number;cut?:number;mood?:'mad'|'confused'|'scared';bare?:boolean};
 
 export const SilbonFace:React.FC<Face>=({sway=0,blink=0,wide=0,whistle=0,cut=0,look=0})=><g>
   <path d={`M-46,-40 C-92,10 ${-86+sway},70 ${-104+sway*2},132 L${-80+sway},112 L${-84+sway*1.6},160 L${-58+sway},118 L${-52+sway},146 L-34,70Z`} fill="#1a1720" {...O}/>
@@ -55,7 +55,7 @@ const Silbon:React.FC<Face>=p=><g>
   <path d="M-100,240 L-84,150 L-28,122 L26,140 L74,158 L104,240Z" fill="#cbb88d" {...O}/><path d="M-22,122 L18,136 L34,240 H-34Z" fill="#8b7a5f" {...O} strokeWidth={5}/><path d="M-20,164 l40,10 M-24,186 l50,10 M-26,208 l56,8" stroke="#4d4234" strokeWidth={6}/><path d="M-100,240 L-84,150 L-28,122 L-44,240Z" {...D}/>
   <g transform="translate(0,2)"><SilbonFace {...p}/></g></g>;
 const Kuchi:React.FC<Face>=p=><g><KuchiHair {...p}/><path d="M-118,240 L-92,142 L-30,104 L44,104 L96,142 L118,240Z" fill="#b5122c" {...O}/><path d="M-118,240 L-92,142 L-30,104 L-40,240Z" {...D}/><path d="M-36,96 L-52,146 L6,176 L62,146 L50,92 L6,130Z" fill="#7c0a1e" {...O}/><KuchiFace {...p}/><g transform="translate(96,170) rotate(18) scale(.95)"><Scissors open={.75}/><path d="M-20,30 q18,-20 44,-6 q8,24 -12,34 q-30,4 -32,-28Z" fill="#f2e2dd" {...O} strokeWidth={5}/></g></g>;
-const Llorona:React.FC<Face>=({sway=0,blink=0})=><g>
+const Llorona:React.FC<Face>=({sway=0,blink=0,bare=false})=><g>
   <path d={`M-150,240 C-130,120 -128,-40 -96,-90 C-60,-150 40,-156 78,-92 C104,-40 100,120 ${134+sway},240Z`} fill="#b9cbd9" {...O}/><path d="M-150,240 C-130,120 -128,-40 -96,-90 Q-80,-116 -56,-128 C-90,-40 -84,130 -92,240Z" fill="#5d7793" opacity={.75}/>
   <path d="M-62,240 L-74,40 C-80,-60 -40,-104 14,-104 C66,-100 84,-50 78,40 L70,240Z" fill="#141c2c" {...O}/>
   <path d="M-44,-62 C-54,0 -44,50 -10,86 Q12,106 34,96 Q58,70 62,30 L72,20 L60,-6 L62,-58 Q10,-92 -44,-62Z" fill="#9fbccb" {...O}/><path d="M-44,-62 C-54,0 -44,50 -10,86 L8,98 L-8,40 L-14,-74Z" fill="#456884" opacity={.6}/>
@@ -65,19 +65,19 @@ const Llorona:React.FC<Face>=({sway=0,blink=0})=><g>
   <path d="M-24,-34 Q4,-54 26,-38 M42,-38 Q56,-48 68,-32" fill="none" {...O}/><path d="M18,52 Q36,38 46,56 Q44,88 28,86 Q14,76 18,52Z" fill={K}/><path d="M22,58 Q34,48 42,58" stroke="#c7dfe8" strokeWidth={5} fill="none"/>
   <path d={`M-52,-50 C-66,20 -52,80 ${-64+sway},150 M-36,-72 C-50,-10 -50,40 -58,96 M66,-40 C80,20 70,90 ${80+sway},150`} stroke="#141c2c" strokeWidth={13} fill="none" strokeLinecap="round"/>
   <path d="M-84,-70 Q-50,-128 20,-132 M-104,60 Q-112,130 -124,200 M100,60 Q106,140 118,210" stroke="#f3f9fc" strokeWidth={7} fill="none" strokeLinecap="round"/>
-  <path d="M20,240 L34,176 Q48,150 66,160 L96,146 L84,174 L104,172 L84,192 L98,198 L72,210 L70,240Z" fill="#9fbccb" {...O} strokeWidth={6}/></g>;
-const Krampus:React.FC<Face>=({sway=0,blink=0})=><g>
-  <path d="M-150,240 L-160,190 L-134,192 L-142,146 L-108,152 L-104,108 L-60,120 L70,116 L104,146 L102,112 L134,156 L160,200 L150,240Z" fill="#33201c" {...O}/><path d="M-120,180 l14,30 M-80,150 l10,34 M100,170 l-8,30 M60,150 l4,30" stroke="#6a463a" strokeWidth={6} strokeLinecap="round"/>
+  {!bare&&<><path d="M20,240 L34,176 Q48,150 66,160 L96,146 L84,174 L104,172 L84,192 L98,198 L72,210 L70,240Z" fill="#9fbccb" {...O} strokeWidth={6}/></>}</g>;
+const Krampus:React.FC<Face>=({sway=0,blink=0,bare=false})=><g>
+  {!bare&&<><path d="M-150,240 L-160,190 L-134,192 L-142,146 L-108,152 L-104,108 L-60,120 L70,116 L104,146 L102,112 L134,156 L160,200 L150,240Z" fill="#33201c" {...O}/><path d="M-120,180 l14,30 M-80,150 l10,34 M100,170 l-8,30 M60,150 l4,30" stroke="#6a463a" strokeWidth={6} strokeLinecap="round"/></>}
   <path d="M-34,-84 C-70,-110 -110,-120 -124,-178 C-126,-206 -100,-214 -86,-196 C-70,-160 -30,-150 14,-104Z" fill="#a8937a" {...O}/><path d="M44,-94 C62,-130 96,-134 100,-176 C98,-204 124,-208 130,-186 C140,-136 110,-100 76,-76Z" fill="#a8937a" {...O}/><path d="M-112,-150 l24,-20 M-94,-132 l18,-26 M-70,-122 l12,-24 M-44,-112 l8,-20 M96,-140 l28,10 M84,-120 l22,14 M66,-108 l18,16" stroke="#5b4a3a" strokeWidth={6}/>
   <path d="M-70,-70 L-104,-40 L-82,-30 L-112,14 L-84,18 L-104,68 L-70,66 L-74,112 L-34,96 L-10,150 L18,118 L42,142 L58,92 L82,98 L76,40 L92,-20 L74,-70 Q0,-122 -70,-70Z" fill="#3f2823" {...O}/>
   <path d="M-40,-58 C-52,0 -40,50 -12,84 L40,92 Q60,70 66,40 L96,26 L74,-10 L68,-56 Q10,-84 -40,-58Z" fill="#a0362a" {...O}/><path d="M-40,-58 C-52,0 -40,50 -12,84 L6,86 L-8,30 L-12,-70Z" {...D}/>
   <path d="M-24,-6 L24,-18 L20,14 Q-6,20 -24,-6Z M46,-18 L74,-8 L66,12 L48,10Z" fill="#ffe04a" {...O} strokeWidth={5}/>{blink<.6&&<path d="M6,-12 L10,12 M60,-12 L60,9" stroke={K} strokeWidth={6}/>}<path d="M-34,-22 L28,-32 M44,-32 L80,-18" {...O} strokeWidth={10}/><path d="M66,-4 L60,28 L94,30" fill="none" {...O} strokeWidth={5}/><circle cx={80} cy={26} r={4} fill={K}/>
   <path d="M-20,48 Q30,36 78,42 Q72,86 34,90 Q-6,88 -20,48Z" fill="#1c0808" {...O}/><path d="M-12,49 l8,20 l10,-22Z M14,44 l6,14 l8,-16Z M42,41 l5,13 l8,-14Z M62,41 l3,19 l11,-18Z M2,82 l8,-15 l9,18Z M44,87 l5,-16 l9,10Z" fill="#fff3d6"/>
   <path d={`M16,72 C26,110 ${20+sway},140 ${44+sway*1.6},168 Q${70+sway*1.6},180 ${64+sway*1.6},152 C52,130 54,100 46,72Z`} fill="#d8324c" {...O} strokeWidth={6}/><path d={`M30,82 C38,110 ${40+sway},130 ${52+sway*1.4},156`} stroke="#8a1328" strokeWidth={4} fill="none"/>
-  {[0,1,2,3,4,5].map(i=><g key={i} transform={`translate(${-128+i*30},${160+i*13}) rotate(${i%2?30:-20})`}><ellipse rx={20} ry={12} fill="none" stroke={K} strokeWidth={15}/><ellipse rx={20} ry={12} fill="none" stroke="#8d99aa" strokeWidth={7}/></g>)}</g>;
-const Befana:React.FC<Face>=({sway=0,blink=0})=><g>
-  <g transform={`translate(-104,30) rotate(${-24+sway*.2})`}><path d="M0,240 V-60" {...O} strokeWidth={24}/><path d="M0,240 V-60" stroke="#8a5a2e" strokeWidth={13}/><path d="M-20,-60 L-50,-176 L-26,-160 L-14,-196 L4,-164 L22,-194 L30,-160 L52,-174 L22,-60Z" fill="#c9943c" {...O}/><path d="M-22,-160 L-8,-70 M4,-160 L2,-70 M28,-158 L12,-70" stroke="#7d5518" strokeWidth={5}/><path d="M-22,-76 H24" stroke="#8e1f28" strokeWidth={14}/></g>
-  <path d="M-130,240 L-104,150 L-40,112 L60,112 L112,150 L132,240Z" fill="#3e4f73" {...O}/><path d="M-130,240 L-104,150 L-40,112 L-46,240Z" {...D}/><path d="M60,190 h42 v38 h-42Z" fill="#b5722e" {...O} strokeWidth={5}/><path d="M54,196 l12,2 M54,220 l12,-2 M96,196 l12,-2" stroke="#efd9a4" strokeWidth={4}/>
+  {!bare&&<>{[0,1,2,3,4,5].map(i=><g key={i} transform={`translate(${-128+i*30},${160+i*13}) rotate(${i%2?30:-20})`}><ellipse rx={20} ry={12} fill="none" stroke={K} strokeWidth={15}/><ellipse rx={20} ry={12} fill="none" stroke="#8d99aa" strokeWidth={7}/></g>)}</>}</g>;
+const Befana:React.FC<Face>=({sway=0,blink=0,bare=false})=><g>
+  {!bare&&<><g transform={`translate(-104,30) rotate(${-24+sway*.2})`}><path d="M0,240 V-60" {...O} strokeWidth={24}/><path d="M0,240 V-60" stroke="#8a5a2e" strokeWidth={13}/><path d="M-20,-60 L-50,-176 L-26,-160 L-14,-196 L4,-164 L22,-194 L30,-160 L52,-174 L22,-60Z" fill="#c9943c" {...O}/><path d="M-22,-160 L-8,-70 M4,-160 L2,-70 M28,-158 L12,-70" stroke="#7d5518" strokeWidth={5}/><path d="M-22,-76 H24" stroke="#8e1f28" strokeWidth={14}/></g></>}
+  {!bare&&<><path d="M-130,240 L-104,150 L-40,112 L60,112 L112,150 L132,240Z" fill="#3e4f73" {...O}/><path d="M-130,240 L-104,150 L-40,112 L-46,240Z" {...D}/><path d="M60,190 h42 v38 h-42Z" fill="#b5722e" {...O} strokeWidth={5}/><path d="M54,196 l12,2 M54,220 l12,-2 M96,196 l12,-2" stroke="#efd9a4" strokeWidth={4}/></>}
   <path d="M-46,-54 C-58,0 -44,52 -10,88 Q14,118 46,100 Q62,84 60,62 L70,40 L68,-54 Q8,-84 -46,-54Z" fill="#d3a07c" {...O}/><path d="M-46,-54 C-58,0 -44,52 -10,88 L10,104 L-6,44 L-14,-66Z" fill="#7b4a4a" opacity={.5}/>
   <path d="M-46,-46 Q-30,-6 -44,34 L-24,-14 L-8,-50Z M30,-60 L50,-30 L72,-50Z" fill="#dfe2ea" {...O} strokeWidth={5}/>
   <ellipse cx={4} cy={-8} rx={17} ry={14*(1-blink)+1} fill="#fff" {...O} strokeWidth={5}/><ellipse cx={52} cy={-10} rx={11} ry={12*(1-blink)+1} fill="#fff" {...O} strokeWidth={5}/>{blink<.6&&<><circle cx={10} cy={-7} r={6} fill="#3f7a4c"/><circle cx={10} cy={-7} r={3} fill={K}/><circle cx={55} cy={-9} r={5} fill="#3f7a4c"/><circle cx={55} cy={-9} r={2.6} fill={K}/></>}
@@ -85,5 +85,6 @@ const Befana:React.FC<Face>=({sway=0,blink=0})=><g>
   <path d="M34,-12 Q38,14 92,38 Q112,54 90,62 Q58,64 34,46Z" fill="#c4825f" {...O}/><path d="M50,8 Q66,24 90,36" stroke="#eec0a0" strokeWidth={6} fill="none" strokeLinecap="round"/><circle cx={74} cy={56} r={7} fill="#6e3d30"/><path d="M76,60 l6,10" stroke={K} strokeWidth={3}/>
   <path d="M-8,68 Q26,92 64,70 Q58,98 34,100 Q4,96 -8,68Z" fill="#331016" {...O} strokeWidth={6}/><path d="M8,76 l1,12 h11 v-8Z M40,80 l1,9 h10 l1,-13Z" fill="#fff3d0"/>
   <path d="M-58,56 C-92,-40 -72,-126 6,-130 C76,-128 98,-66 78,-24 Q70,-70 8,-74 Q-46,-66 -42,-10 Q-44,60 -8,100 L-34,138 L-78,120 L-52,98Z" fill="#6b3596" {...O}/><path d="M-58,56 C-92,-40 -72,-126 -20,-128 Q-66,-60 -50,60Z" {...D}/>{[[-54,-60],[-22,-100],[26,-104],[62,-74],[-60,-6],[-52,60]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r={7} fill="#f3b53a"/>)}<path d="M-40,132 L-86,168 M-34,136 L-46,184" {...O} strokeWidth={18}/><path d="M-40,132 L-86,168 M-34,136 L-46,184" stroke="#6b3596" strokeWidth={8}/></g>;
+export {Llorona as LloronaB,Krampus as KrampusB,Befana as BefanaB};
 export const BUSTS:Record<string,React.FC<Face>>={'el-silbon':Silbon,'kuchisake-onna':Kuchi,'la-llorona':Llorona,krampus:Krampus,befana:Befana};
 export const TINT:Record<string,[string,string]>={'el-silbon':['#6d5a2a','#1a2140'],'kuchisake-onna':['#7a2540','#1d1430'],'la-llorona':['#2f7896','#101c38'],krampus:['#94502a','#22121c'],befana:['#7a5fb0','#1c1a3c']};
