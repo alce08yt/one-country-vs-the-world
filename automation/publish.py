@@ -43,4 +43,9 @@ def send(ep):
     r=gql('mutation($i:CreatePostInput!){createPost(input:$i){... on PostActionSuccess{post{id}} ... on MutationError{message}}}',{'i':dict(channelId=ch[0],text=Path(f'episodes/{ep}/caption.txt').read_text().strip(),schedulingType='automatic',mode='customScheduled',dueAt=due,assets=[{'video':{'id':a['id']}}],metadata={'tiktok':{'isAiGenerated':True}})})['createPost']
     if 'post' not in r: sys.exit('Buffer: '+r.get('message','unknown error'))
     done[ep]={'post':r['post']['id'],'dueAt':due};P.write_text(json.dumps(done,indent=1));print(ep,'scheduled for',due)
-if __name__=='__main__': print(nxt()) if sys.argv[1]=='next' else send(sys.argv[2])
+def check():
+    # posts nothing: only shows which channel Buffer would use
+    org=gql('query{account{organizations{id}}}')['account']['organizations'][0]['id']
+    c=gql('query($i:ChannelsInput!){channels(input:$i){id name service isDisconnected}}',{'i':{'organizationId':org}})['channels']
+    print('channels:',[(x['service'],x['name'],'disconnected' if x['isDisconnected'] else 'ok') for x in c]);print('next slot:',slot(dt.datetime.now(dt.timezone.utc)))
+if __name__=='__main__': {'next':lambda:print(nxt()),'check':check,'send':lambda:send(sys.argv[2])}[sys.argv[1]]()

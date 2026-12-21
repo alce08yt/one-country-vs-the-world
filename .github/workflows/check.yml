@@ -1,0 +1,9 @@
+name: Check Buffer
+on: {workflow_dispatch: {}}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
+        run: python3 automation/publish.py check
