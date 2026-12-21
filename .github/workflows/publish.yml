@@ -1,6 +1,6 @@
 name: Render and publish
 on:
-  schedule: [{cron: "17 14 * * *"}]
+  schedule: [{cron: "17 11 * * *"}, {cron: "17 19 * * *"}]
   workflow_dispatch: {inputs: {publish: {description: "Publish for real", type: boolean, default: false}, episode: {description: "Only render this episode, for example ep01", default: ""}}}
 permissions: {contents: write}
 concurrency: {group: publish, cancel-in-progress: false}

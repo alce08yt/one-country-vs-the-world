@@ -1,12 +1,54 @@
 {
  "region": "usa",
  "regions": {
-  "usa":     {"tz": "America/New_York",    "weekday": "18:00", "sunday": "13:00"},
-  "mexico":  {"tz": "America/Mexico_City", "weekday": "18:00", "sunday": "13:00"},
-  "venezuela":{"tz": "America/Caracas",    "weekday": "18:00", "sunday": "13:00"},
-  "brazil":  {"tz": "America/Sao_Paulo",   "weekday": "18:00", "sunday": "13:00"},
-  "europe":  {"tz": "Europe/Rome",         "weekday": "18:00", "sunday": "13:00"},
-  "uk":      {"tz": "Europe/London",       "weekday": "18:00", "sunday": "13:00"},
-  "japan":   {"tz": "Asia/Tokyo",          "weekday": "18:00", "sunday": "13:00"}
+  "usa": {
+   "tz": "America/New_York",
+   "slots": [
+    "09:00",
+    "18:00"
+   ]
+  },
+  "mexico": {
+   "tz": "America/Mexico_City",
+   "slots": [
+    "09:00",
+    "18:00"
+   ]
+  },
+  "venezuela": {
+   "tz": "America/Caracas",
+   "slots": [
+    "09:00",
+    "18:00"
+   ]
+  },
+  "brazil": {
+   "tz": "America/Sao_Paulo",
+   "slots": [
+    "09:00",
+    "18:00"
+   ]
+  },
+  "europe": {
+   "tz": "Europe/Rome",
+   "slots": [
+    "09:00",
+    "18:00"
+   ]
+  },
+  "uk": {
+   "tz": "Europe/London",
+   "slots": [
+    "09:00",
+    "18:00"
+   ]
+  },
+  "japan": {
+   "tz": "Asia/Tokyo",
+   "slots": [
+    "09:00",
+    "18:00"
+   ]
+  }
  }
 }

@@ -4,12 +4,15 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 P=Path('automation/published.json');C=json.load(open('automation/posting.json'))
 API=os.environ.get('BUFFER_API','https://api.buffer.com');UP=os.environ.get('BUFFER_UPLOADS','https://uploads.buffer.com')
-def slot(now,c=C):
+F='%Y-%m-%dT%H:%M:%S.000Z'
+def slot(now,c=C,taken=None):
+    """next free posting hour in the target region: one episode per hour, never two on the same one"""
+    if taken is None: taken=[v['dueAt'] for v in json.load(open(P)).values()]
     r=c['regions'][c['region']];z=ZoneInfo(r['tz']);d=now.astimezone(z).date()
-    for i in range(3):
-        x=d+dt.timedelta(i);h,m=map(int,r['sunday' if x.weekday()==6 else 'weekday'].split(':'))
-        t=dt.datetime(x.year,x.month,x.day,h,m,tzinfo=z)
-        if t>now+dt.timedelta(minutes=20): return t.astimezone(dt.timezone.utc)
+    for i in range(30):
+        for q in r['slots']:
+            h,m=map(int,q.split(':'));x=d+dt.timedelta(i);t=dt.datetime(x.year,x.month,x.day,h,m,tzinfo=z).astimezone(dt.timezone.utc)
+            if t>now+dt.timedelta(minutes=20) and t.strftime(F) not in taken: return t
 def nxt():
     done=json.load(open(P))
     for d in sorted(Path('episodes').glob('ep*')):
@@ -39,7 +42,7 @@ def send(ep):
         if a['status']=='failed' or w>160: sys.exit('Buffer could not process the video')
         time.sleep(min(w,60));w*=2
         a=gql('query($i:AssetsInput!){assets(input:$i){id status}}',{'i':{'organizationId':org,'ids':[a['id']]}})['assets'][0]
-    due=slot(dt.datetime.now(dt.timezone.utc)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+    due=slot(dt.datetime.now(dt.timezone.utc)).strftime(F)
     r=gql('mutation($i:CreatePostInput!){createPost(input:$i){... on PostActionSuccess{post{id}} ... on MutationError{message}}}',{'i':dict(channelId=ch[0],text=Path(f'episodes/{ep}/caption.txt').read_text().strip(),schedulingType='automatic',mode='customScheduled',dueAt=due,assets=[{'video':{'id':a['id']}}],metadata={'tiktok':{'isAiGenerated':True}})})['createPost']
     if 'post' not in r: sys.exit('Buffer: '+r.get('message','unknown error'))
     done[ep]={'post':r['post']['id'],'dueAt':due};P.write_text(json.dumps(done,indent=1));print(ep,'scheduled for',due)
