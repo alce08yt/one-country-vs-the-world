@@ -1,6 +1,6 @@
 """Writes episodes/ep01/episode.json. Line slots are fixed; voice timings, once measured, live in episodes/ep01/voice.json."""
 import json,os
-APPROVED=False
+APPROVED=True
 A=[13.4,24,35,46];END=56;DUR=63;SH=6.6;W=[15.42+SH,33.0,43.75,54.3]
 # text, start, latest end, orange words
 L=[("Who's hunting you tonight?",.12,1.75,['hunting']),("El Silbón, for Venezuela!",1.95,4.2,['Silbón,','Venezuela!']),("Against four nightmares.",4.4,6.7,['nightmares.']),
