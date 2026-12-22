@@ -1,6 +1,6 @@
 # voice samples for the format test; runs only on the vault-test branch and publishes nothing
 name: Voice test
-on: {push: {branches: [vault-test], paths: ["tests/vault/request.json"]}}
+on: {push: {branches: [vault-test], paths: ["tests/vault/request.json","tests/vault/voice_test.py"]}}
 permissions: {contents: write}
 concurrency: {group: voice-test, cancel-in-progress: false}
 jobs:
@@ -9,7 +9,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q faster-whisper
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q faster-whisper 'av<15'
       - env: {ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}"}
         run: python3 tests/vault/voice_test.py
       - if: always()

@@ -22,6 +22,7 @@ for j in R['jobs']:
     except urllib.error.HTTPError as x: log.append(f"{j['name']} {j['op']} HTTP {x.code} {x.read()[:300].decode(errors='replace')}")
     except Exception as x: log.append(f"{j['name']} {j['op']} {type(x).__name__} {x}")
 json.dump(ids,open(D/'voices.json','w'),indent=1)
+(D/'log.txt').write_text('\n'.join(log)+'\n');print('\n'.join(log))
 from faster_whisper import WhisperModel
 m=None
 for f in sorted(D.glob('*.mp3')):
@@ -29,4 +30,3 @@ for f in sorted(D.glob('*.mp3')):
     if o.exists(): continue
     m=m or WhisperModel('small.en',compute_type='int8');s,_=m.transcribe(str(f),word_timestamps=True);w=[(x.word.strip(),round(float(x.start),2),round(float(x.end),2),round(float(x.probability),2)) for g in s for x in g.words]
     json.dump(w,open(o,'w'))
-(D/'log.txt').write_text('\n'.join(log)+'\n');print('\n'.join(log))
