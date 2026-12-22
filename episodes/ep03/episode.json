@@ -310,29 +310,35 @@
    "text": "Who's hunting you tonight?",
    "tag": "ominous",
    "hidden": false,
+   "voice": {
+    "a": 0.11,
+    "b": 2.1,
+    "at": 0.12,
+    "speed": 1.1288
+   },
    "words": [
     {
      "w": "Who's",
      "s": 0.12,
-     "e": 0.457,
+     "e": 0.403,
      "key": false
     },
     {
      "w": "hunting",
-     "s": 0.488,
-     "e": 0.93,
+     "s": 0.474,
+     "e": 0.758,
      "key": true
     },
     {
      "w": "you",
-     "s": 0.961,
-     "e": 1.193,
+     "s": 0.829,
+     "e": 0.97,
      "key": false
     },
     {
      "w": "tonight?",
-     "s": 1.224,
-     "e": 1.718,
+     "s": 1.077,
+     "e": 1.75,
      "key": false
     }
    ]
@@ -341,35 +347,41 @@
    "text": "The Aswang, for the Philippines!",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 2.27,
+    "b": 4.5,
+    "at": 2.05,
+    "speed": 1
+   },
    "words": [
     {
      "w": "The",
      "s": 2.05,
-     "e": 2.299,
+     "e": 2.13,
      "key": false
     },
     {
      "w": "Aswang,",
-     "s": 2.333,
-     "e": 2.808,
+     "s": 2.21,
+     "e": 3.01,
      "key": true
     },
     {
      "w": "for",
-     "s": 2.842,
-     "e": 3.091,
+     "s": 3.09,
+     "e": 3.17,
      "key": false
     },
     {
      "w": "the",
-     "s": 3.125,
-     "e": 3.374,
+     "s": 3.21,
+     "e": 3.25,
      "key": false
     },
     {
      "w": "Philippines!",
-     "s": 3.408,
-     "e": 4.166,
+     "s": 3.33,
+     "e": 4.13,
      "key": true
     }
    ]
@@ -378,35 +390,41 @@
    "text": "The Christmas family is here.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 4.83,
+    "b": 6.819999999999999,
+    "at": 4.75,
+    "speed": 1
+   },
    "words": [
     {
      "w": "The",
      "s": 4.75,
-     "e": 4.989,
+     "e": 4.83,
      "key": false
     },
     {
      "w": "Christmas",
-     "s": 5.021,
-     "e": 5.586,
+     "s": 4.91,
+     "e": 5.31,
      "key": true
     },
     {
      "w": "family",
-     "s": 5.619,
-     "e": 6.02,
+     "s": 5.39,
+     "e": 5.79,
      "key": true
     },
     {
      "w": "is",
-     "s": 6.053,
-     "e": 6.237,
+     "s": 5.87,
+     "e": 5.95,
      "key": false
     },
     {
      "w": "here.",
-     "s": 6.27,
-     "e": 6.617,
+     "s": 6.03,
+     "e": 6.59,
      "key": false
     }
    ]
@@ -415,29 +433,35 @@
    "text": "Home turf. His village.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 6.91,
+    "b": 9.219999999999999,
+    "at": 7.4,
+    "speed": 1.2706
+   },
    "words": [
     {
      "w": "Home",
      "s": 7.4,
-     "e": 7.728,
+     "e": 7.589,
      "key": false
     },
     {
      "w": "turf.",
-     "s": 7.764,
-     "e": 8.153,
+     "s": 7.652,
+     "e": 8.156,
      "key": false
     },
     {
      "w": "His",
-     "s": 8.189,
-     "e": 8.456,
+     "s": 8.281,
+     "e": 8.407,
      "key": true
     },
     {
      "w": "village.",
-     "s": 8.493,
-     "e": 9.064,
+     "s": 8.533,
+     "e": 9.1,
      "key": false
     }
    ]
@@ -446,35 +470,41 @@
    "text": "But salt burns an Aswang.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 9.309999999999999,
+    "b": 11.459999999999999,
+    "at": 10.6,
+    "speed": 1
+   },
    "words": [
     {
      "w": "But",
      "s": 10.6,
-     "e": 10.873,
+     "e": 10.76,
      "key": false
     },
     {
      "w": "salt",
-     "s": 10.91,
-     "e": 11.245,
+     "s": 10.92,
+     "e": 11.24,
      "key": true
     },
     {
      "w": "burns",
-     "s": 11.282,
-     "e": 11.679,
+     "s": 11.4,
+     "e": 11.8,
      "key": true
     },
     {
      "w": "an",
-     "s": 11.716,
-     "e": 11.927,
+     "s": 11.84,
+     "e": 11.88,
      "key": false
     },
     {
      "w": "Aswang.",
-     "s": 11.964,
-     "e": 12.485,
+     "s": 11.96,
+     "e": 12.6,
      "key": false
     }
    ]
@@ -483,29 +513,35 @@
    "text": "Befana dives. No chimney.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 11.709999999999999,
+    "b": 14.34,
+    "at": 13.3,
+    "speed": 1.3
+   },
    "words": [
     {
      "w": "Befana",
      "s": 13.3,
-     "e": 13.759,
+     "e": 13.731,
      "key": false
     },
     {
      "w": "dives.",
-     "s": 13.796,
-     "e": 14.255,
+     "s": 13.792,
+     "e": 14.346,
      "key": false
     },
     {
      "w": "No",
-     "s": 14.292,
-     "e": 14.503,
+     "s": 14.469,
+     "e": 14.592,
      "key": false
     },
     {
      "w": "chimney.",
-     "s": 14.54,
-     "e": 15.123,
+     "s": 14.654,
+     "e": 15.208,
      "key": true
     }
    ]
@@ -514,41 +550,47 @@
    "text": "Legend says she sweeps every floor.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 14.43,
+    "b": 17.14,
+    "at": 15.9,
+    "speed": 1.1636
+   },
    "words": [
     {
      "w": "Legend",
      "s": 15.9,
-     "e": 16.288,
+     "e": 16.175,
      "key": false
     },
     {
      "w": "says",
-     "s": 16.319,
-     "e": 16.602,
+     "s": 16.244,
+     "e": 16.519,
      "key": false
     },
     {
      "w": "she",
-     "s": 16.633,
-     "e": 16.864,
+     "s": 16.622,
+     "e": 16.725,
      "key": false
     },
     {
      "w": "sweeps",
-     "s": 16.895,
-     "e": 17.283,
+     "s": 16.759,
+     "e": 17.069,
      "key": true
     },
     {
      "w": "every",
-     "s": 17.314,
-     "e": 17.65,
+     "s": 17.206,
+     "e": 17.413,
      "key": true
     },
     {
      "w": "floor.",
-     "s": 17.681,
-     "e": 18.069,
+     "s": 17.55,
+     "e": 18.1,
      "key": false
     }
    ]
@@ -557,35 +599,41 @@
    "text": "So he spills the salt.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 17.23,
+    "b": 19.060000000000002,
+    "at": 18.35,
+    "speed": 1.0839
+   },
    "words": [
     {
      "w": "So",
      "s": 18.35,
-     "e": 18.538,
+     "e": 18.498,
      "key": false
     },
     {
      "w": "he",
-     "s": 18.571,
-     "e": 18.76,
+     "s": 18.608,
+     "e": 18.719,
      "key": false
     },
     {
      "w": "spills",
      "s": 18.793,
-     "e": 19.203,
+     "e": 19.088,
      "key": false
     },
     {
      "w": "the",
-     "s": 19.236,
-     "e": 19.479,
+     "s": 19.162,
+     "e": 19.236,
      "key": false
     },
     {
      "w": "salt.",
-     "s": 19.512,
-     "e": 19.867,
+     "s": 19.31,
+     "e": 19.9,
      "key": true
     }
    ]
@@ -594,23 +642,29 @@
    "text": "Swept into sunrise.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 19.15,
+    "b": 20.98,
+    "at": 22.2,
+    "speed": 1.2
+   },
    "words": [
     {
      "w": "Swept",
      "s": 22.2,
-     "e": 22.59,
+     "e": 22.533,
      "key": false
     },
     {
      "w": "into",
-     "s": 22.626,
-     "e": 22.955,
+     "s": 22.6,
+     "e": 22.8,
      "key": false
     },
     {
      "w": "sunrise.",
-     "s": 22.991,
-     "e": 23.563,
+     "s": 22.867,
+     "e": 23.6,
      "key": true
     }
    ]
@@ -619,41 +673,47 @@
    "text": "The Skinwalker steals a mother's voice.",
    "tag": "whispering",
    "hidden": false,
+   "voice": {
+    "a": 21.07,
+    "b": 23.62,
+    "at": 24.25,
+    "speed": 1.0213
+   },
    "words": [
     {
      "w": "The",
      "s": 24.25,
-     "e": 24.475,
+     "e": 24.328,
      "key": false
     },
     {
      "w": "Skinwalker",
-     "s": 24.505,
-     "e": 25.088,
+     "s": 24.407,
+     "e": 25.033,
      "key": false
     },
     {
      "w": "steals",
-     "s": 25.118,
-     "e": 25.497,
+     "s": 25.112,
+     "e": 25.503,
      "key": false
     },
     {
      "w": "a",
-     "s": 25.527,
-     "e": 25.65,
+     "s": 25.582,
+     "e": 25.66,
      "key": false
     },
     {
      "w": "mother's",
-     "s": 25.68,
-     "e": 26.161,
+     "s": 25.777,
+     "e": 26.052,
      "key": true
     },
     {
      "w": "voice.",
-     "s": 26.191,
-     "e": 26.569,
+     "s": 26.13,
+     "e": 26.6,
      "key": false
     }
    ]
@@ -662,35 +722,41 @@
    "text": "The Aswang answers: tik, tik.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 23.87,
+    "b": 26.42,
+    "at": 27.0,
+    "speed": 1.3
+   },
    "words": [
     {
      "w": "The",
      "s": 27.0,
-     "e": 27.226,
+     "e": 27.062,
      "key": false
     },
     {
      "w": "Aswang",
-     "s": 27.257,
-     "e": 27.638,
+     "s": 27.123,
+     "e": 27.554,
      "key": false
     },
     {
      "w": "answers:",
-     "s": 27.669,
-     "e": 28.152,
+     "s": 27.615,
+     "e": 28.046,
      "key": false
     },
     {
      "w": "tik,",
-     "s": 28.183,
-     "e": 28.461,
+     "s": 28.292,
+     "e": 28.6,
      "key": true
     },
     {
      "w": "tik.",
-     "s": 28.491,
-     "e": 28.769,
+     "s": 28.631,
+     "e": 28.846,
      "key": true
     }
    ]
@@ -699,29 +765,35 @@
    "text": "Loud means he's far.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 26.75,
+    "b": 28.34,
+    "at": 28.95,
+    "speed": 1.152
+   },
    "words": [
     {
      "w": "Loud",
      "s": 28.95,
-     "e": 29.22,
+     "e": 29.297,
      "key": false
     },
     {
      "w": "means",
-     "s": 29.25,
-     "e": 29.57,
+     "s": 29.367,
+     "e": 29.575,
      "key": false
     },
     {
      "w": "he's",
-     "s": 29.6,
-     "e": 29.87,
+     "s": 29.61,
+     "e": 29.714,
      "key": false
     },
     {
      "w": "far.",
-     "s": 29.9,
-     "e": 30.17,
+     "s": 29.783,
+     "e": 30.2,
      "key": true
     }
    ]
@@ -730,6 +802,12 @@
    "text": "Faint means he's above you.",
    "tag": "whispering",
    "hidden": false,
+   "voice": {
+    "a": 28.59,
+    "b": 30.18,
+    "at": 30.45,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Faint",
@@ -739,26 +817,26 @@
     },
     {
      "w": "means",
-     "s": 30.8,
-     "e": 31.12,
+     "s": 30.85,
+     "e": 31.09,
      "key": false
     },
     {
      "w": "he's",
-     "s": 31.15,
-     "e": 31.42,
+     "s": 31.13,
+     "e": 31.25,
      "key": false
     },
     {
      "w": "above",
-     "s": 31.45,
-     "e": 31.77,
+     "s": 31.41,
+     "e": 31.57,
      "key": true
     },
     {
      "w": "you.",
-     "s": 31.8,
-     "e": 32.07,
+     "s": 31.65,
+     "e": 31.89,
      "key": false
     }
    ]
@@ -767,17 +845,23 @@
    "text": "Tongue first.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 30.43,
+    "b": 31.46,
+    "at": 33.6,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Tongue",
      "s": 33.6,
-     "e": 34.059,
+     "e": 33.92,
      "key": true
     },
     {
      "w": "first.",
-     "s": 34.096,
-     "e": 34.555,
+     "s": 34.0,
+     "e": 34.48,
      "key": false
     }
    ]
@@ -786,35 +870,41 @@
    "text": "Kuchisake-Onna asks. Am I pretty?",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 31.63,
+    "b": 34.74,
+    "at": 35.2,
+    "speed": 1.3
+   },
    "words": [
     {
      "w": "Kuchisake-Onna",
      "s": 35.2,
-     "e": 36.029,
+     "e": 36.0,
      "key": false
     },
     {
      "w": "asks.",
      "s": 36.062,
-     "e": 36.406,
+     "e": 36.431,
      "key": false
     },
     {
      "w": "Am",
-     "s": 36.438,
-     "e": 36.622,
+     "s": 36.677,
+     "e": 36.738,
      "key": false
     },
     {
      "w": "I",
-     "s": 36.654,
-     "e": 36.783,
+     "s": 36.8,
+     "e": 36.862,
      "key": false
     },
     {
      "w": "pretty?",
-     "s": 36.815,
-     "e": 37.268,
+     "s": 36.923,
+     "e": 37.477,
      "key": true
     }
    ]
@@ -823,29 +913,35 @@
    "text": "Don't answer. Throw candy.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 34.67,
+    "b": 36.58,
+    "at": 37.9,
+    "speed": 1.0353
+   },
    "words": [
     {
      "w": "Don't",
      "s": 37.9,
-     "e": 38.251,
+     "e": 38.055,
      "key": false
     },
     {
      "w": "answer.",
-     "s": 38.284,
-     "e": 38.745,
+     "s": 38.132,
+     "e": 38.518,
      "key": false
     },
     {
      "w": "Throw",
-     "s": 38.777,
-     "e": 39.128,
+     "s": 38.827,
+     "e": 39.059,
      "key": false
     },
     {
      "w": "candy.",
-     "s": 39.161,
-     "e": 39.567,
+     "s": 39.136,
+     "e": 39.6,
      "key": true
     }
    ]
@@ -854,41 +950,47 @@
    "text": "In Japan, hard candy saves lives.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 36.75,
+    "b": 39.46,
+    "at": 39.9,
+    "speed": 1.1636
+   },
    "words": [
     {
      "w": "In",
      "s": 39.9,
-     "e": 40.087,
+     "e": 39.969,
      "key": false
     },
     {
      "w": "Japan,",
-     "s": 40.12,
-     "e": 40.527,
+     "s": 40.038,
+     "e": 40.656,
      "key": false
     },
     {
      "w": "hard",
-     "s": 40.56,
-     "e": 40.857,
+     "s": 40.725,
+     "e": 40.931,
      "key": false
     },
     {
      "w": "candy",
-     "s": 40.89,
-     "e": 41.242,
+     "s": 41.0,
+     "e": 41.275,
      "key": true
     },
     {
      "w": "saves",
-     "s": 41.275,
-     "e": 41.627,
+     "s": 41.344,
+     "e": 41.619,
      "key": true
     },
     {
      "w": "lives.",
-     "s": 41.66,
-     "e": 42.067,
+     "s": 41.688,
+     "e": 42.1,
      "key": false
     }
    ]
@@ -897,17 +999,23 @@
    "text": "Befana's candy.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 39.63,
+    "b": 40.9,
+    "at": 43.5,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Befana's",
      "s": 43.5,
-     "e": 44.083,
+     "e": 44.06,
      "key": true
     },
     {
      "w": "candy.",
-     "s": 44.12,
-     "e": 44.579,
+     "s": 44.14,
+     "e": 44.62,
      "key": false
     }
    ]
@@ -916,11 +1024,17 @@
    "text": "Krampus.",
    "tag": "dramatic",
    "hidden": false,
+   "voice": {
+    "a": 41.150000000000006,
+    "b": 42.1,
+    "at": 45.8,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Krampus.",
      "s": 45.8,
-     "e": 46.383,
+     "e": 46.6,
      "key": true
     }
    ]
@@ -929,35 +1043,41 @@
    "text": "He finds the stingray whip.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 42.190000000000005,
+    "b": 44.18,
+    "at": 47.1,
+    "speed": 1.1152
+   },
    "words": [
     {
      "w": "He",
      "s": 47.1,
-     "e": 47.27,
+     "e": 47.243,
      "key": false
     },
     {
      "w": "finds",
-     "s": 47.3,
-     "e": 47.62,
+     "s": 47.315,
+     "e": 47.674,
      "key": false
     },
     {
      "w": "the",
-     "s": 47.65,
-     "e": 47.87,
+     "s": 47.71,
+     "e": 47.746,
      "key": false
     },
     {
      "w": "stingray",
-     "s": 47.9,
-     "e": 48.37,
+     "s": 47.889,
+     "e": 48.32,
      "key": true
     },
     {
      "w": "whip.",
-     "s": 48.4,
-     "e": 48.72,
+     "s": 48.355,
+     "e": 48.75,
      "key": false
     }
    ]
@@ -966,41 +1086,47 @@
    "text": "The one whip an Aswang fears.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 44.190000000000005,
+    "b": 46.5,
+    "at": 49.0,
+    "speed": 1.1676
+   },
    "words": [
     {
      "w": "The",
      "s": 49.0,
-     "e": 49.226,
+     "e": 49.069,
      "key": false
     },
     {
      "w": "one",
-     "s": 49.257,
-     "e": 49.483,
+     "s": 49.206,
+     "e": 49.343,
      "key": false
     },
     {
      "w": "whip",
-     "s": 49.514,
-     "e": 49.791,
+     "s": 49.411,
+     "e": 49.617,
      "key": false
     },
     {
      "w": "an",
-     "s": 49.822,
-     "e": 49.997,
+     "s": 49.685,
+     "e": 49.754,
      "key": false
     },
     {
      "w": "Aswang",
-     "s": 50.028,
-     "e": 50.408,
+     "s": 49.822,
+     "e": 50.233,
      "key": false
     },
     {
      "w": "fears.",
-     "s": 50.439,
-     "e": 50.819,
+     "s": 50.37,
+     "e": 50.85,
      "key": true
     }
    ]
@@ -1009,35 +1135,41 @@
    "text": "And Befana kept the salt.",
    "tag": "excited",
    "hidden": false,
+   "voice": {
+    "a": 46.67,
+    "b": 48.5,
+    "at": 51.4,
+    "speed": 1
+   },
    "words": [
     {
      "w": "And",
      "s": 51.4,
-     "e": 51.641,
+     "e": 51.56,
      "key": false
     },
     {
      "w": "Befana",
-     "s": 51.674,
-     "e": 52.08,
+     "s": 51.6,
+     "e": 52.12,
      "key": false
     },
     {
      "w": "kept",
-     "s": 52.113,
-     "e": 52.409,
+     "s": 52.2,
+     "e": 52.44,
      "key": true
     },
     {
      "w": "the",
-     "s": 52.442,
-     "e": 52.683,
+     "s": 52.48,
+     "e": 52.52,
      "key": false
     },
     {
      "w": "salt.",
-     "s": 52.716,
-     "e": 53.067,
+     "s": 52.6,
+     "e": 53.08,
      "key": true
     }
    ]
@@ -1046,17 +1178,23 @@
    "text": "Family first.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 48.67,
+    "b": 49.940000000000005,
+    "at": 54.0,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Family",
      "s": 54.0,
-     "e": 54.459,
+     "e": 54.4,
      "key": true
     },
     {
      "w": "first.",
-     "s": 54.496,
-     "e": 54.955,
+     "s": 54.48,
+     "e": 55.12,
      "key": false
     }
    ]
@@ -1065,23 +1203,29 @@
    "text": "The nightmares win.",
    "tag": "",
    "hidden": false,
+   "voice": {
+    "a": 49.95,
+    "b": 51.300000000000004,
+    "at": 56.3,
+    "speed": 1
+   },
    "words": [
     {
      "w": "The",
      "s": 56.3,
-     "e": 56.568,
+     "e": 56.38,
      "key": false
     },
     {
      "w": "nightmares",
-     "s": 56.604,
-     "e": 57.298,
+     "s": 56.46,
+     "e": 57.02,
      "key": false
     },
     {
      "w": "win.",
-     "s": 57.335,
-     "e": 57.663,
+     "s": 57.1,
+     "e": 57.5,
      "key": true
     }
    ]
@@ -1090,23 +1234,29 @@
    "text": "Comment your country.",
    "tag": "",
    "hidden": true,
+   "voice": {
+    "a": 51.550000000000004,
+    "b": 53.06,
+    "at": 59.6,
+    "speed": 1
+   },
    "words": [
     {
      "w": "Comment",
      "s": 59.6,
-     "e": 60.121,
+     "e": 59.92,
      "key": false
     },
     {
      "w": "your",
-     "s": 60.158,
-     "e": 60.493,
+     "s": 60.0,
+     "e": 60.16,
      "key": false
     },
     {
      "w": "country.",
-     "s": 60.53,
-     "e": 61.113,
+     "s": 60.24,
+     "e": 60.96,
      "key": true
     }
    ]
