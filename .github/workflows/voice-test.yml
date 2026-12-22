@@ -1,0 +1,18 @@
+# voice samples for the format test; runs only on the vault-test branch and publishes nothing
+name: Voice test
+on: {push: {branches: [vault-test], paths: ["tests/vault/request.json"]}}
+permissions: {contents: write}
+concurrency: {group: voice-test, cancel-in-progress: false}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q faster-whisper
+      - env: {ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}"}
+        run: python3 tests/vault/voice_test.py
+      - if: always()
+        run: |
+          git config user.name episode-bot && git config user.email bot@users.noreply.github.com
+          git add tests/vault/voice && (git diff --cached --quiet || (git commit -m "Voice samples" && git pull --rebase && git push))
