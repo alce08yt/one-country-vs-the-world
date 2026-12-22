@@ -1,0 +1,26 @@
+name: Read stats
+on:
+  schedule: [{cron: "47 6 * * *"}, {cron: "47 14 * * *"}]
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: publish, cancel-in-progress: false}
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
+        run: |
+          python3 automation/stats.py
+          PYTHONPATH=automation python3 - <<'PY'
+          import publish as p
+          F='{name fields{name type{name kind ofType{name kind ofType{name}}} args{name type{name ofType{name}}}} inputFields{name type{name ofType{name}}}}'
+          for n in ('EngagementConversation','EngagementConversationsInput','Engagement','EngagementMessage','EngagementCount'):
+              t=p.gql('query{__type(name:"%s")%s}'%(n,F))['__type']
+              if t: print('TYPE',n,[f['name'] for f in (t['fields'] or [])],[(f['name'],f['type'].get('name') or (f['type'].get('ofType') or {}).get('name')) for f in (t['inputFields'] or [])])
+          q=p.gql('query{__schema{queryType{fields{name args{name type{name ofType{name}}} type{name ofType{name ofType{name}}}}}}}')
+          for f in q['__schema']['queryType']['fields']:
+              if 'ngagement' in f['name']: print('Q',f['name'],[(a['name'],a['type'].get('name') or a['type']['ofType']['name']) for a in f['args']],f['type'])
+          PY
+          git config user.name episode-bot && git config user.email bot@users.noreply.github.com
+          git add automation/stats.json && (git diff --cached --quiet || (git commit -m "Stats" && git pull --rebase && git push))
