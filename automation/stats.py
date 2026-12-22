@@ -8,6 +8,7 @@ def main():
     for ep,v in json.load(open(P)).items():
         p=gql('query($i:PostInput!){post(input:$i){status sentAt externalLink metricsUpdatedAt metrics{type value unit}}}',{'i':{'id':v['post']}})['post']
         if p['status']!='sent': continue
+        if not p['metricsUpdatedAt'] or p['metricsUpdatedAt']<p['sentAt']: print(ep,'no fresh numbers from Buffer yet'); old.pop(ep,None) if not old.get(ep,{}).get('snapshots') else 0; continue
         m={x['type']:x['value'] for x in p['metrics'] or []};e=old.setdefault(ep,{'snapshots':[]})
         h=round((now-dt.datetime.fromisoformat(p['sentAt'].replace('Z','+00:00'))).total_seconds()/3600,1)
         e.update(link=p['externalLink'],sentAt=p['sentAt'],metricsUpdatedAt=p['metricsUpdatedAt'],hours=h,latest=m)

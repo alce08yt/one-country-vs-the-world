@@ -282,4 +282,21 @@ The first 17s test (slot + Fight 1) proved the format reads well, but was too fl
 - **Pacing:** full episode ~60–63s (slot 0–7, setup 7–13, fights ~11s each, end card 56–63); no static hold over ~1.5s; something moves in every shot.
 - **Audio:** narrator voice in final render synced word-by-word to captions, music/SFX ducked under voice, signature sounds consistent; scene timings do not change to fit voice.
 
+## 17. SURPRISE EVENTS (added 22 December 2026 at the creator's request)
+
+In about half of the episodes something breaks the format. The event is part of the random draw (`twist` in `scripts/draw.py`, same seed), so nobody picks it and nobody can predict it. **Never announce it in the hook, caption, cover or first seconds.** It lands as an interruption: sound cuts for a moment, screen reacts, then the story goes on with the new situation.
+
+| Event | Chance | What happens |
+|---|---|---|
+| none | 50% | normal episode |
+| SLOT BREAK | 14% | the machine jams, cracks and explodes; a fifth card claws its way out. "SLOT BROKEN / 1 VS 5". The intruder interrupts at the drawn moment |
+| ROLE SWAP | 6% | after the reels stop, a nightmare tears the gold frame off the savior and takes the place: hunter and hunted trade sides |
+| BLACKOUT | 6% | all lights die in the drawn fight; only eyes, sounds and the weapon's glint |
+| BETRAYAL | 6% | the nightmare of the drawn fight turns against its own side, for a reason rooted in its legend |
+| KID STRIKES BACK | 6% | the hidden kid delivers the counter of the drawn fight, using that monster's folklore weakness. Never hurt, never touched |
+| ARENA SHIFT | 6% | after the drawn fight the ground splits and everyone lands in another legend's home |
+| FAKE ENDING | 6% | after fight 3 the end card appears, freezes, and the boss tears through it |
+
+The outcome roll, the four nightmares and the lore rules stay as they are. Two fights may be shortened to make room; total length stays about 63 seconds. In a mirror match ROLE SWAP becomes BLACKOUT.
+
 *End of context file. Version 1.4 — Season 1 (Episode 1 scripted and original; every episode from Episode 2 onward always fully random, drawn only from this context; Section 0 requires Claude to explain the full procedure and preparation checklist to the creator first). Update spawn rates, leaderboard and roster only through the rules above.*

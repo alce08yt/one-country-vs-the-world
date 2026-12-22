@@ -22,14 +22,28 @@ const Curtain:React.FC<{t:number}>=({t})=><svg viewBox="0 0 1080 1920" style={{p
  <ellipse cx={500+Math.sin(t*1.7)*150} cy={300} rx={620} ry={420} fill="url(#spot)"/><rect width={1080} height={1920} fill="url(#v2)"/>
  {[0,1876].map(y=><g key={y}><rect y={y} width={1080} height={44} fill="#e8b13a"/>{Array.from({length:20},(_,i)=><path key={i} d={`M${((i*66+t*70)%1320)-120},${y} h33 l-32,44 h-33Z`} fill={K}/>)}</g>)}
  {Array.from({length:22},(_,i)=>[24,1056].map(x=>{const on=(i+Math.floor(t*9))%3===0;return <g key={i+'-'+x}>{on&&<circle cx={x} cy={92+i*82} r={26} fill="#ffcf6a" opacity={.3}/>}<circle cx={x} cy={92+i*82} r={11} fill={on?'#fff6cf':'#8f561a'} stroke={K} strokeWidth={4}/></g>}))}</svg>;
+/* surprise: the machine jams, cracks, and a fifth card claws its way out */
+const SlotBreak:React.FC<{t:number;j:number;b:number;intruder:string}>=({t,j,b,intruder})=>{const cx=CX,cy=640,open=lerp(b,0,.28,0,1,back),card=lerp(b,.75,1.15,0,1,back);
+ const hole=Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2,r=(i%2?250:175)+rnd(i+3)*46;return `${cx+Math.cos(a)*r*1.45*open},${cy+Math.sin(a)*r*open}`}).join(' L');
+ return <><svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0}}>
+  {[0,1,2,3,4,5,6].map(i=>{const a=i*.9+.3;let x=cx,y=cy,d=`M${x},${y}`;for(let k=1;k<6;k++){x+=Math.cos(a+(rnd(i*7+k)-.5)*1.3)*92*j;y+=Math.sin(a+(rnd(i*9+k)-.5)*1.3)*92*j;d+=` L${x},${y}`}return <g key={i} fill="none" strokeLinejoin="bevel"><path d={d} stroke={K} strokeWidth={20}/><path d={d} stroke="#ffcf6b" strokeWidth={6} opacity={.6+.4*Math.sin(t*50+i)}/></g>})}
+  {b>0&&<><path d={`M${hole}Z`} fill="#05050b" stroke={K} strokeWidth={16}/><path d={`M${hole}Z`} fill="none" stroke="#ff2b3d" strokeWidth={7} opacity={.7+.3*Math.sin(t*20)}/>
+   {card<.2&&[-62,62].map(x=><g key={x}><ellipse cx={cx+x} cy={cy} rx={34*open} ry={(18+6*Math.sin(t*9))*open} fill="#ff2b3d" opacity={.35}/><ellipse cx={cx+x} cy={cy} rx={23*open} ry={12*open} fill="#ffdf6b"/><circle cx={cx+x+Math.sin(t*8)*6} cy={cy} r={6} fill={K}/></g>)}
+   {Array.from({length:16},(_,i)=>{const a=rnd(i)*6.28,v=360+rnd(i+20)*520,x=cx+Math.cos(a)*v*b,y=cy+Math.sin(a)*v*b+900*b*b;return <path key={i} transform={`translate(${x},${y}) rotate(${b*500*(i%2?1:-1)+i*40})`} d="M-30,-14 L18,-24 L34,12 L-12,22Z" fill={['#b8832c','#8d1226','#1b1d2c','#e8b13a'][i%4]} stroke={K} strokeWidth={7}/>})}</>}
+  {Array.from({length:14},(_,i)=>{const p=(t*1.6+rnd(i))%1,a=rnd(i+40)*6.28;return <path key={i} d={`M${cx+Math.cos(a)*(120+p*260)},${cy+Math.sin(a)*(90+p*200)} l${Math.cos(a)*40},${Math.sin(a)*40}`} stroke="#ffe07a" strokeWidth={8*(1-p)} strokeLinecap="round" opacity={j}/>})}
+  {Array.from({length:9},(_,i)=>{const p=(t*.7+i/9)%1;return <circle key={i} cx={cx-280+i*70+Math.sin(t*2+i)*26} cy={cy-60-p*420} r={34+p*80} fill="#2a2833" opacity={.42*(1-p)*j}/>})}</svg>
+  {card>0&&<At y={cy} z={60} s={card*(1+.03*Math.sin(t*12))} r={Math.sin(t*9)*2.5}><Card id={intruder} w={330} frame="#ff2b3d" glow={1} dim={0} t={t}/></At>}
+  {b>1.1&&<At y={948} z={61} s={lerp(b,1.1,1.26,2.2,1,Easing.in(Easing.quad))} r={-3}><div style={{background:'#b3122b',border:`8px solid ${K}`,boxShadow:'0 0 0 6px #fff',padding:'6px 30px',textAlign:'center'}}><div style={txt(78,'#fff',0)}>Slot broken</div><div style={txt(44,'#ffe3a0',0)}>1 vs 5</div></div></At>}</>};
 const Slot:React.FC<{t:number;ep:any}>=({t,ep})=>{const S=ep.slot;const pool=['krampus','la-llorona','befana','kuchisake-onna','el-silbon'];const push=1+.035*lerp(t,0,S.end,0,1,x=>x),n=S.locks.filter((l:number)=>t>=l).length;
  const pop=(at:number)=>1+.34*Math.sin(Math.PI*Math.min(1,Math.max(0,(t-at)/.5)));
- return <><Curtain t={t}/><AbsoluteFill style={{transform:`scale(${push})`,transformOrigin:'500px 800px'}}>
+ const bk=ep.twist?.type==='SLOT_BREAK'?ep.twist.at:1e9,J=lerp(t,bk,bk+.5,0,1,x=>x),B=t-bk-.55,fall=Math.max(0,B);
+ return <><Curtain t={t}/><AbsoluteFill style={{transform:`scale(${push}) translate(${J>0&&B<.1?Math.sin(t*90)*16*J:0}px,${J>0&&B<.1?Math.cos(t*77)*10*J:0}px)`,transformOrigin:'500px 800px'}}>
   <At y={222} s={1+.02*Math.sin(t*7)} r={-1.5}><div style={txt(128,'#fff',20)}>Who's hunting</div><div style={{...txt(152,'#ff9326',22),marginTop:-6}}><span style={{color:'#ff4350'}}>you</span> tonight?</div></At>
-  <Reel t={t} stop={S.worldStop} speed={2300} y={630} w={208} gap={18} first={161} target={ep.nightmares} pool={pool} color="#ff2b3d" lit={i=>t>=S.locks[i]?pop(S.locks[i]):0}/>
+  <div style={{position:'absolute',inset:0,transform:`translateY(${fall*fall*520}px) rotate(${Math.min(24,fall*26)}deg)`,transformOrigin:'60px 630px'}}><Reel t={t} stop={S.worldStop} speed={2300} y={630} w={208} gap={18} first={161} target={ep.nightmares} pool={pool} color="#ff2b3d" lit={i=>t>=S.locks[i]?pop(S.locks[i]):0}/></div>
   <Reel t={t} stop={S.saviorLock} speed={2600} y={1176} w={208} gap={18} first={CX} target={[ep.savior]} pool={pool.slice(0,4)} color="#ffc53d" lit={()=>1.2+.22*Math.sin(Math.PI*Math.min(1,Math.max(0,(t-S.saviorLock)/.6)))}/>
   <At y={413} z={40}><span style={txt(32,'#ff7a80')}>4 nightmares</span></At><At y={956} z={40}><span style={txt(32,'#ffcf6b')}>1 savior</span></At>
   <Stamp t={t} at={ep.stamps[0]?S.stamp:999} out={S.arena-.03} y={886} size={52} c="#b3122b" a={ep.stamps[0]?.[0]??''} b={ep.stamps[0]?.[1]}/><Stamp t={t} at={S.arena} out={99} y={886} size={52} c="#1f7a48" a={ep.arenaStamp[0]} b={ep.arenaStamp[1]} r={2}/>
+  {J>0&&<SlotBreak t={t} j={J} b={B} intruder={ep.twist.intruder}/>}
  </AbsoluteFill></>};
 
 /* ------------------------------------------------ interface */
