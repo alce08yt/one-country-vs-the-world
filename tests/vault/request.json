@@ -71,6 +71,42 @@
     "style": 0.45
    },
    "text": "[deadpan] One... has escaaaped.\n[mischievously] Who takes YOU tonight?\n[solemnly] El Seel-BOHN. Venezuela. Cell one.\n[deadpan] Grandma lays a WHIP across the door.\nEvery single night. Mateo... LAUGHS.\n[ominously] The rule. If the whistle sounds faaar... he is near.\n[whispers] Tonight it sounds... very far."
+  },
+  {
+   "op": "tts",
+   "name": "funny_take1",
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "model": "eleven_v4",
+   "settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.7,
+    "style": 0.45
+   },
+   "text": "[deadpan] Every single night. Mateo finds it... FUNNY."
+  },
+  {
+   "op": "tts",
+   "name": "funny_take2",
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "model": "eleven_v4",
+   "settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.7,
+    "style": 0.45
+   },
+   "text": "[deadpan] Every single night. Mateo finds it... FUNNY."
+  },
+  {
+   "op": "tts",
+   "name": "funny_take3",
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "model": "eleven_v4",
+   "settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.7,
+    "style": 0.45
+   },
+   "text": "[deadpan] Every single night. Mateo finds it... FUNNY."
   }
  ]
 }
