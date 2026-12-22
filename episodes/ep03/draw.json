@@ -1,0 +1,19 @@
+{
+ "seed": "EP03-2026-12-22",
+ "boost": null,
+ "savior": "aswang",
+ "nightmares": [
+  "befana",
+  "skinwalker",
+  "kuchisake-onna",
+  "krampus"
+ ],
+ "events": [
+  "FAMILY_SPAWN"
+ ],
+ "twist": null,
+ "arena": "home",
+ "winProbability": 50,
+ "roll": 95.42,
+ "result": "loss"
+}
