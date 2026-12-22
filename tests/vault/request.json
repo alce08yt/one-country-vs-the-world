@@ -2,41 +2,75 @@
  "jobs": [
   {
    "op": "tts",
-   "name": "A_trickster",
+   "name": "A_callum",
    "voice_id": "N2lVS1w4EtoT3dr4eOWO",
-   "model": "eleven_multilingual_v2",
-   "settings": {
-    "stability": 0.3,
-    "similarity_boost": 0.7,
-    "style": 0.45,
-    "use_speaker_boost": true,
-    "speed": 0.97
-   },
-   "text": "One has escaaaped. Who takes YOU... tonight? El Seel-BOHN. If the whistle sounds faaar... he is already near. Very... near."
-  },
-  {
-   "op": "tts",
-   "name": "B_keeper",
-   "voice_id": "qRYlSzWWcjkrRudjvAqp",
    "model": "eleven_v4",
    "settings": {
     "stability": 0.3,
     "similarity_boost": 0.7,
     "style": 0.45
    },
-   "text": "[deadpan] One has escaaaped. [short pause] Who takes YOU... tonight? [solemnly] El Seel-BOHN. [mischievously] If the whistle sounds faaar... [whispers] he is already near. [short pause] Very... near."
+   "text": "[deadpan] One has escaaaped. Who takes YOU... tonight? [solemnly] El Seel-BOHN. [mischievously] If the whistle sounds faaar... [whispers] he is already near. Very... near."
   },
   {
    "op": "tts",
-   "name": "C_archivist",
-   "voice_id": "V988sFUT5NUH3aQEr4fP",
+   "name": "B_bill",
+   "voice_id": "pqHfZKP75CvOlQylNhV4",
    "model": "eleven_v4",
    "settings": {
     "stability": 0.3,
     "similarity_boost": 0.7,
     "style": 0.45
    },
-   "text": "[deadpan] One has escaaaped. [short pause] Who takes YOU... tonight? [solemnly] El Seel-BOHN. [mischievously] If the whistle sounds faaar... [whispers] he is already near. [short pause] Very... near."
+   "text": "[slightly nasal voice] [deadpan] One has escaaaped. Who takes YOU... tonight? [solemnly] El Seel-BOHN. [mischievously] If the whistle sounds faaar... [whispers] he is already near. Very... near."
+  },
+  {
+   "op": "tts",
+   "name": "C_george",
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "model": "eleven_v4",
+   "settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.7,
+    "style": 0.45
+   },
+   "text": "[slight Eastern European accent] [deadpan] One has escaaaped. Who takes YOU... tonight? [solemnly] El Seel-BOHN. [mischievously] If the whistle sounds faaar... [whispers] he is already near. Very... near."
+  },
+  {
+   "op": "tts",
+   "name": "test_take1",
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "model": "eleven_v4",
+   "settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.7,
+    "style": 0.45
+   },
+   "text": "[deadpan] One... has escaaaped.\n[mischievously] Who takes YOU tonight?\n[solemnly] El Seel-BOHN. Venezuela. Cell one.\n[deadpan] Grandma lays a WHIP across the door.\nEvery single night. Mateo... LAUGHS.\n[ominously] The rule. If the whistle sounds faaar... he is near.\n[whispers] Tonight it sounds... very far."
+  },
+  {
+   "op": "tts",
+   "name": "test_take2",
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "model": "eleven_v4",
+   "settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.7,
+    "style": 0.45
+   },
+   "text": "[deadpan] One... has escaaaped.\n[mischievously] Who takes YOU tonight?\n[solemnly] El Seel-BOHN. Venezuela. Cell one.\n[deadpan] Grandma lays a WHIP across the door.\nEvery single night. Mateo... LAUGHS.\n[ominously] The rule. If the whistle sounds faaar... he is near.\n[whispers] Tonight it sounds... very far."
+  },
+  {
+   "op": "tts",
+   "name": "test_take3",
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "model": "eleven_v4",
+   "settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.7,
+    "style": 0.45
+   },
+   "text": "[deadpan] One... has escaaaped.\n[mischievously] Who takes YOU tonight?\n[solemnly] El Seel-BOHN. Venezuela. Cell one.\n[deadpan] Grandma lays a WHIP across the door.\nEvery single night. Mateo... LAUGHS.\n[ominously] The rule. If the whistle sounds faaar... he is near.\n[whispers] Tonight it sounds... very far."
   }
  ]
 }
