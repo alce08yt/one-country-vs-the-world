@@ -15,18 +15,28 @@
    "text": "One has escaaaped. Who takes YOU... tonight? El Seel-BOHN. If the whistle sounds faaar... he is already near. Very... near."
   },
   {
-   "op": "design",
+   "op": "tts",
    "name": "B_keeper",
-   "model": "eleven_ttv_v3",
-   "text": "One has escaped. Who takes YOU... tonight? El Silbón. If the whistle sounds far... he is already near. Very near.",
-   "description": "Original character voice: a theatrical male storyteller in his fifties, the strange keeper of a secret monster archive. Slightly uncanny, hard-to-place non-native accent in English. Deadpan and far too serious, which makes him funny. Stretches vowels, stresses the wrong word, sudden small rises and drops in pitch, dramatic pauses. Clear diction, dry close microphone, studio quality."
+   "voice_id": "qRYlSzWWcjkrRudjvAqp",
+   "model": "eleven_v4",
+   "settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.7,
+    "style": 0.45
+   },
+   "text": "[deadpan] One has escaaaped. [short pause] Who takes YOU... tonight? [solemnly] El Seel-BOHN. [mischievously] If the whistle sounds faaar... [whispers] he is already near. [short pause] Very... near."
   },
   {
-   "op": "design",
-   "name": "C_nasal",
-   "model": "eleven_ttv_v3",
-   "text": "One has escaped. Who takes YOU... tonight? El Silbón. If the whistle sounds far... he is already near. Very near.",
-   "description": "Original character voice: a thin, nasal, reedy elderly man, a fussy museum guide who treats monsters like paperwork. Eccentric faint Central European flavour in English. Deadpan, solemn, unintentionally comic. Rolls his r's, stretches vowels, odd emphasis, quick pitch jumps, long pauses. Every word intelligible, dry close microphone, studio quality."
+   "op": "tts",
+   "name": "C_archivist",
+   "voice_id": "V988sFUT5NUH3aQEr4fP",
+   "model": "eleven_v4",
+   "settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.7,
+    "style": 0.45
+   },
+   "text": "[deadpan] One has escaaaped. [short pause] Who takes YOU... tonight? [solemnly] El Seel-BOHN. [mischievously] If the whistle sounds faaar... [whispers] he is already near. [short pause] Very... near."
   }
  ]
 }
