@@ -1,6 +1,6 @@
 """Writes episodes/ep03/episode.json. Line slots are fixed; voice timings, once measured, live in episodes/ep03/voice.json."""
 import json,os
-APPROVED=False
+APPROVED=True
 DR=json.load(open('episodes/ep03/draw.json'))
 A=[13,24,35,45.5];END=56;DUR=63;W=[22.0,32.9,43.3,53.4];BACK=51.0
 # text, start, latest end, orange words

@@ -38,14 +38,14 @@ export const Setup:React.FC<{u:number}>=({u})=>{const t=u+7;const cam:Cam={x:kf(
   <g style={dark}><Kuc t={t} x={cr(240,372)} walk={wk*.7} hN={[88,-268]} hF={[100,-330]} blade={150} open={.4+.3*Math.sin(u*6)}/></g>
   <KidSpot3 t={t} up={kf(u,[[0,.4],[.35,1],[2.6,.8],[3.1,.5],[4.4,1]])}/>
   {bat?u>1.1&&<g transform={`translate(${bx},${by}) scale(-1,1) rotate(${-14})`}><Bat t={t} f={17} face={{jaw:.4}}/></g>:<As {...w}/>}
-  <g transform={`translate(520,${G-26}) scale(.9)`}><ellipse cy={-2} rx={96} ry={16} fill="#04050a" opacity={.5}/><g transform={`rotate(${u>3.9&&u<4.3?Math.sin(u*50)*2:0})`}><SaltJar/></g></g>
-  {u>4.0&&u<5.4&&Array.from({length:7},(_,i)=>{const a=-2.6+i*.35,r=70+14*Math.sin(u*9+i);return <path key={i} d={`M${520+Math.cos(a)*r},${1080+Math.sin(a)*r} l${Math.cos(a)*34},${Math.sin(a)*34}`} stroke="#fff" strokeWidth={8} strokeLinecap="round" opacity={(1-lerp(u,5,5.4))*lerp(u,4,4.2)}/>})}
+  <g transform={`translate(520,${G-68}) scale(.85)`}><ellipse cy={-2} rx={96} ry={16} fill="#04050a" opacity={.5}/><g transform={`rotate(${u>3.9&&u<4.3?Math.sin(u*50)*2:0})`}><SaltJar/></g></g>
+  {u>4.0&&u<5.4&&Array.from({length:7},(_,i)=>{const a=-2.6+i*.35,r=70+14*Math.sin(u*9+i);return <path key={i} d={`M${520+Math.cos(a)*r},${1040+Math.sin(a)*r} l${Math.cos(a)*34},${Math.sin(a)*34}`} stroke="#fff" strokeWidth={8} strokeLinecap="round" opacity={(1-lerp(u,5,5.4))*lerp(u,4,4.2)}/>})}
   <Burst u={u} at={land} p={[740,860]} d={.42}/>
   {u>1.0&&u<2.8&&[0,1,2].map(i=><Num key={i} x={796+(i-1)*34} y={1050-i%2*16+Math.sin(u*20+i)*4} s={.62} c="#ff4350">!</Num>)}</Scene3>};
 
 /* ------------------------------------------------ fight 1: a witch with no chimney and a floor that is never clean */
 export const F1:React.FC<{u:number}>=({u})=>{const t=u+13,d=9.0,done=u>=d;const cam:Cam={x:kf(u,[[0,640],[.7,470],[1.3,420],[2.1,440],[2.8,560],[4.0,540],[5.2,600],[6.0,590],[7.2,500],[8.3,540],[9.1,440],[9.9,560],[11,550]]),y:kf(u,[[0,850],[.7,870],[1.3,900],[2.1,960],[2.8,900],[4.0,960],[5.2,1010],[6.0,960],[7.2,1000],[8.3,940],[9.1,880],[9.9,880],[11,870]]),z:kf(u,[[0,1.04],[.7,1.05],[1.3,1.08],[2.1,1.12],[2.8,1.12],[4.0,1.2],[5.2,1.3],[6.0,1.14],[7.2,1.26],[8.3,1.06],[9.1,1.0],[9.9,1.02],[11,1.1]])};
- const fly=u<2.05,bx=fly?kf(u,[[0,1180],[.7,520],[1.2,230],[2.05,196]],lin):kf(u,[[6.1,196],[8.2,400]],lin),by=fly?kf(u,[[0,860],[.7,900],[1.2,950],[1.75,940],[2.05,G]],x=>x)+(u<1.75?Math.sin(u*6)*16:0):G,face=u<1.0?-1:1;
+ const fly=u<2.05,bx=fly?kf(u,[[0,1180],[.55,430],[1.1,230],[2.05,196]],lin):kf(u,[[6.1,196],[8.2,400]],lin),by=fly?kf(u,[[0,860],[.7,900],[1.2,950],[1.75,940],[2.05,G]],x=>x)+(u<1.75?Math.sin(u*6)*16:0):G,face=u<.6?-1:1;
  const sw=u>3.7&&u<5.0,sweep=u>6.1&&u<8.3,coal=(i:number)=>(u-2.3-i*.27)/.36,thr=u>2.2&&u<3.5?Math.sin((u-2.3)*Math.PI*2/.27):0,shield=lerp(u,2.35,2.55)-lerp(u,3.5,3.8);
  const kick=lerp(u,5.1,5.35)-lerp(u,5.45,5.7),jt=lerp(u,5.32,5.75,0,1,inQ),hot=u>5.5&&u<6.9,hop=hot&&u<6.6?Math.abs(Math.sin((u-5.5)*8)):0,lash=lerp(u,8.2,8.42,0,1,outQ),fl=lerp(u,8.52,d,0,1,lin),tl=lash*(1-lerp(u,8.6,8.85));
  const px1=lerp(u,5.6,6.1,0,1,outQ)*500,front=sweep||u>=8.2?Math.max(280,bx+130):280,left=Math.max(0,500-front);
@@ -56,7 +56,7 @@ export const F1:React.FC<{u:number}>=({u})=>{const t=u+13,d=9.0,done=u>=d;const 
  const B=<Bef t={t} x={bx} y={by} dir={face} fly={fly} walk={sweep?1:0} lean={fly?.3:sweep?.32:sw?.26:.08-thr*.08} head={sweep||sw?14:Math.sin(u*(fly?9:4))*8} sack broom={sweep||sw?-20+Math.sin(u*17)*13:null} hN={fly?[120,-160]:sweep||sw?[92+Math.sin(u*17)*26,-196]:[80+thr*50,-300-Math.abs(thr)*60]} hF={fly?[160,-170]:sweep||sw?[126+Math.sin(u*17)*26,-152]:[120,-210]}/>;
  return <Scene3 t={t} cam={cam} tint="#3a1c52" dawn={dawnAt(u,d)}>
   <KidSpot3 t={t} up={kf(u,[[0,.8],[2.3,.2],[5,.7],[9.1,.6],[9.6,1.15]])} happy={lerp(u,9.2,9.6)}/>
-  {!fly&&!done&&<Sh x={bx} w={115} o={.55*(1-fl)}/>}<As {...w}/>
+  {!fly&&!done&&<Sh x={bx} w={115} o={.55*(1-fl)}/>}{u<1.1&&B}<As {...w}/>
   {/* the jar goes over */}
   <g transform={`translate(${676},${G-4}) rotate(${-93*jt} -50 0)`}><SaltJar full={1-jt} label={jt<.98}/></g>
   {u>5.45&&u<6.1&&Array.from({length:14},(_,i)=>{const p=((u-5.45)*2+i*.07)%1;return <circle key={i} cx={440-p*(60+rnd(i)*160)} cy={1290-Math.sin(p*3.1)*(50+rnd(i+4)*70)+p*70} r={5+rnd(i)*7} fill="#f3f7ff" stroke={K} strokeWidth={3}/>})}
@@ -64,8 +64,8 @@ export const F1:React.FC<{u:number}>=({u})=>{const t=u+13,d=9.0,done=u>=d;const 
   {/* coal */}
   {u<4.2&&[0,1,2,3].map(i=>{const k=coal(i);if(k<0)return null;const hit=k>=1,f=lerp(k,1,2.6,0,1,lin),x=hit?660-f*(60+i*26):300+k*360,y=hit?850+(1330-850)*f*f-Math.sin(f*Math.PI)*70:1000-k*150-Math.sin(k*Math.PI)*130;return <path key={i} transform={`translate(${x},${y}) rotate(${k*260})`} d="M-24,4 L-16,-18 L6,-24 L25,-8 L20,16 L-4,23Z" fill="#2a2833" stroke={K} strokeWidth={7} opacity={1-lerp(u,3.9,4.2)}/>})}{[0,1,2,3].map(i=><Burst key={i} u={u} at={2.66+i*.27} p={[670,850-i%2*60]} d={.2}/>)}
   {/* no chimney anywhere */}
-  {u>.9&&u<2.0&&[0,1,2].map(i=><Num key={i} x={bx+30+Math.cos(u*3+i*2.1)*140} y={by-450+Math.sin(u*3+i*2.1)*22} s={.9}>?</Num>)}
-  {!done&&(fl<=0?B:<Fling c={bc} k={fl} spin={-420}>{B}</Fling>)}<Trail c={bc} k={fl}/>
+  {u>.9&&u<2.0&&[0,1,2].map(i=><Num key={i} x={bx+[-170,235,300][i]} y={by-[560,560,470][i]+Math.sin(u*5+i*2.1)*18} s={.9}>?</Num>)}
+  {!done&&u>=1.1&&(fl<=0?B:<Fling c={bc} k={fl} spin={-420}>{B}</Fling>)}<Trail c={bc} k={fl}/>
   {/* she sweeps: salt goes in, candy falls out */}
   <SaltPile x0={530-(left+30)*Math.min(1,px1/500)} x1={530} y={1354} h={150*lerp(u,5.6,6.1)*Math.min(1,left/170)}/>
   {(sweep||sw)&&[0,1,2,3].map(i=>{const a=(u*3+i*.25)%1;return <ellipse key={i} cx={bx+150+a*70} cy={G-a*50} rx={14+a*36} ry={9+a*22} fill={sweep?'#eaf2ff':'#8b8290'} opacity={.55*(1-a)}/>})}
@@ -93,7 +93,7 @@ export const F2:React.FC<{u:number}>=({u})=>{const t=u+24,d=8.9,done=u>=d;const 
   {u<up&&<As {...w}/>}{u>9.3&&<As {...end} g={1.02*lerp(u,9.3,9.55,.4,1,back)}/>}
   {bat&&<g transform={`translate(${800-(u-up)*70},${880-Math.pow((u-up)/1.1,1.5)*900}) scale(-1,1)`}><Bat t={t} f={20} face={{jaw:.4}}/></g>}<Burst u={u} at={up} p={[760,840]} d={.3}/><Burst u={u} at={9.3} p={[740,860]} d={.35}/>
   {/* loud and far, then small and close */}
-  {tik(3.0,760,600,2.1)}{tik(3.45,650,730,2.3)}{tik(3.95,790,820,2.0)}{tik(4.5,640,560,1.4)}{tik(5.1,560,520,.95,.9)}{tik(5.65,690,440,.6,.8)}{tik(6.2,470,470,.42,.75)}
+  {tik(3.0,530,560,2.1)}{tik(3.45,650,730,2.3)}{tik(3.95,790,820,2.0)}{tik(4.5,640,560,1.4)}{tik(5.1,560,520,.95,.9)}{tik(5.65,690,440,.6,.8)}{tik(6.2,470,470,.42,.75)}
   {!done&&<Sh x={sx} w={130} o={.55*(1-lift)}/>}
   {/* he hangs from the dark like a bat */}
   {u>5.9&&u<9.25&&<g transform={`translate(0,${hy-lerp(u,9.0,9.25)*800})`}><g transform={`translate(${hx},${H-G}) scale(1,-1) translate(${-hx},${-G})`}><g transform={`rotate(${Math.sin(u*2.2)*2.4} ${hx} ${G})`}><g transform={`translate(${hx},${G}) scale(-1,1)`}><Aswang {...aq({...h,y:G,hN:[hx-70,1000],hF:[hx-120,930]})}/></g></g></g></g>}
