@@ -1,0 +1,3 @@
+A_trickster tts ok
+B_keeper design HTTP 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission voice_generation to execute this operation.","status":"missing_permissions","request_id":"1725475b21173b25db718e62446869c6"}}
+C_nasal design HTTP 401 {"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission voice_generation to execute this operation.","status":"missing_permissions","request_id":"1380641bd2832a54d3e540b838374a3e"}}
