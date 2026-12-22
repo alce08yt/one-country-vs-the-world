@@ -34,7 +34,12 @@ def sting(): t=T(1.1);return sum(np.sign(np.sin(2*np.pi*f*t)) for f in(98,103.8,
 lib={'swoosh':swoosh,'thud':lambda:thud(75,.35),'click':click,'ding':ding,'whistle':whistle,'far':lambda:whistle(True),'muffled':lambda:lp(whistle(),700)*2,'tok':lambda:thud(90,.25),'stamp':lambda:thud(60,.6),'step':lambda:thud(115,.12),'big':lambda:thud(54,.4),
  'glitch':lambda:lp(hp(noise(.4),900),6000)*np.sign(np.sin(2*np.pi*38*T(.4)))*np.sin(np.pi*T(.4)/.4),'sting':sting,'snip':snip,'pull':sweepdown,'gulp':lambda:thud(46,.9),'whip':lambda:swoosh(.3),'sob':sob,'chain':chain,'chime':chime,
  'water':lambda:lp(noise(2.4),900)*np.sin(np.pi*T(2.4)/2.4)**2*2.2,'splash':lambda:lp(hp(noise(.8),500),5000)*np.exp(-T(.8)*6)*1.6,'sweep':lambda:lp(hp(noise(.2),1500),7000)*np.sin(np.pi*T(.2)/.2)}
-for i in range(6): lib['bone%d'%i]=lambda i=i:bone(i);lib['ding%d'%i]=lambda i=i:ding(660*2**(-i/12))
+def growl(d=.9): t=T(d);return lp(np.sign(np.sin(2*np.pi*np.cumsum(62+16*np.sin(2*np.pi*3*t)+g.standard_normal(len(t))*18)/sr)),420)*np.sin(np.pi*t/d)*1.3
+def burp(): t=T(1.0);return lp(np.sign(np.sin(2*np.pi*np.cumsum(np.interp(t,[0,.2,1],[70,120,58])*(1+.12*np.sin(2*np.pi*23*t)))/sr)),900)*np.minimum(1,t/.03)*np.exp(-t*1.6)*1.2
+def snore(): t=T(1.1);return lp(noise(1.1),700)*np.sin(np.pi*t/1.1)**2*(.55+.45*np.sign(np.sin(2*np.pi*27*t)))*1.8
+def whisper(): t=T(1.1);return hp(lp(noise(1.1),2600),500)*(.5+.5*np.sin(2*np.pi*5*t))**2*np.sin(np.pi*t/1.1)*1.3
+lib.update(growl=growl,burp=burp,snore=snore,whisper=whisper,crunch=lambda:hp(noise(.22),900)*np.exp(-T(.22)*18)*(.5+.5*np.sign(np.sin(2*np.pi*44*T(.22)))),twang=lambda:np.sin(2*np.pi*(330*T(.5)+6*np.sin(2*np.pi*9*T(.5))))*np.exp(-T(.5)*8),rip=lambda:hp(noise(.5),1800)*(.4+.6*np.sign(np.sin(2*np.pi*58*T(.5))))*np.exp(-T(.5)*4))
+for i in range(7): lib['bone%d'%i]=lambda i=i:bone(i);lib['ding%d'%i]=lambda i=i:ding(660*2**(-i/12))
 for n,t,v in ep['sfx']: put(lib[n](),t,v)
 t=np.arange(N)/sr;D=ep['duration'];st=ep['slot']['end']
 wind=lp(noise(D),420);wind=np.resize(wind/abs(wind).max(),N);bed+=wind*.10*(1+.5*np.sin(2*np.pi*.17*t))*(t>st)
