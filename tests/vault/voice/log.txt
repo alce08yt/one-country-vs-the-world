@@ -1,3 +1,6 @@
-A_trickster tts ok
-B_keeper tts HTTP 404 {"detail":{"type":"not_found","code":"voice_not_found","message":"A voice with voice_id 'qRYlSzWWcjkrRudjvAqp' was not found.","status":"voice_not_found","request_id":"58e3539711ae4b0ac5cf157386b4e123"}}
-C_archivist tts HTTP 404 {"detail":{"type":"not_found","code":"voice_not_found","message":"A voice with voice_id 'V988sFUT5NUH3aQEr4fP' was not found.","status":"voice_not_found","request_id":"03cb888561fda5f80aee86b8970550b9"}}
+A_callum tts ok
+B_bill tts ok
+C_george tts ok
+test_take1 tts ok
+test_take2 tts ok
+test_take3 tts ok
