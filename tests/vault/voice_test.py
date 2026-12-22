@@ -1,5 +1,5 @@
 """Reads request.json; every job writes its files once, so a new run never pays twice for the same take."""
-import base64,json,os,urllib.request,urllib.error
+import base64,json,os,subprocess,urllib.request,urllib.error
 from pathlib import Path
 D=Path('tests/vault/voice');D.mkdir(exist_ok=True);A='https://api.elevenlabs.io';log=[]
 def post(p,b):
@@ -23,10 +23,11 @@ for j in R['jobs']:
     except Exception as x: log.append(f"{j['name']} {j['op']} {type(x).__name__} {x}")
 json.dump(ids,open(D/'voices.json','w'),indent=1)
 (D/'log.txt').write_text('\n'.join(log)+'\n');print('\n'.join(log))
+import numpy as np
 from faster_whisper import WhisperModel
 m=None
 for f in sorted(D.glob('*.mp3')):
     o=f.with_suffix('.heard.json')
     if o.exists(): continue
-    m=m or WhisperModel('small.en',compute_type='int8');s,_=m.transcribe(str(f),word_timestamps=True);w=[(x.word.strip(),round(float(x.start),2),round(float(x.end),2),round(float(x.probability),2)) for g in s for x in g.words]
+    m=m or WhisperModel('small.en',compute_type='int8');s,_=m.transcribe(np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(f),'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32),word_timestamps=True);w=[(x.word.strip(),round(float(x.start),2),round(float(x.end),2),round(float(x.probability),2)) for g in s for x in g.words]
     json.dump(w,open(o,'w'))
