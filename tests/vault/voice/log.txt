@@ -4,3 +4,6 @@ C_george tts ok
 test_take1 tts ok
 test_take2 tts ok
 test_take3 tts ok
+funny_take1 tts ok
+funny_take2 tts ok
+funny_take3 tts ok
