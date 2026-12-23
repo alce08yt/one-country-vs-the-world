@@ -44,6 +44,10 @@ def train():
     return (lp(noise(2.6),650)*2.2+c*.7)*e
 def horn(): t=T(1.0);return sum(np.sign(np.sin(2*np.pi*f*t)) for f in(311,370))*.16*np.minimum(1,np.minimum(t/.05,(1.0-t)/.3))
 lib.update(train=train,horn=lambda:lp(horn(),1500),growl=growl,burp=burp,snore=snore,whisper=whisper,crunch=lambda:hp(noise(.22),900)*np.exp(-T(.22)*18)*(.5+.5*np.sign(np.sin(2*np.pi*44*T(.22)))),twang=lambda:np.sin(2*np.pi*(330*T(.5)+6*np.sin(2*np.pi*9*T(.5))))*np.exp(-T(.5)*8),rip=lambda:hp(noise(.5),1800)*(.4+.6*np.sign(np.sin(2*np.pi*58*T(.5))))*np.exp(-T(.5)*4))
+def bleat(): t=T(.7);return lp(np.sign(np.sin(2*np.pi*np.cumsum(430+26*np.sin(2*np.pi*11*t)-60*t)/sr)),1900)*(.55+.45*np.sin(2*np.pi*11*t))*np.minimum(1,np.minimum(t/.04,(.7-t)/.2))*.6
+def slurp(): t=T(.5);return hp(lp(noise(.5),np.float64(2600)),700)*(.5+.5*np.sign(np.sin(2*np.pi*np.cumsum(18+60*t)/sr)))*np.sin(np.pi*t/.5)*1.5
+def rewind(): t=T(1.3);return (np.sin(2*np.pi*np.cumsum(900+700*np.sin(2*np.pi*9*t)+500*t)/sr)*.35+hp(noise(1.3),2500)*.25)*(.6+.4*np.sign(np.sin(2*np.pi*22*t)))*np.minimum(1,np.minimum(t/.05,(1.3-t)/.1))
+lib.update(bleat=bleat,slurp=slurp,rewind=rewind)
 for i in range(7): lib['bone%d'%i]=lambda i=i:bone(i);lib['ding%d'%i]=lambda i=i:ding(660*2**(-i/12))
 for n,t,v in ep['sfx']: put(lib[n](),t,v)
 t=np.arange(N)/sr;D=ep['duration'];st=ep['slot']['end']

@@ -19,3 +19,8 @@
 - Seen, not acted on: in both, the average watch time is about 16 seconds, which is where fight 1 begins. With 5 episodes at 24 h, the first thing to test is a shorter slot and setup.
 - Still fewer than 5 episodes with 24 h numbers: nothing was changed. The public page cannot be opened from the cloud session, so the 2 comments were not read and boost stays empty.
 - Episode 4 is the first with a FAKE ENDING (component `FakeEnd` in src/twists.tsx) and the first random-arena win. Watch whether people leave at second 43 (they believe the fake end card) or stay longer. To check against the other episodes at the same age.
+
+## 23 December 2026, evening, before episode 5
+- Buffer has not refreshed since last night: episode 1 still 387 views and 16.4 s average watch time, episode 2 still 312 and 16.6 s, nothing yet for episodes 3 and 4. "Not known yet". Fewer than 5 episodes with 24 h numbers: nothing was changed. Comments could not be read from the cloud session, boost stays empty.
+- Episode 5 is the first MIRROR MATCH and the first KID STRIKES BACK (component `KidCut` in src/twists.tsx). Watch comments: the end card asks "left or right?" and, as the BIBLE says, promises that comments decide Part 2. Somebody has to count those answers.
+- Mirror points: 1 for each side, both sides are Venezuela, so 2.

@@ -1,0 +1,22 @@
+{
+ "seed": "EP05-2026-12-23",
+ "boost": null,
+ "savior": "el-silbon",
+ "nightmares": [
+  "chupacabra",
+  "skinwalker",
+  "la-llorona",
+  "el-silbon"
+ ],
+ "events": [
+  "MIRROR_MATCH"
+ ],
+ "twist": {
+  "type": "KID_STRIKES_BACK",
+  "fight": 2
+ },
+ "arena": "home",
+ "winProbability": 60,
+ "roll": 55.29,
+ "result": "draw"
+}
