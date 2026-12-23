@@ -2,6 +2,7 @@ import React from 'react';
 import {K} from './util';
 import {WendigoB,SkinwalkerB,AnansiB} from './cast2';
 import {AswangB} from './cast3';
+import {TekeB} from './cast4';
 const O={stroke:K,strokeWidth:7,strokeLinejoin:'round' as const,strokeLinecap:'round' as const};
 const D={fill:K,opacity:.3};
 /* every head is drawn 3/4, looking RIGHT, centred on the face */
@@ -88,5 +89,5 @@ const Befana:React.FC<Face>=({sway=0,blink=0,bare=false})=><g>
   <path d="M-8,68 Q26,92 64,70 Q58,98 34,100 Q4,96 -8,68Z" fill="#331016" {...O} strokeWidth={6}/><path d="M8,76 l1,12 h11 v-8Z M40,80 l1,9 h10 l1,-13Z" fill="#fff3d0"/>
   <path d="M-58,56 C-92,-40 -72,-126 6,-130 C76,-128 98,-66 78,-24 Q70,-70 8,-74 Q-46,-66 -42,-10 Q-44,60 -8,100 L-34,138 L-78,120 L-52,98Z" fill="#6b3596" {...O}/><path d="M-58,56 C-92,-40 -72,-126 -20,-128 Q-66,-60 -50,60Z" {...D}/>{[[-54,-60],[-22,-100],[26,-104],[62,-74],[-60,-6],[-52,60]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r={7} fill="#f3b53a"/>)}<path d="M-40,132 L-86,168 M-34,136 L-46,184" {...O} strokeWidth={18}/><path d="M-40,132 L-86,168 M-34,136 L-46,184" stroke="#6b3596" strokeWidth={8}/></g>;
 export {Llorona as LloronaB,Krampus as KrampusB,Befana as BefanaB};
-export const BUSTS:Record<string,React.FC<Face>>={'el-silbon':Silbon,'kuchisake-onna':Kuchi,'la-llorona':Llorona,krampus:Krampus,befana:Befana,wendigo:WendigoB,skinwalker:SkinwalkerB,anansi:AnansiB,aswang:AswangB};
-export const TINT:Record<string,[string,string]>={'el-silbon':['#6d5a2a','#1a2140'],'kuchisake-onna':['#7a2540','#1d1430'],'la-llorona':['#2f7896','#101c38'],krampus:['#94502a','#22121c'],befana:['#7a5fb0','#1c1a3c'],wendigo:['#3f7f9a','#0f1c30'],skinwalker:['#8a5a3a','#1c1626'],anansi:['#b0702a','#1f1636'],aswang:['#a8385a','#0f2430']};
+export const BUSTS:Record<string,React.FC<Face>>={'el-silbon':Silbon,'kuchisake-onna':Kuchi,'la-llorona':Llorona,krampus:Krampus,befana:Befana,wendigo:WendigoB,skinwalker:SkinwalkerB,anansi:AnansiB,aswang:AswangB,'teke-teke':TekeB};
+export const TINT:Record<string,[string,string]>={'el-silbon':['#6d5a2a','#1a2140'],'kuchisake-onna':['#7a2540','#1d1430'],'la-llorona':['#2f7896','#101c38'],krampus:['#94502a','#22121c'],befana:['#7a5fb0','#1c1a3c'],wendigo:['#3f7f9a','#0f1c30'],skinwalker:['#8a5a3a','#1c1626'],anansi:['#b0702a','#1f1636'],aswang:['#a8385a','#0f2430'],'teke-teke':['#3f9a94','#15204a']};

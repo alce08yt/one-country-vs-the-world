@@ -13,3 +13,9 @@
 - Buffer still shows zero for episode 1 (metrics last refreshed before it went out) and nothing yet for episode 2: "not known yet". Nothing was changed because of numbers. The public page could not be opened from the cloud session, so comments were not read and boost stays empty.
 - Episode 3 is a home-turf loss without a surprise event. New idea to watch: one object (the jar of salt) is planted in the setup and comes back in the boss fight. Compare average watch time after 0:45 with episodes 1 and 2 at the same age.
 - To check with the creator: Krampus belongs to Austria and Italy. His survival point went to Austria, Befana's to Italy.
+
+## 23 December 2026, morning, before episode 4
+- First real numbers. Episode 1 after 34 h: 387 views, 15 likes, 2 comments, 16.4 s average watch time out of 63. Episode 2 after 19 h: 312 views, 6 likes, 0 comments, 16.6 s. Different ages, so not a fair comparison yet; episode 3 has no numbers.
+- Seen, not acted on: in both, the average watch time is about 16 seconds, which is where fight 1 begins. With 5 episodes at 24 h, the first thing to test is a shorter slot and setup.
+- Still fewer than 5 episodes with 24 h numbers: nothing was changed. The public page cannot be opened from the cloud session, so the 2 comments were not read and boost stays empty.
+- Episode 4 is the first with a FAKE ENDING (component `FakeEnd` in src/twists.tsx) and the first random-arena win. Watch whether people leave at second 43 (they believe the fake end card) or stay longer. To check against the other episodes at the same age.

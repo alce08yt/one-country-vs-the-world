@@ -1,0 +1,22 @@
+{
+ "seed": "EP04-2026-12-23",
+ "boost": null,
+ "savior": "befana",
+ "nightmares": [
+  "teke-teke",
+  "kuchisake-onna",
+  "krampus",
+  "el-silbon"
+ ],
+ "events": [
+  "FAMILY_SPAWN"
+ ],
+ "twist": {
+  "type": "FAKE_ENDING",
+  "after_fight": 3
+ },
+ "arena": "teke-teke",
+ "winProbability": 30,
+ "roll": 20.67,
+ "result": "win"
+}

@@ -38,7 +38,12 @@ def growl(d=.9): t=T(d);return lp(np.sign(np.sin(2*np.pi*np.cumsum(62+16*np.sin(
 def burp(): t=T(1.0);return lp(np.sign(np.sin(2*np.pi*np.cumsum(np.interp(t,[0,.2,1],[70,120,58])*(1+.12*np.sin(2*np.pi*23*t)))/sr)),900)*np.minimum(1,t/.03)*np.exp(-t*1.6)*1.2
 def snore(): t=T(1.1);return lp(noise(1.1),700)*np.sin(np.pi*t/1.1)**2*(.55+.45*np.sign(np.sin(2*np.pi*27*t)))*1.8
 def whisper(): t=T(1.1);return hp(lp(noise(1.1),2600),500)*(.5+.5*np.sin(2*np.pi*5*t))**2*np.sin(np.pi*t/1.1)*1.3
-lib.update(growl=growl,burp=burp,snore=snore,whisper=whisper,crunch=lambda:hp(noise(.22),900)*np.exp(-T(.22)*18)*(.5+.5*np.sign(np.sin(2*np.pi*44*T(.22)))),twang=lambda:np.sin(2*np.pi*(330*T(.5)+6*np.sin(2*np.pi*9*T(.5))))*np.exp(-T(.5)*8),rip=lambda:hp(noise(.5),1800)*(.4+.6*np.sign(np.sin(2*np.pi*58*T(.5))))*np.exp(-T(.5)*4))
+def train():
+    t=T(2.6);e=np.sin(np.pi*np.minimum(1,t/2.6))**.7;c=np.zeros(len(t))
+    for k in np.arange(.1,2.4,.17): i=int(k*sr);q=thud(82,.13);c[i:i+len(q)]+=q
+    return (lp(noise(2.6),650)*2.2+c*.7)*e
+def horn(): t=T(1.0);return sum(np.sign(np.sin(2*np.pi*f*t)) for f in(311,370))*.16*np.minimum(1,np.minimum(t/.05,(1.0-t)/.3))
+lib.update(train=train,horn=lambda:lp(horn(),1500),growl=growl,burp=burp,snore=snore,whisper=whisper,crunch=lambda:hp(noise(.22),900)*np.exp(-T(.22)*18)*(.5+.5*np.sign(np.sin(2*np.pi*44*T(.22)))),twang=lambda:np.sin(2*np.pi*(330*T(.5)+6*np.sin(2*np.pi*9*T(.5))))*np.exp(-T(.5)*8),rip=lambda:hp(noise(.5),1800)*(.4+.6*np.sign(np.sin(2*np.pi*58*T(.5))))*np.exp(-T(.5)*4))
 for i in range(7): lib['bone%d'%i]=lambda i=i:bone(i);lib['ding%d'%i]=lambda i=i:ding(660*2**(-i/12))
 for n,t,v in ep['sfx']: put(lib[n](),t,v)
 t=np.arange(N)/sr;D=ep['duration'];st=ep['slot']['end']
