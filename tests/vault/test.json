@@ -1,0 +1,158 @@
+{
+ "marks": {
+  "escaped": 1.28
+ },
+ "caps": [
+  {
+   "s": 7.2,
+   "e": 7.653,
+   "text": "Grandma lays",
+   "key": ""
+  },
+  {
+   "s": 7.733,
+   "e": 8.213,
+   "text": "a whip",
+   "key": "whip"
+  },
+  {
+   "s": 8.293,
+   "e": 9.493,
+   "text": "across the door",
+   "key": ""
+  },
+  {
+   "s": 9.62,
+   "e": 11.04,
+   "text": "Every single night",
+   "key": ""
+  },
+  {
+   "s": 11.08,
+   "e": 11.523,
+   "text": "Mateo",
+   "key": ""
+  },
+  {
+   "s": 11.587,
+   "e": 12.98,
+   "text": "finds it funny",
+   "key": "funny"
+  },
+  {
+   "s": 13.1,
+   "e": 13.98,
+   "text": "The rule",
+   "key": "rule"
+  },
+  {
+   "s": 14.08,
+   "e": 14.66,
+   "text": "If the whistle",
+   "key": ""
+  },
+  {
+   "s": 14.733,
+   "e": 15.93,
+   "text": "sounds far",
+   "key": "far"
+  },
+  {
+   "s": 16.08,
+   "e": 17.18,
+   "text": "he is near",
+   "key": "near"
+  },
+  {
+   "s": 17.42,
+   "e": 18.62,
+   "text": "Tonight it sounds",
+   "key": ""
+  },
+  {
+   "s": 18.802,
+   "e": 19.82,
+   "text": "very far",
+   "key": "far"
+  }
+ ],
+ "segments": [
+  {
+   "file": "test_take2",
+   "a": 0.15,
+   "b": 2.42,
+   "at": 0.2,
+   "speed": 1
+  },
+  {
+   "file": "test_take2",
+   "a": 2.96,
+   "b": 4.58,
+   "at": 2.55,
+   "speed": 1
+  },
+  {
+   "file": "test_take3",
+   "a": 4.83,
+   "b": 6.22,
+   "at": 4.4,
+   "speed": 1
+  },
+  {
+   "file": "test_take3",
+   "a": 6.35,
+   "b": 7.54,
+   "at": 5.8,
+   "speed": 1
+  },
+  {
+   "file": "test_take3",
+   "a": 9.177,
+   "b": 11.62,
+   "at": 7.2,
+   "speed": 1
+  },
+  {
+   "file": "funny_take3",
+   "a": 0.19,
+   "b": 1.94,
+   "at": 9.62,
+   "speed": 1.127
+  },
+  {
+   "file": "funny_take3",
+   "a": 2.11,
+   "b": 4.66,
+   "at": 11.08,
+   "speed": 1.263
+  },
+  {
+   "file": "test_take3",
+   "a": 15.537,
+   "b": 16.66,
+   "at": 13.1,
+   "speed": 1.106
+  },
+  {
+   "file": "test_take3",
+   "a": 16.83,
+   "b": 19.02,
+   "at": 14.08,
+   "speed": 1.103
+  },
+  {
+   "file": "test_take3",
+   "a": 19.15,
+   "b": 20.46,
+   "at": 16.08,
+   "speed": 1.055
+  },
+  {
+   "file": "test_take3",
+   "a": 20.67,
+   "b": 23.46,
+   "at": 17.42,
+   "speed": 1.1
+  }
+ ]
+}
