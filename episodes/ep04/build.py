@@ -1,15 +1,15 @@
 """Writes episodes/ep04/episode.json. Line slots are fixed; voice timings, once measured, live in episodes/ep04/voice.json."""
 import json,os
-APPROVED=False
+APPROVED=True
 DR=json.load(open('episodes/ep04/draw.json'))
 A=[13,23.4,33,42.6];END=56.4;DUR=63;W=[21.6,31.3,40.9,54.2];TEAR=2.55;B=A[3]+2.95
 # text, start, latest end, orange words
 L=[("Who's hunting you tonight?",.12,1.75,['hunting']),("Befana, for Italy!",2.05,3.9,['Befana,','Italy!']),("Krampus is family.",4.75,6.4,['family.']),
 ("Not her land. Not her rules.",7.3,9.4,['land.','rules.']),("She only came to sweep.",10.7,12.6,['sweep.']),
-("Teke, teke, teke.",13.15,14.75,['Teke,','teke,','teke.']),("That sound is her hands.",14.95,16.6,['hands.']),("She can't climb. Befana flies.",16.9,19.1,['climb.','flies.']),("In Italy, Befana brings stockings.",19.35,21.4,['stockings.']),("Finally. Legs.",22.2,23.3,['Legs.']),
-("Am I pretty?",24.3,25.3,['pretty?']),("Say yes, she cuts. Say no, she cuts.",25.5,28.0,['yes,','no,']),("Befana says: so-so.",28.15,30.1,['so-so.']),("Rude. But it works.",31.85,33.1,['Rude.']),
+("Teke, teke, teke.",13.15,14.75,['Teke,','teke,','teke.']),("That sound is her hands.",14.95,16.6,['hands.']),("She can't climb. Befana flies.",16.9,19.1,['climb.','flies.']),("In Italy, Befana brings stockings.",19.35,21.4,['stockings.']),("Finally. Legs.",21.9,23.36,['Legs.']),
+("Am I pretty?",24.3,25.3,['pretty?']),("Say yes, she cuts. Say no, she cuts.",25.45,28.05,['yes,','no,']),("Befana says: so-so.",28.15,30.1,['so-so.']),("Rude. But it works.",31.6,32.95,['Rude.']),
 ("Cousin Krampus brought chains.",33.4,35.3,['chains.']),("December fifth is his night.",35.5,37.2,['December','fifth']),("But he hates bright light.",37.4,39.1,['bright','light.']),("Happy holidays, cousin.",41.35,42.75,['cousin.']),
-("Befana wins! Comment...",42.9,44.1,['wins!']),("Wait. Who's whistling?",44.4,45.9,['whistling?']),("In episode one, he beat her.",46.05,47.75,['beat']),("Now his sack wants her.",47.9,49.3,['sack']),("But he must count every bone.",49.5,51.2,['count','every']),("So she keeps sweeping.",51.35,52.6,['sweeping.']),("Coal in the mouth.",52.75,53.75,['Coal']),("No more whistle.",54.6,55.8,['whistle.']),
+("Befana wins! Comment...",42.85,44.3,['wins!']),("Wait. Who's whistling?",44.4,45.9,['whistling?']),("In episode one, he beat her.",46.0,47.8,['beat']),("Now his sack wants her.",47.9,49.45,['sack']),("But he must count every bone.",49.5,51.2,['count','every']),("So she keeps sweeping.",51.35,52.6,['sweeping.']),("Coal in the mouth.",52.75,53.75,['Coal']),("No more whistle.",54.6,55.8,['whistle.']),
 ("Comment your country.",59.1,60.9,['country.'])]
 vp='episodes/ep04/voice.json';V=json.load(open(vp)) if os.path.exists(vp) else None
 TG={'Who\'s h':'ominous','Am I':'whispering','Wait.':'whispering','No more':'excited'}
@@ -19,6 +19,7 @@ for i,(t,a,b,k) in enumerate(L):
     ws=t.split();o=dict(text=t,tag=TAG.get(i,''),hidden=i==len(L)-1 or t.startswith('Befana wins'))
     if V:
         src=V[i];d=src[-1][1]-src[0][0];sp=min(1.3,max(1,d/(b-a)));o['voice']=dict(a=max(0,src[0][0]-.05),b=src[-1][1]+.10,at=a,speed=round(sp,4));tm=[((s-src[0][0])/sp+a,(e-src[0][0])/sp+a) for s,e in src]
+        if t.startswith('Befana wins'): o['voice'].update(b=round(src[0][0]+1.13*sp,3))  # the record stops mid-word when the fake end card freezes
         if d/sp>b-a+.05: print('TOO LONG',t,round(d/sp,2),round(b-a,2))
     else:
         n=[len(w)+2 for w in ws];d=min(b-a,sum(n)*.062);c=0;tm=[]
