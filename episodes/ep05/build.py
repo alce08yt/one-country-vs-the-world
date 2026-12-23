@@ -1,12 +1,12 @@
 """Writes episodes/ep05/episode.json. Line slots are fixed; voice timings, once measured, live in episodes/ep05/voice.json."""
 import json,os
-APPROVED=False
+APPROVED=True
 DR=json.load(open('episodes/ep05/draw.json'))
 A=[13,23.4,33,42.6];END=56.4;DUR=63;W=[21.6,31.3,40.9,54.2];CUT=23.4+5.4;CD=.95
 # text, start, latest end, orange words
 L=[("Who's hunting you tonight?",.12,1.75,['hunting']),("El Silbón, for Venezuela!",2.05,4.2,['Silbón,','Venezuela!']),("Against... himself?",4.75,6.3,['himself?']),
 ("His road. His whistle.",7.6,9.7,['road.','whistle.']),("Something whistles back.",10.6,12.5,['back.']),
-("Chupacabra drinks goats dry.",13.15,15.1,['goats']),("Puerto Rico met it in the nineties.",15.3,17.6,['Puerto','Rico']),("But Silbón is only bones.",17.75,19.4,['bones.']),("So he offers a bigger meal.",19.5,21.35,['bigger','meal.']),("All you can eat.",21.95,23.3,['eat.']),
+("Chupacabra drinks goats dry.",13.15,15.1,['goats']),("Puerto Rico met it in the nineties.",15.3,17.6,['Puerto','Rico']),("But Silbón is only bones.",17.42,19.4,['bones.']),("So he offers a bigger meal.",19.5,21.35,['bigger','meal.']),("All you can eat.",21.95,23.3,['eat.']),
 ("Skinwalkers steal voices.",23.6,25.4,['voices.']),("Tonight, his father's.",25.6,27.1,["father's."]),("He carries his father's bones.",27.15,28.75,['bones.']),("Ash breaks the spell.",29.2,31.0,['Ash']),("Nice throw, kid.",31.75,32.95,['kid.']),
 ("La Llorona brings the river.",33.2,35.0,['river.']),("Only his hat floats.",35.5,37.1,['hat']),("Legend says he grows",37.5,38.95,['grows']),("taller than the trees.",39.0,40.35,['taller','trees.']),("Catch of the day.",41.35,42.5,['Catch']),
 ("That whistle again.",42.8,44.2,['whistle']),("Same hat. Same sack.",44.7,46.3,['hat.','sack.']),("If it sounds far, he's close.",46.45,48.4,['far,','close.']),("Nobody can bag himself.",50.2,51.9,['himself.']),("Rewind.",52.1,53.0,['Rewind.']),("Nobody wins. Nobody stops.",54.3,56.2,['wins.','stops.']),
