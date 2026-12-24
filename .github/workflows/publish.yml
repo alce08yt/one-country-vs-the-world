@@ -32,6 +32,8 @@ jobs:
           npm ci && npx remotion browser ensure
           /usr/bin/python3 scripts/sfx.py "$EP" && node scripts/render.mjs video && python3 scripts/mix.py "$EP"
       - if: steps.pick.outputs.ep != ''
+        # only a spare copy of the video: a full GitHub storage must not stop the publication
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with: {name: "${{ steps.pick.outputs.ep }}", path: "renders/${{ steps.pick.outputs.ep }}.mp4"}
       - if: steps.pick.outputs.ep != '' && (github.event_name == 'schedule' || (inputs.publish && inputs.episode == ''))
