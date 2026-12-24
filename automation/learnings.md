@@ -24,3 +24,9 @@
 - Buffer has not refreshed since last night: episode 1 still 387 views and 16.4 s average watch time, episode 2 still 312 and 16.6 s, nothing yet for episodes 3 and 4. "Not known yet". Fewer than 5 episodes with 24 h numbers: nothing was changed. Comments could not be read from the cloud session, boost stays empty.
 - Episode 5 is the first MIRROR MATCH and the first KID STRIKES BACK (component `KidCut` in src/twists.tsx). Watch comments: the end card asks "left or right?" and, as the BIBLE says, promises that comments decide Part 2. Somebody has to count those answers.
 - Mirror points: 1 for each side, both sides are Venezuela, so 2.
+
+## 24 December 2026, morning, before episode 6
+- Numbers last refreshed on 23 December at 20:03 UTC. Episode 1: 403 views, 16.5 s average watch time (45 h). Episode 2: 452 views, 18.1 s (30 h). Episode 3: 289 views, 12.5 s (21 h). Episode 4: 1183 views, 25.3 s, 59 likes, 8 shares after only 6 h. Episode 5: not known yet.
+- Seen, not acted on: episode 4 (fake ending, random-arena win, Christmas family) is far ahead of the others even though it is the youngest. One video, so it may be chance. Episode 3 (loss, no surprise) is the weakest so far.
+- Still fewer than 5 episodes with 24 h numbers: nothing was changed. Comments could not be read from the cloud session, boost stays empty.
+- Episode 6 is the first DOUBLE SPAWN and a home-turf loss without a surprise event. Two rules are planted in the setup (paper off = he wakes, hold your breath = he cannot find you) and both come back in the boss fight. Compare average watch time with episode 3, the other loss without a surprise, at the same age.

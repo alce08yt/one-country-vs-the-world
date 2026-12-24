@@ -1,0 +1,19 @@
+{
+ "seed": "EP06-2026-12-24",
+ "boost": null,
+ "savior": "jiangshi",
+ "nightmares": [
+  "el-cuco",
+  "la-llorona",
+  "el-silbon",
+  "el-silbon"
+ ],
+ "events": [
+  "DOUBLE_SPAWN"
+ ],
+ "twist": null,
+ "arena": "home",
+ "winProbability": 40,
+ "roll": 62.97,
+ "result": "loss"
+}
