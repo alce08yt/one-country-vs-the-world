@@ -30,3 +30,9 @@
 - Seen, not acted on: episode 4 (fake ending, random-arena win, Christmas family) is far ahead of the others even though it is the youngest. One video, so it may be chance. Episode 3 (loss, no surprise) is the weakest so far.
 - Still fewer than 5 episodes with 24 h numbers: nothing was changed. Comments could not be read from the cloud session, boost stays empty.
 - Episode 6 is the first DOUBLE SPAWN and a home-turf loss without a surprise event. Two rules are planted in the setup (paper off = he wakes, hold your breath = he cannot find you) and both come back in the boss fight. Compare average watch time with episode 3, the other loss without a surprise, at the same age.
+
+## 24 December 2026, evening, before episode 7
+- Buffer has not refreshed since 23 December at 20:03 UTC: same numbers as this morning, nothing yet for episodes 5 and 6. "Not known yet". Fewer than 5 episodes with 24 h numbers: nothing was changed. Comments could not be read from the cloud session, boost stays empty.
+- Episode 7 drew El Silbón against Anansi, Baba Yaga and two more El Silbóns: DOUBLE SPAWN and MIRROR MATCH together. The boss fight is an endless dive into the sack (`Level` in src/ep07.tsx). Compare average watch time after 0:50 with episode 5, the other mirror match, at the same age.
+- A dog is planted in the setup and decides fight 3. In the legend dogs were set on El Silbón.
+- For the creator: episodes 5 and 7 both ask viewers to decide Part 2 (left or right; 1, 2 or 3). Somebody has to count those answers, and Part 2 has no place in the random draw yet.

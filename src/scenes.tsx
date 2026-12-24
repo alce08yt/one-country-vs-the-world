@@ -12,13 +12,13 @@ const Scene:React.FC<{t:number;cam:Cam;children:any;tint?:string}>=({t,cam,child
 const KidSpot:React.FC<{t:number;up:number;happy?:number}>=({t,up,happy=0})=><g transform={`translate(888,${G+6})`}><g transform="translate(-88,-150)"><Kid t={t} up={up} happy={happy} blink={blinkAt(t,.8)}/></g><Shrine t={t}/></g>;
 
 /* the savior in any pose; world coordinates for hands and sack */
-type SavP={t:number;x:number;dir:number;g?:number;lean:number;hip?:number;stride?:number;feet?:[P,P];rec?:number;wh?:number;sack?:boolean;full?:number;kick?:number;hN?:P|null;hF?:P|null;oF?:number;aF?:number;head?:number;swing?:number;wide?:number;closed?:number;bright?:number};
+type SavP={t:number;x:number;dir:number;g?:number;lean:number;hip?:number;stride?:number;feet?:[P,P];rec?:number;wh?:number;sack?:boolean;full?:number;kick?:number;hN?:P|null;hF?:P|null;oF?:number;aF?:number;head?:number;swing?:number;wide?:number;closed?:number;bright?:number;sh?:boolean};
 export const Sav:React.FC<SavP>=q=>{const {t,x,dir}=q,g=q.g??.99,br=Math.sin(t*2.7),lean=q.lean+br*.014,st=q.stride??0,sp=t*10.1,rec=q.rec??0,wh=q.wh??0,sack=q.sack??true;const hip=(q.hip??505)+br*3-(st?Math.abs(Math.sin(sp))*26:0);
  const T=(a:number,b:number):P=>[a*Math.cos(lean)-b*Math.sin(lean),-hip+a*Math.sin(lean)+b*Math.cos(lean)],loc=(w:P):P=>[(w[0]-x)/g*(dir||1),(w[1]-G)/g],sh=T(-58,-268),f=(p:number,a:number):P=>[a+Math.sin(p)*150*st,-Math.max(0,Math.cos(p))*60*st];
  const p:SP={lean,hip,fN:q.feet?q.feet[0]:f(sp,-52-rec*40),fF:q.feet?q.feet[1]:f(sp+Math.PI,58+rec*10),sack:sack?1:0,full:q.full??1,kick:q.kick??Math.sin(t*9)*.25*Math.max(0,Math.sin(t*1.3)),swing:(q.swing??0)+Math.sin(t*2.1)*3+(st?Math.sin(sp*2)*9:0)-rec*12-lean*35,
   hN:q.hN?loc(q.hN):[sh[0]+62,sh[1]+6],hF:q.hF?loc(q.hF):[150+rec*60+wh*95+(st?Math.sin(sp)*90:0),-430-rec*330-(wh>.1?330:0)+Math.sin(t*2.3)*10],gripF:q.oF??.75,aF:q.aF??(rec>.4?-78:wh>.1?-50:undefined),gripN:.1,head:(q.head??0)+Math.sin(t*1.9)*1.8,
   face:{sway:Math.sin(t*2.4)*8+(st?-24:0)-rec*14,blink:q.closed??(rec>.3?0:blinkAt(t,1.1)),wide:Math.max(q.wide??0,rec),whistle:wh,cut:1},breath:br};
- return <g style={q.bright!==undefined&&q.bright<1?{filter:`brightness(${q.bright})`}:undefined}><Sh x={x} w={150}/><g transform={`translate(${x},${G}) scale(${g*(Math.abs(dir)<.12?.12:dir)},${g})`}><Silbon {...p}/></g></g>};
+ return <g style={q.bright!==undefined&&q.bright<1?{filter:`brightness(${q.bright})`}:undefined}>{q.sh!==false&&<Sh x={x} w={150}/>}<g transform={`translate(${x},${G}) scale(${g*(Math.abs(dir)<.12?.12:dir)},${g})`}><Silbon {...p}/></g></g>};
 export const sit=(a:number):[P,P]=>[[-52+a*150,0],[58+a*150,0]];
 
 /* open sack that swallows whatever is handed in as children (drawn in world coordinates) */
