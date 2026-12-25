@@ -36,3 +36,9 @@
 - Episode 7 drew El Silbón against Anansi, Baba Yaga and two more El Silbóns: DOUBLE SPAWN and MIRROR MATCH together. The boss fight is an endless dive into the sack (`Level` in src/ep07.tsx). Compare average watch time after 0:50 with episode 5, the other mirror match, at the same age.
 - A dog is planted in the setup and decides fight 3. In the legend dogs were set on El Silbón.
 - For the creator: episodes 5 and 7 both ask viewers to decide Part 2 (left or right; 1, 2 or 3). Somebody has to count those answers, and Part 2 has no place in the random draw yet.
+
+## 25 December 2026, morning, before episode 8
+- Numbers last refreshed on 24 December at 19:05 UTC. Episode 1: 420 views, 16.7 s average watch time (69 h). Episode 2: 476, 17.8 s (54 h). Episode 3: 321, 13.3 s (45 h). Episode 4: 2638 views, 25.5 s, 138 likes, 25 shares (30 h). Episode 5: 320, 11.3 s (21 h). Episode 6: 422 views, 22.6 s after only 6 h. Episode 7: not known yet.
+- Seen, not acted on: episode 4 (Christmas family, fake ending) is still far ahead. Episode 5, the first mirror match, has the shortest watch time; episode 6 started well. Only four episodes have numbers after 24 h, so nothing was changed. Comments could not be read from the cloud session, boost stays empty.
+- Episode 8 drew El Silbón against Chupacabra, two Krampus and himself, by chance on Christmas Day. New idea to watch: one object, the green bow, travels from the setup to the end card question (who had the bow?). Compare average watch time after 0:45 and comments with episodes 5 and 7, the other mirror matches, at the same age.
+- For the creator: three mirror matches (5, 7, 8) now ask viewers to decide a Part 2 that has no place in the random draw yet.

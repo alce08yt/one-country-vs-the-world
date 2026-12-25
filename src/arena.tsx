@@ -25,10 +25,11 @@ export const Defs=()=><defs>
  <radialGradient id="vig" cx=".5" cy=".46" r=".78"><stop offset=".42" stopColor="#04050c" stopOpacity="0"/><stop offset="1" stopColor="#04050c" stopOpacity=".88"/></radialGradient>
  <linearGradient id="mist" x1="0" x2="1"><stop offset="0" stopColor="#a9b4c8" stopOpacity="0"/><stop offset=".5" stopColor="#a9b4c8" stopOpacity=".34"/><stop offset="1" stopColor="#a9b4c8" stopOpacity="0"/></linearGradient></defs>;
 
-export const Backdrop=React.memo<{t:number;cam:Cam}>(({t,cam})=>{const w=Math.sin(t*1.3)*4,fl=.86+.09*Math.sin(t*11)+.05*Math.sin(t*23);return <>
+/* moon = how far the moon has travelled from its usual place (time lapse) */
+export const Backdrop=React.memo<{t:number;cam:Cam;moon?:[number,number]}>(({t,cam,moon=[0,0]})=>{const w=Math.sin(t*1.3)*4,fl=.86+.09*Math.sin(t*11)+.05*Math.sin(t*23);return <>
  <Layer cam={cam} d={.22}><g>{SKY}</g>{Array.from({length:44},(_,i)=><circle key={i} cx={-200+rnd(i)*1500} cy={-120+rnd(i+90)*820} r={1.5+rnd(i+7)*2.6} fill="#e6ecfa" opacity={.3+.4*Math.abs(Math.sin(t*1.4+i))}/>)}
-  <circle cx={MX} cy={MY} r={520} fill="url(#halo)"/><circle cx={MX} cy={MY} r={232} fill="url(#moon)"/>{[[-80,-70,46],[60,-110,28],[90,40,56],[-40,80,36],[-130,30,22],[10,-20,18]].map(([x,y,r],i)=><g key={i}><circle cx={MX+x} cy={MY+y} r={r} fill="#c7ad84" opacity={.55}/><path d={`M${MX+x-r},${MY+y} a${r},${r} 0 0 1 ${r*1.7},${-r*.7}`} stroke="#a78d69" strokeWidth={5} fill="none" opacity={.6}/></g>)}
-  <Cloud x={380+t*9} y={640} s={1.15} o={.8}/><Cloud x={850-t*7} y={395} s={.8} o={.72}/><Cloud x={60+t*6} y={300} s={.7} o={.6}/></Layer>
+  <g transform={`translate(${moon[0]},${moon[1]})`}><circle cx={MX} cy={MY} r={520} fill="url(#halo)"/><circle cx={MX} cy={MY} r={232} fill="url(#moon)"/>{[[-80,-70,46],[60,-110,28],[90,40,56],[-40,80,36],[-130,30,22],[10,-20,18]].map(([x,y,r],i)=><g key={i}><circle cx={MX+x} cy={MY+y} r={r} fill="#c7ad84" opacity={.55}/><path d={`M${MX+x-r},${MY+y} a${r},${r} 0 0 1 ${r*1.7},${-r*.7}`} stroke="#a78d69" strokeWidth={5} fill="none" opacity={.6}/></g>)}
+  </g><Cloud x={380+t*9} y={640} s={1.15} o={.8}/><Cloud x={850-t*7} y={395} s={.8} o={.72}/><Cloud x={60+t*6} y={300} s={.7} o={.6}/></Layer>
  <Layer cam={cam} d={.42}><rect x={-600} y={1180} width={2400} height={900} fill="#36435a"/>{FAR}<ellipse cx={500+Math.sin(t*.4)*60} cy={1090} rx={1000} ry={58} fill="url(#mist)"/></Layer>
  <Layer cam={cam} d={.74}><path d="M-600,1168 L-200,1150 L200,1160 L700,1146 L1200,1158 L1700,1150 V2300 H-600Z" fill="#26313c"/><path d="M-600,1210 L100,1180 L500,1200 L1000,1178 L1700,1200 V2300 H-600Z" fill="#1f2932"/>
   <Palm x={20} y={1170} s={1.12} c="#141d2c" h="#22303f" w={w}/><Palm x={-110} y={1180} s={.9} c="#18222f" h="#263644" w={-w}/><Palm x={410} y={1150} s={.5} c="#26334a" h="#324159" w={w}/><Palm x={480} y={1148} s={.38} c="#2b3950" h="#374861" w={-w}/>

@@ -7,6 +7,7 @@ import * as E4 from './ep04';
 import * as E5 from './ep05';
 import * as E6 from './ep06';
 import * as E7 from './ep07';
+import * as E8 from './ep08';
 /* one entry per episode: every scene gets u = seconds since it started, and the episode data */
 export const SCENES:Record<number,Record<'Setup'|'F1'|'F2'|'F3'|'F4'|'End',React.FC<{u:number;ep:any}>>>={
  1:{Setup:E1.Setup,F1:({u,ep})=><Fight t={u+ep.fights[0]-ep.shift1} f={ep.fight}/>,F2:E1.Fight2,F3:E1.Fight3,F4:E1.Fight4,End:E1.End},
@@ -16,4 +17,5 @@ export const SCENES:Record<number,Record<'Setup'|'F1'|'F2'|'F3'|'F4'|'End',React
  5:{Setup:E5.Setup,F1:E5.F1,F2:E5.F2,F3:E5.F3,F4:E5.F4,End:E5.End},
  6:{Setup:E6.Setup,F1:E6.F1,F2:E6.F2,F3:E6.F3,F4:E6.F4,End:E6.End},
  7:{Setup:E7.Setup,F1:E7.F1,F2:E7.F2,F3:E7.F3,F4:E7.F4,End:E7.End},
+ 8:{Setup:E8.Setup,F1:E8.F1,F2:E8.F2,F3:E8.F3,F4:E8.F4,End:E8.End},
 };
