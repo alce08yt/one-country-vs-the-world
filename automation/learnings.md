@@ -42,3 +42,9 @@
 - Seen, not acted on: episode 4 (Christmas family, fake ending) is still far ahead. Episode 5, the first mirror match, has the shortest watch time; episode 6 started well. Only four episodes have numbers after 24 h, so nothing was changed. Comments could not be read from the cloud session, boost stays empty.
 - Episode 8 drew El Silbón against Chupacabra, two Krampus and himself, by chance on Christmas Day. New idea to watch: one object, the green bow, travels from the setup to the end card question (who had the bow?). Compare average watch time after 0:45 and comments with episodes 5 and 7, the other mirror matches, at the same age.
 - For the creator: three mirror matches (5, 7, 8) now ask viewers to decide a Part 2 that has no place in the random draw yet.
+
+## 25 December 2026, evening, before episode 9
+- Buffer has not refreshed since 24 December at 19:05 UTC: same numbers as this morning, nothing yet for episodes 7 and 8. "Not known yet". Only four episodes have numbers after 24 h, so nothing was changed. Comments could not be read from the cloud session, boost stays empty.
+- Episode 9 drew El Silbón against Anansi, Bigfoot, Aswang and himself, in Bigfoot's forest: first random arena for a mirror match and first BLACKOUT (component `Blackout` in src/twists.tsx), in fight 2 from 0:25 to 0:30. Watch whether people leave when the screen goes dark. Compare average watch time and comments with episodes 5, 7 and 8, the other mirror matches, at the same age.
+- One object, the kid's instant camera, is planted in the setup, wins the blackout and asks the end card question (who is in the photo?).
+- For the creator: four mirror matches (5, 7, 8, 9) now ask viewers to decide a Part 2 that has no place in the random draw yet.

@@ -12,17 +12,17 @@ import {Scene3,KidSpot3} from './arena3';
 import type {Cam} from './arena';
 const lin=(x:number)=>x,inQ=Easing.in(Easing.quad),outQ=Easing.out(Easing.quad);
 /* the savior in world coordinates */
-type AQ={t:number;x:number;dir:number;g?:number;lean?:number;hip?:number;walk?:number;hN?:P|null;hF?:P|null;head?:number;headS?:number;wing?:number;flap?:number;open?:number;face?:AsF;feet?:[P,P];y?:number};
+export type AQ={t:number;x:number;dir:number;g?:number;lean?:number;hip?:number;walk?:number;hN?:P|null;hF?:P|null;head?:number;headS?:number;wing?:number;flap?:number;open?:number;face?:AsF;feet?:[P,P];y?:number};
 const aq=(q:AQ):AP=>{const g=q.g??1,st=q.walk??0,sp=q.t*8.4,y=q.y??G,loc=(w:P):P=>[(w[0]-q.x)/g*q.dir,(w[1]-y)/g],f=(p:number,a:number):P=>[a+Math.sin(p)*100*st,-Math.max(0,Math.cos(p))*46*st],br=Math.sin(q.t*2.6);
  return {t:q.t,lean:(q.lean??.16)+br*.016,hip:(q.hip??316)+br*3-(st?Math.abs(Math.sin(sp))*14:0),fN:q.feet?q.feet[0]:f(sp,-54),fF:q.feet?q.feet[1]:f(sp+Math.PI,58),hN:q.hN?loc(q.hN):[112+Math.sin(q.t*2.1)*9+Math.sin(sp)*50*st,-250+Math.sin(q.t*2.6)*11],hF:q.hF?loc(q.hF):[190+Math.sin(q.t*2.3+1)*9-Math.sin(sp)*50*st,-330+Math.sin(q.t*2.9)*13],head:(q.head??0)+Math.sin(q.t*1.9)*2,headS:q.headS,wing:q.wing,flap:q.flap,open:q.open,face:{sway:Math.sin(q.t*2.4)*8,blink:(q.face?.scared??0)>.5?0:blinkAt(q.t,.9),...q.face}}};
-const mouth=(q:AQ):P=>{const g=q.g??1,m=asMouth(aq(q));return [q.x+m[0]*g*q.dir,(q.y??G)+m[1]*g]};
-const As:React.FC<AQ&{sh?:number}>=q=>{const g=q.g??1;return <g><Sh x={q.x} w={130*(q.sh??1)} o={.55*(q.sh??1)}/><g transform={`translate(${q.x},${q.y??G}) scale(${g*(Math.abs(q.dir)<.12?.12:q.dir)},${g})`}><Aswang {...aq(q)}/></g></g>};
+export const mouth=(q:AQ):P=>{const g=q.g??1,m=asMouth(aq(q));return [q.x+m[0]*g*q.dir,(q.y??G)+m[1]*g]};
+export const As:React.FC<AQ&{sh?:number}>=q=>{const g=q.g??1;return <g><Sh x={q.x} w={130*(q.sh??1)} o={.55*(q.sh??1)}/><g transform={`translate(${q.x},${q.y??G}) scale(${g*(Math.abs(q.dir)<.12?.12:q.dir)},${g})`}><Aswang {...aq(q)}/></g></g>};
 /* finisher: the tongue lets go and the nightmare sails off into the first light behind the village */
 const SUN:P=[96,985];
 const Fling:React.FC<{c:P;k:number;spin:number;children:any}>=({c,k,spin,children})=>{const e=Math.pow(k,.8);return <g transform={`translate(${c[0]+(SUN[0]-c[0])*e},${c[1]+(SUN[1]-c[1])*e-Math.sin(e*Math.PI)*330}) rotate(${spin*k}) scale(${1-k*.93}) translate(${-c[0]},${-c[1]})`}>{children}</g>};
 const Trail:React.FC<{c:P;k:number}>=({c,k})=><>{Array.from({length:12},(_,i)=>{const q=k-i*.035;if(q<=0||k>=1.25)return null;const e=Math.pow(Math.min(1,q),.8);return <circle key={i} cx={c[0]+(SUN[0]-c[0])*e+(rnd(i)-.5)*30} cy={c[1]+(SUN[1]-c[1])*e-Math.sin(e*Math.PI)*330+(rnd(i+7)-.5)*30} r={(20-i)*(1-e*.7)} fill={i%2?'#fff1b8':'#ffcf6b'} opacity={.6*(1-i/12)}/>})}</>;
 const dawnAt=(u:number,d:number)=>lerp(u,d-.95,d-.35)-lerp(u,d+.5,d+1.3);
-const Steam:React.FC<{u:number;x:number;y:number;n?:number;w?:number;s?:number}>=({u,x,y,n=6,w=60,s=1})=><>{Array.from({length:n},(_,i)=>{const p=(u*1.5+i/n)%1;return <circle key={i} cx={x+(rnd(i)-.5)*w*2+Math.sin(p*7+i)*16} cy={y-p*190*s} r={(12+p*34)*s} fill="#eaf4ff" stroke={K} strokeWidth={4} opacity={.75*(1-p)}/>})}</>;
+export const Steam:React.FC<{u:number;x:number;y:number;n?:number;w?:number;s?:number}>=({u,x,y,n=6,w=60,s=1})=><>{Array.from({length:n},(_,i)=>{const p=(u*1.5+i/n)%1;return <circle key={i} cx={x+(rnd(i)-.5)*w*2+Math.sin(p*7+i)*16} cy={y-p*190*s} r={(12+p*34)*s} fill="#eaf4ff" stroke={K} strokeWidth={4} opacity={.75*(1-p)}/>})}</>;
 const Bef:React.FC<{t:number;x:number;y:number;dir?:number;g?:number;fly?:boolean;walk?:number;lean?:number;hN:P;hF:P;head?:number;sack?:boolean;broom?:number|null}>=({t,x,y,dir=1,g=1.12,fly=false,walk=0,lean=.12,hN,hF,head=0,sack=true,broom=null})=><g transform={`translate(${x},${y}) scale(${dir*g},${g}) rotate(${fly?-6+Math.sin(t*4)*4:0})`}>{fly&&<g transform="translate(-170,-128) rotate(-84)"><Broom/></g>}<Befana t={t} walk={walk} fly={fly} lean={lean} hN={hN} hF={hF} head={head} sack={sack} broom={broom} blink={blinkAt(t,.5)}/></g>;
 /* candy the witch loses in fight 1 stays on the ground until somebody wants it */
 const CX0=[352,418,476,540,598,668],CY=[1352,1388,1346,1392,1356,1386];

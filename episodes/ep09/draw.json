@@ -1,0 +1,22 @@
+{
+ "seed": "EP09-2026-12-25",
+ "boost": null,
+ "savior": "el-silbon",
+ "nightmares": [
+  "anansi",
+  "bigfoot",
+  "aswang",
+  "el-silbon"
+ ],
+ "events": [
+  "MIRROR_MATCH"
+ ],
+ "twist": {
+  "type": "BLACKOUT",
+  "fight": 2
+ },
+ "arena": "bigfoot",
+ "winProbability": 40,
+ "roll": 45.24,
+ "result": "draw"
+}
