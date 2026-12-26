@@ -1,0 +1,23 @@
+{
+ "seed": "EP10-2026-12-26",
+ "boost": null,
+ "savior": "el-silbon",
+ "nightmares": [
+  "gumiho",
+  "skinwalker",
+  "krampus",
+  "krampus"
+ ],
+ "events": [
+  "DOUBLE_SPAWN"
+ ],
+ "twist": {
+  "type": "SLOT_BREAK",
+  "intruder": "mothman",
+  "enters": "before the boss"
+ },
+ "arena": "home",
+ "winProbability": 40,
+ "roll": 16.38,
+ "result": "win"
+}

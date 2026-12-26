@@ -48,3 +48,9 @@
 - Episode 9 drew El Silbón against Anansi, Bigfoot, Aswang and himself, in Bigfoot's forest: first random arena for a mirror match and first BLACKOUT (component `Blackout` in src/twists.tsx), in fight 2 from 0:25 to 0:30. Watch whether people leave when the screen goes dark. Compare average watch time and comments with episodes 5, 7 and 8, the other mirror matches, at the same age.
 - One object, the kid's instant camera, is planted in the setup, wins the blackout and asks the end card question (who is in the photo?).
 - For the creator: four mirror matches (5, 7, 8, 9) now ask viewers to decide a Part 2 that has no place in the random draw yet.
+
+## 26 December 2026, morning, before episode 10
+- `Read stats` could not start: GitHub Actions refuses every job because of a payment problem or the spending limit. The numbers below are the last ones, refreshed by Buffer on 25 December at 18:08 UTC.
+- Episode 1: 425 views, 16.6 s average watch time (93 h). Episode 2: 485, 17.6 s (78 h). Episode 3: 331, 13.8 s (69 h). Episode 4: 2751, 25.0 s, 141 likes, 25 shares (54 h). Episode 5: 325, 11.5 s (45 h). Episode 6: 673, 21.5 s (30 h). Episode 7: 425, 14.0 s (21 h). Episode 8: 261, 15.5 s (6 h). Episode 9: not known yet.
+- Six episodes now have numbers after 24 h, so one change may be tested. Seen: the two best watch times (4 and 6) are not mirror matches, the mirror matches 5 and 7 are among the lowest. It may be chance, and the draw cannot be touched. The first thing to test stays a shorter slot, but not today: episode 10 has the first SLOT BREAK, which makes the slot longer (8.4 s), so it would not be a fair test.
+- Episode 10 is the first SLOT BREAK, the first win since episode 4 and the first use of Gumiho and Mothman. Watch whether people stay past second 8. The fox bead of fight 1 beats Mothman and the chain of fight 3 brings the boss. Comments could not be read from the cloud session, boost stays empty.
