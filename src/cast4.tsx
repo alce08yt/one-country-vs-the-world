@@ -2,6 +2,7 @@ import React from 'react';
 import {K,ik,P} from './util';
 import {Limb,Hand} from './rigs';
 import type {Face} from './busts';
+import {BoneLeg} from './cast11';
 const O={stroke:K,strokeWidth:8,strokeLinejoin:'round' as const,strokeLinecap:'round' as const};
 const deg=(a:P,b:P)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
 /* Teke Teke, original design: a night-shift railway ghost, tilted cap, one eye behind the hair, long arms, no legs */
@@ -23,11 +24,11 @@ export const Stock:React.FC<{a:P;j:P;b:P;c?:string}>=({a,j,b,c='#e0364f'})=>{con
 /* the pair, as it falls out of the sack */
 export const Gift:React.FC<{s?:number}>=({s=1})=><g transform={`scale(${s})`}><Stock a={[-34,-150]} j={[-36,-80]} b={[-38,-10]}/><Stock a={[40,-146]} j={[42,-76]} b={[44,-6]}/>{[[-34,-176,'#ffc53d'],[-16,-168,'#7be0a0'],[36,-172,'#b98cff'],[54,-166,'#ff9326']].map(([x,y,c],i)=><circle key={i} cx={x as number} cy={y as number} r={15} fill={c as string} stroke={K} strokeWidth={6}/>)}<path d="M-66,-160 H72" stroke={K} strokeWidth={26} strokeLinecap="round"/><path d="M-64,-160 H70" stroke="#ffc53d" strokeWidth={13} strokeLinecap="round"/><path d="M4,-160 C-40,-220 -60,-150 4,-158 C66,-222 70,-146 4,-158Z" fill="#ffc53d" {...O} strokeWidth={6}/></g>;
 /* faces RIGHT, ground at 0,0; legs=1 stands on the stockings */
-export type TP={t:number;lean:number;hip:number;hN:P;hF:P;head?:number;face?:TF;legs?:boolean;fN?:P;fF?:P;sickle?:number|null};
-export const Teke:React.FC<TP>=({t,lean,hip,hN,hF,head=0,face={},legs=false,fN=[-34,0],fF=[34,0],sickle=null})=>{const c=Math.cos(lean),s=Math.sin(lean),br=Math.sin(t*3)*3,T=(x:number,y:number):P=>[x*c-y*s,-hip+x*s+y*c],sN=T(-32,-146-br),sF=T(46,-146-br),nk=T(10,-172-br),[jN,bN]=ik(sN,hN,128,124,legs?-1:1),[jF,bF]=ik(sF,hF,128,124,legs?-1:1),w=(i:number)=>Math.sin(t*5+i)*9,fc={sway:Math.sin(t*3)*8,...face};
+export type TP={t:number;lean:number;hip:number;hN:P;hF:P;head?:number;face?:TF;legs?:boolean;fN?:P;fF?:P;sickle?:number|null;bones?:boolean};
+export const Teke:React.FC<TP>=({t,lean,hip,hN,hF,head=0,face={},legs=false,fN=[-34,0],fF=[34,0],sickle=null,bones=false})=>{const c=Math.cos(lean),s=Math.sin(lean),br=Math.sin(t*3)*3,T=(x:number,y:number):P=>[x*c-y*s,-hip+x*s+y*c],sN=T(-32,-146-br),sF=T(46,-146-br),nk=T(10,-172-br),[jN,bN]=ik(sN,hN,128,124,legs?-1:1),[jF,bF]=ik(sF,hF,128,124,legs?-1:1),w=(i:number)=>Math.sin(t*5+i)*9,fc={sway:Math.sin(t*3)*8,...face};
  const [kN,aN]=ik([-24,-hip],[fN[0],fN[1]-14],128,122,-1),[kF,aF]=ik([26,-hip],[fF[0],fF[1]-14],128,122,-1);
  return <g><Limb a={sF} j={jF} b={bF} w1={34} w2={26} c1="#1c2856" c2="#6fa5aa" s1="#10183a" s2="#4a7f88"/><Hand p={bF} ang={deg(jF,bF)+(legs?0:-50)} open={.9} c="#7fb4b6" s={.9}/>
-  {legs&&<><Stock a={[26,-hip]} j={kF} b={aF} c="#b8283e"/><Stock a={[-24,-hip]} j={kN} b={aN}/></>}
+  {legs&&(bones?<><BoneLeg a={[26,-hip]} j={kF} b={aF} dark/><BoneLeg a={[-24,-hip]} j={kN} b={aN}/></>:<><Stock a={[26,-hip]} j={kF} b={aF} c="#b8283e"/><Stock a={[-24,-hip]} j={kN} b={aN}/></>)}
   <g transform={`translate(${nk[0]+4},${nk[1]-66}) rotate(${head})`}><TekeHair {...fc}/></g>
   <g transform={`translate(0,${-hip}) rotate(${lean*57.3})`}>
    {!legs&&<>{[0,1,2,3].map(i=>{const p=(t*1.1+i*.25)%1;return <ellipse key={i} cx={-10+Math.sin(p*6+i*2)*18} cy={24+p*120} rx={44*(1-p)+8} ry={26*(1-p)+6} fill="#8fe0dc" opacity={.4*(1-p)}/>})}</>}

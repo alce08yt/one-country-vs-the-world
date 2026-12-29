@@ -1,0 +1,23 @@
+{
+ "seed": "EP11-2026-12-29",
+ "boost": null,
+ "savior": "pontianak",
+ "nightmares": [
+  "teke-teke",
+  "teke-teke",
+  "el-silbon",
+  "el-silbon"
+ ],
+ "events": [
+  "DOUBLE_SPAWN",
+  "DOUBLE_SPAWN"
+ ],
+ "twist": {
+  "type": "BETRAYAL",
+  "fight": 2
+ },
+ "arena": "el-silbon",
+ "winProbability": 10,
+ "roll": 45.23,
+ "result": "loss"
+}
