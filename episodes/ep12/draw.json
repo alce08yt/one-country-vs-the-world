@@ -1,0 +1,19 @@
+{
+ "seed": "EP12-2026-12-29",
+ "boost": null,
+ "savior": "aswang",
+ "nightmares": [
+  "anansi",
+  "teke-teke",
+  "skinwalker",
+  "aswang"
+ ],
+ "events": [
+  "MIRROR_MATCH"
+ ],
+ "twist": null,
+ "arena": "teke-teke",
+ "winProbability": 45,
+ "roll": 30.25,
+ "result": "draw"
+}
