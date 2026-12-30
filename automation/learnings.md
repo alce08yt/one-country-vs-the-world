@@ -67,3 +67,10 @@
 - The test goes on (episodes 11 to 14): slot ends at 5.9 s, fight 1 starts at 11 s. Episode 12 has no surprise event, so it counts for the comparison; as a mirror match compare it with 5, 7, 8 and 9.
 - Episode 12 is the first mirror match without El Silbón and the first use of Teke Teke's station (`src/arena12.tsx`: Scene12, Train, Shelter). New idea to watch: one rule learned in fight 3 (upside down in the eyes = real) fails in the boss fight. Compare average watch time after 0:35. Comments were not read in this session, boost stays empty.
 - For the creator: five mirror matches (5, 7, 8, 9, 12) now ask viewers to decide a Part 2 that has no place in the random draw yet.
+
+## 30 December 2026, morning, before episode 13
+- Buffer has not refreshed since 29 December at 14:13 UTC: same numbers as last evening. Episode 10 after 16 h: 388 views, 17.1 s; episode 11 still has only its first 10 minutes, episode 12 nothing: "not known yet". Comments could not be read from the cloud session, boost stays empty.
+- The test goes on (episodes 11 to 14): slot ends at 5.9 s, fight 1 starts at 11 s. Too early to judge.
+- Episode 13 is the second FAKE ENDING, this time in a mirror match, and the first use of Kitsune, Banshee and the Skinwalker's desert road (`src/arena13.tsx`: Scene13, Truck, Camp; `src/cast13.tsx`: Kitsune, Banshee, stolen masks, Burn, NameFire). Episode 4, the other fake ending, is the best so far: compare average watch time and shares at the same age to see whether the event helps or whether it was chance.
+- New idea to watch: one rule (names burn) is planted in the setup, wins three fights and cannot win the last one. The narrator's own voice is "stolen" on the fake end card.
+- For the creator: six mirror matches (5, 7, 8, 9, 12, 13) now ask viewers to decide a Part 2 that has no place in the random draw yet.

@@ -1,0 +1,22 @@
+{
+ "seed": "EP13-2026-12-30",
+ "boost": null,
+ "savior": "skinwalker",
+ "nightmares": [
+  "kitsune",
+  "banshee",
+  "krampus",
+  "skinwalker"
+ ],
+ "events": [
+  "MIRROR_MATCH"
+ ],
+ "twist": {
+  "type": "FAKE_ENDING",
+  "after_fight": 3
+ },
+ "arena": "home",
+ "winProbability": 65,
+ "roll": 58.59,
+ "result": "draw"
+}

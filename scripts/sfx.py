@@ -52,6 +52,8 @@ def roar(): t=T(1.3);return (lp(np.sign(np.sin(2*np.pi*np.cumsum(np.interp(t,[0,
 def shutter(): t=T(.5);return np.pad(click(),(0,len(t)-int(.03*sr)))*1.4+np.pad(hp(noise(.09),2000)*np.exp(-T(.09)*50),(int(.06*sr),len(t)-int(.06*sr)-int(.09*sr)))+np.sin(2*np.pi*np.cumsum(np.linspace(2400,5200,len(t)))/sr)*np.exp(-t*7)*.12
 def bark(): t=T(.26);return lp(np.sign(np.sin(2*np.pi*np.cumsum(np.interp(t,[0,.06,.26],[190,330,130]))/sr)),1500)*np.minimum(1,t/.015)*np.exp(-t*9)+lp(noise(.26),2200)*np.exp(-t*20)*.8
 lib.update(roar=roar,shutter=shutter,bark=bark,sizzle=lambda:hp(noise(1.2),3000)*(.6+.4*np.sin(2*np.pi*23*T(1.2)))*np.sin(np.pi*T(1.2)/1.2)*.8,fire=lambda:lp(noise(.8),1200)*np.sin(np.pi*T(.8)/.8)*1.2)
+def scream(): t=T(1.9);f=np.interp(t,[0,.25,1.3,1.9],[520,1180,1240,640])*(1+.035*np.sin(2*np.pi*8*t));return (lp(np.sign(np.sin(2*np.pi*np.cumsum(f)/sr)),2600)*.4+np.sin(2*np.pi*np.cumsum(f*1.5)/sr)*.25+hp(noise(1.9),2500)*.12)*np.minimum(1,np.minimum(t/.12,(1.9-t)/.5))
+lib.update(scream=scream)
 for i in range(7): lib['bone%d'%i]=lambda i=i:bone(i);lib['ding%d'%i]=lambda i=i:ding(660*2**(-i/12))
 for n,t,v in ep['sfx']: put(lib[n](),t,v)
 t=np.arange(N)/sr;D=ep['duration'];st=ep['slot']['end']
