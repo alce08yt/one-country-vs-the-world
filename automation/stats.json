@@ -104,21 +104,34 @@
      "totalTimeWatched": 138.8,
      "averageTimeWatched": 16.43
     }
+   },
+   {
+    "h": 231.9,
+    "m": {
+     "reactions": 17,
+     "comments": 3,
+     "engagementRate": 4.39,
+     "views": 456,
+     "shares": 0,
+     "reach": 429,
+     "totalTimeWatched": 122.47,
+     "averageTimeWatched": 14.27
+    }
    }
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7721896001790954785?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-21T23:01:57.756Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 215.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 231.9,
   "latest": {
-   "reactions": 16,
+   "reactions": 17,
    "comments": 3,
-   "engagementRate": 4.19,
-   "views": 453,
+   "engagementRate": 4.39,
+   "views": 456,
    "shares": 0,
-   "reach": 425,
-   "totalTimeWatched": 138.8,
-   "averageTimeWatched": 16.43
+   "reach": 429,
+   "totalTimeWatched": 122.47,
+   "averageTimeWatched": 14.27
   }
  },
  "ep02": {
@@ -217,8 +230,8 @@
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7722128188377255201?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-22T14:02:15.191Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 200.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 216.9,
   "latest": {
    "reactions": 15,
    "comments": 0,
@@ -309,19 +322,32 @@
      "totalTimeWatched": 285.58,
      "averageTimeWatched": 19
     }
+   },
+   {
+    "h": 207.9,
+    "m": {
+     "reactions": 3,
+     "comments": 2,
+     "engagementRate": 0.57,
+     "views": 873,
+     "shares": 0,
+     "reach": 692,
+     "totalTimeWatched": 285.58,
+     "averageTimeWatched": 19
+    }
    }
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7722267312568454433?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-22T23:02:39.759Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 191.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 207.9,
   "latest": {
    "reactions": 3,
    "comments": 2,
-   "engagementRate": 0.65,
-   "views": 770,
+   "engagementRate": 0.57,
+   "views": 873,
    "shares": 0,
-   "reach": 560,
+   "reach": 692,
    "totalTimeWatched": 285.58,
    "averageTimeWatched": 19
   }
@@ -405,21 +431,34 @@
      "totalTimeWatched": 1401.18,
      "averageTimeWatched": 23.76
     }
+   },
+   {
+    "h": 192.9,
+    "m": {
+     "reactions": 154,
+     "comments": 6,
+     "engagementRate": 5.8,
+     "views": 3205,
+     "shares": 26,
+     "reach": 2991,
+     "totalTimeWatched": 1402.35,
+     "averageTimeWatched": 23.77
+    }
    }
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7722499355697040679?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-23T14:02:54.174Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 176.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 192.9,
   "latest": {
-   "reactions": 152,
+   "reactions": 154,
    "comments": 6,
    "engagementRate": 5.8,
-   "views": 3173,
+   "views": 3205,
    "shares": 26,
-   "reach": 2953,
-   "totalTimeWatched": 1401.18,
-   "averageTimeWatched": 23.76
+   "reach": 2991,
+   "totalTimeWatched": 1402.35,
+   "averageTimeWatched": 23.77
   }
  },
  "ep05": {
@@ -488,21 +527,34 @@
      "totalTimeWatched": 72.43,
      "averageTimeWatched": 11.26
     }
+   },
+   {
+    "h": 183.9,
+    "m": {
+     "reactions": 6,
+     "comments": 0,
+     "engagementRate": 1.72,
+     "views": 349,
+     "shares": 0,
+     "reach": 328,
+     "totalTimeWatched": 72.55,
+     "averageTimeWatched": 11.25
+    }
    }
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7722638361734696225?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-23T23:02:50.765Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 167.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 183.9,
   "latest": {
    "reactions": 6,
    "comments": 0,
-   "engagementRate": 1.73,
-   "views": 347,
+   "engagementRate": 1.72,
+   "views": 349,
    "shares": 0,
-   "reach": 324,
-   "totalTimeWatched": 72.43,
-   "averageTimeWatched": 11.26
+   "reach": 328,
+   "totalTimeWatched": 72.55,
+   "averageTimeWatched": 11.25
   }
  },
  "ep06": {
@@ -571,21 +623,34 @@
      "totalTimeWatched": 274.78,
      "averageTimeWatched": 21.47
     }
+   },
+   {
+    "h": 168.9,
+    "m": {
+     "reactions": 11,
+     "comments": 2,
+     "engagementRate": 2.3,
+     "views": 697,
+     "shares": 3,
+     "reach": 658,
+     "totalTimeWatched": 274.98,
+     "averageTimeWatched": 21.37
+    }
    }
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7722870438073748769?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-24T14:03:20.402Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 152.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 168.9,
   "latest": {
    "reactions": 11,
    "comments": 2,
-   "engagementRate": 2.31,
-   "views": 692,
+   "engagementRate": 2.3,
+   "views": 697,
    "shares": 3,
    "reach": 658,
-   "totalTimeWatched": 274.78,
-   "averageTimeWatched": 21.47
+   "totalTimeWatched": 274.98,
+   "averageTimeWatched": 21.37
   }
  },
  "ep07": {
@@ -641,20 +706,33 @@
      "totalTimeWatched": 178.55,
      "averageTimeWatched": 13.11
     }
+   },
+   {
+    "h": 159.9,
+    "m": {
+     "reactions": 11,
+     "comments": 4,
+     "engagementRate": 2.11,
+     "views": 712,
+     "shares": 0,
+     "reach": 694,
+     "totalTimeWatched": 179.78,
+     "averageTimeWatched": 13.11
+    }
    }
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7723009425207774503?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-24T23:02:51.152Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 143.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 159.9,
   "latest": {
    "reactions": 11,
    "comments": 4,
-   "engagementRate": 2.12,
-   "views": 706,
+   "engagementRate": 2.11,
+   "views": 712,
    "shares": 0,
-   "reach": 690,
-   "totalTimeWatched": 178.55,
+   "reach": 694,
+   "totalTimeWatched": 179.78,
    "averageTimeWatched": 13.11
   }
  },
@@ -711,21 +789,34 @@
      "totalTimeWatched": 113.32,
      "averageTimeWatched": 16.42
     }
+   },
+   {
+    "h": 144.9,
+    "m": {
+     "reactions": 8,
+     "comments": 2,
+     "engagementRate": 2.65,
+     "views": 377,
+     "shares": 0,
+     "reach": 359,
+     "totalTimeWatched": 116.53,
+     "averageTimeWatched": 16.45
+    }
    }
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7723241546295905569?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-25T14:03:20.973Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 128.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 144.9,
   "latest": {
    "reactions": 8,
    "comments": 2,
-   "engagementRate": 2.72,
-   "views": 368,
+   "engagementRate": 2.65,
+   "views": 377,
    "shares": 0,
-   "reach": 336,
-   "totalTimeWatched": 113.32,
-   "averageTimeWatched": 16.42
+   "reach": 359,
+   "totalTimeWatched": 116.53,
+   "averageTimeWatched": 16.45
   }
  },
  "ep09": {
@@ -768,21 +859,34 @@
      "totalTimeWatched": 65.88,
      "averageTimeWatched": 11.14
     }
+   },
+   {
+    "h": 135.9,
+    "m": {
+     "reactions": 7,
+     "comments": 0,
+     "engagementRate": 2.56,
+     "views": 312,
+     "shares": 1,
+     "reach": 298,
+     "totalTimeWatched": 66.12,
+     "averageTimeWatched": 11.05
+    }
    }
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7723380446695918881?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-25T23:02:35.663Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 119.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 135.9,
   "latest": {
    "reactions": 7,
    "comments": 0,
-   "engagementRate": 2.6,
-   "views": 308,
+   "engagementRate": 2.56,
+   "views": 312,
    "shares": 1,
    "reach": 298,
-   "totalTimeWatched": 65.88,
-   "averageTimeWatched": 11.14
+   "totalTimeWatched": 66.12,
+   "averageTimeWatched": 11.05
   }
  },
  "ep10": {
@@ -812,21 +916,34 @@
      "totalTimeWatched": 140.2,
      "averageTimeWatched": 16.62
     }
+   },
+   {
+    "h": 63.9,
+    "m": {
+     "reactions": 17,
+     "comments": 0,
+     "engagementRate": 3.68,
+     "views": 462,
+     "shares": 0,
+     "reach": 423,
+     "totalTimeWatched": 142.95,
+     "averageTimeWatched": 16.66
+    }
    }
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7724493887603035431?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-28T23:02:31.081Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 47.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 63.9,
   "latest": {
    "reactions": 17,
    "comments": 0,
-   "engagementRate": 3.75,
-   "views": 453,
+   "engagementRate": 3.68,
+   "views": 462,
    "shares": 0,
-   "reach": 62,
-   "totalTimeWatched": 140.2,
-   "averageTimeWatched": 16.62
+   "reach": 423,
+   "totalTimeWatched": 142.95,
+   "averageTimeWatched": 16.66
   }
  },
  "ep11": {
@@ -856,21 +973,34 @@
      "totalTimeWatched": 178.83,
      "averageTimeWatched": 17.91
     }
+   },
+   {
+    "h": 48.9,
+    "m": {
+     "reactions": 8,
+     "comments": 0,
+     "engagementRate": 1.27,
+     "views": 711,
+     "shares": 1,
+     "reach": 307,
+     "totalTimeWatched": 258.87,
+     "averageTimeWatched": 18.06
+    }
    }
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7724725909818707233?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-29T14:02:36.269Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 32.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 48.9,
   "latest": {
-   "reactions": 7,
+   "reactions": 8,
    "comments": 0,
-   "engagementRate": 1.54,
-   "views": 521,
+   "engagementRate": 1.27,
+   "views": 711,
    "shares": 1,
-   "reach": 0,
-   "totalTimeWatched": 178.83,
-   "averageTimeWatched": 17.91
+   "reach": 307,
+   "totalTimeWatched": 258.87,
+   "averageTimeWatched": 18.06
   }
  },
  "ep12": {
@@ -887,21 +1017,34 @@
      "totalTimeWatched": 92.55,
      "averageTimeWatched": 13.78
     }
+   },
+   {
+    "h": 39.9,
+    "m": {
+     "reactions": 6,
+     "comments": 0,
+     "engagementRate": 1.16,
+     "views": 517,
+     "shares": 0,
+     "reach": 52,
+     "totalTimeWatched": 139.95,
+     "averageTimeWatched": 14.89
+    }
    }
   ],
   "link": "https://www.tiktok.com/@onecountryvstheworld/video/7724864980520029479?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
   "sentAt": "2026-12-29T23:03:35.132Z",
-  "metricsUpdatedAt": "2026-12-30T13:15:17.950Z",
-  "hours": 23.4,
+  "metricsUpdatedAt": "2026-12-31T12:17:48.941Z",
+  "hours": 39.9,
   "latest": {
-   "reactions": 5,
+   "reactions": 6,
    "comments": 0,
-   "engagementRate": 1.38,
-   "views": 362,
+   "engagementRate": 1.16,
+   "views": 517,
    "shares": 0,
-   "reach": 0,
-   "totalTimeWatched": 92.55,
-   "averageTimeWatched": 13.78
+   "reach": 52,
+   "totalTimeWatched": 139.95,
+   "averageTimeWatched": 14.89
   }
  }
 }
